@@ -1722,14 +1722,14 @@ function windAt(lat,lon){
      hemisphere, clockwise in the southern — spiralling inwards towards
      the eye. The tangential speed follows a Rankine profile peaking at
      the eyewall radius (~1.35°) at the storm's own strength and fading
-     over ~5.5°, strong enough that the streaks visibly curl around a
+     out by ~4.7°, strong enough that the streaks visibly curl around a
      cyclone instead of blowing straight through it (the previous 58 km/h
      peak at 1.7° was too weak and too wide to read as rotation). */
   for(var j=0;j<VORTICES.length;j++){
     var vc=VORTICES[j];
     var dx=(lon-vc.lon)*Math.cos(vc.lat*Math.PI/180), dy=lat-vc.lat;
     var r2=dx*dx+dy*dy;
-    if(r2>30||r2<0.0025)continue;
+    if(r2>22||r2<0.0025)continue;
     var r=Math.sqrt(r2), Rm=1.35;
     var vt=(vc.vt||70)*(r/Rm)*Math.exp(1-r/Rm);
     var sgn=vc.lat>=0?1:-1;
@@ -1793,7 +1793,7 @@ function initWindParticles(){
     if(!VORTICES.length)return spawn(p);
     var vc=VORTICES[Math.floor(Math.random()*VORTICES.length)];
     var ang=Math.random()*Math.PI*2;
-    var rad=0.65+Math.pow(Math.random(),0.7)*3.6; /* 0.65°–4.25° from centre — outside the icon's eye zone */
+    var rad=0.65+Math.pow(Math.random(),0.7)*2.45; /* 0.65°–3.1° from centre — outside the icon's eye zone, tighter ring than before */
     p.lat=vc.lat+Math.sin(ang)*rad;
     p.lon=vc.lon+Math.cos(ang)*rad/Math.max(0.35,Math.cos(vc.lat*Math.PI/180));
     /* At wide zooms the inner annulus (0.65°) is only a few screen pixels
@@ -1814,7 +1814,12 @@ function initWindParticles(){
   function seedVortex(){
     vortexParticles=[];
     if(!VORTICES.length)return;
-    var n=Math.min(84,VORTICES.length*36);
+    /* Density cut 2 (user report from the live site: still too many
+       white streak marks ringing the cyclones): roughly half the swirl
+       particles again, a tighter annulus (see spawnVortex) and shorter,
+       fainter streaks (see drawSet), so the ring reads as a gentle
+       rotation cue instead of a scribble around the badge. */
+    var n=Math.min(46,VORTICES.length*22);
     for(var j=0;j<n;j++){var q=spawnVortex({});q.age=Math.random()*q.life;vortexParticles.push(q);}
   }
   windParticles=[];
@@ -1877,7 +1882,7 @@ function initWindParticles(){
            Swirl streaks run shorter than the open-ocean field so the ring
            around a cyclone stays airy instead of dense. */
         p.trail.push({x:nx,y:ny});
-        var trailCap=isVortex?3:4;
+        var trailCap=isVortex?2:4;
         if(p.trail.length>trailCap)p.trail.shift();
         /* Stroke only the unbroken run of trail points ending at the head
            that stays outside every cyclone badge disc — a point inside
@@ -1897,7 +1902,7 @@ function initWindParticles(){
                through orange to white as the wind falls off away from the
                centre — at a lower alpha than the old solid-white ring, so
                the cyclone reads clearly instead of scribbling. */
-            var sa=isVortex?0.60:0.48;
+            var sa=isVortex?0.42:0.36;
             ctx.strokeStyle=mag>=50?'rgba(248,113,113,'+sa+')':(mag>=33?'rgba(251,146,60,'+sa+')':(mag>=21?'rgba(254,215,170,'+(sa*0.92)+')':'rgba(255,255,255,'+(sa*0.85)+')'));
             ctx.lineWidth=isVortex?1.1:1.0;
           }
@@ -1977,6 +1982,7 @@ var currentBase='sat',radarOn=true,cloudsOn=false,liveMode=true;
 var baseSat=null,baseStreet=null,baseDark=null,radarLayer=null,radarOld=null,satOld=null,cloudsLayer=null,selectedMarker=null,userMarker=null,userCircle=null,satFramePath=null;
 var radarTimer=null,weatherTimer=null,stormTimer=null;
 var himawariFrames=[],imergFrames=[],radarSource='rainviewer',satSource='himawari';
+var rvNoCoverage=false,lastRvFrames=null,lastRvPast=0,lastImergBuild=0;
 function gibsUrl(){
   var d=new Date(Date.now()-86400000);
   var ds=d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);
@@ -2076,7 +2082,10 @@ function buildFallbackFrames(){
     if(t==null){imergFrames=[];if(radarSource==='imerg')showRadarOff();return;}
     imergFrames=[];
     for(var i=11;i>=0;i--)imergFrames.push({time:t-i*1800,url:imergUrl(t-i*1800),native:6});
-    if(radarSource==='imerg')applyImergFrames();
+    lastImergBuild=Date.now();
+    /* Also take over the radar when the RainViewer coverage probe found
+       no echoes over Sri Lanka and was waiting for these frames. */
+    if(radarSource==='imerg'||rvNoCoverage){radarSource='imerg';rvNoCoverage=false;applyImergFrames();}
   });
 }
 /* Basemap health: if the active basemap's tile host is unreachable from this
@@ -2481,16 +2490,14 @@ function buildStorms(){
   STORMS.forEach(function(s){
     var all=s.past.concat([[s.now[0],s.now[1],s.nowColor]]).concat(s.fc);
     var latlngs=all.map(function(p){return [p[0],p[1]];});
-    /* Track clarity (user report: the cyclone path was unreadable): the old
-       single 1.6px white dashed line at 55% vanished against satellite
-       imagery and radar. Now the path gets a bright white HALO (reads on
-       dark basemaps, where a dark casing would vanish, and on satellite),
-       a SOLID coloured line for the observed past track and bold dashes
-       for the forecast — the standard past/forecast split. */
+    /* Track clarity (user reports: first the path was unreadable, then
+       the dashed forecast read as broken pieces): the path gets a bright
+       white HALO (reads on dark basemaps, where a dark casing would
+       vanish, and on satellite) and ONE unbroken solid coloured line
+       for the whole track, past and forecast alike — the clean look of
+       the reference screenshot the user approved. */
     L.polyline(latlngs,{color:'#ffffff',weight:7.5,opacity:0.5}).addTo(stormGroup);
-    var pastLine=latlngs.slice(0,s.past.length+1),fcLine=latlngs.slice(s.past.length);
-    L.polyline(pastLine,{color:s.nowColor,weight:3.2,opacity:1}).addTo(stormGroup);
-    if(fcLine.length>1)L.polyline(fcLine,{color:s.nowColor,weight:3.2,opacity:1,dashArray:'7 5'}).addTo(stormGroup);
+    L.polyline(latlngs,{color:s.nowColor,weight:3.2,opacity:1}).addTo(stormGroup);
     if(s.cone)L.polygon(s.cone,{color:'rgba(255,255,255,0.55)',weight:1.4,fillColor:'#ffffff',fillOpacity:0.16}).addTo(stormGroup);
     all.forEach(function(p,i){
       var isNow=i===s.past.length;
@@ -2517,7 +2524,19 @@ function escHtml(x){return String(x==null?'':x).replace(/<[^>]*>/g,'').replace(/
 function stormColor(level){return level==='Red'?'#ef4444':(level==='Orange'?'#f97316':'#eab308');}
 function drawStormTrack(s){
   if(!stormGroup||!s.pts||s.pts.length<2)return;
-  var pts=s.pts,col=stormColor(s.alert);
+  var raw=s.pts,col=stormColor(s.alert);
+  /* The live GDACS path must look EXACTLY like the snapshot tracks (user:
+     the reference rendering is perfect; the live one was full of broken
+     pieces). Three things made it look broken: (1) the whole line was
+     dashed, (2) GDACS returns a wind-buffer centroid every few hours and
+     EVERY one got a dot, chaining them into beads, (3) the centroids
+     jitter step to step, so the line zigzagged and the cone outline
+     came out sawtooth. Fix: a light 3-point moving average smooths the
+     chain first; line and cone are built from the smoothed points. */
+  var pts=raw.map(function(p,i){
+    var a=raw[Math.max(0,i-1)],b=raw[Math.min(raw.length-1,i+1)];
+    return [(a[0]+p[0]*2+b[0])/4,(a[1]+p[1]*2+b[1])/4];
+  });
   var left=[],right=[];
   for(var i=0;i<pts.length;i++){
     var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
@@ -2526,13 +2545,22 @@ function drawStormTrack(s){
     left.push([pts[i][0]+(-dx/len)*wdt,pts[i][1]+(dy/len)*wdt]);
     right.push([pts[i][0]+(dx/len)*wdt,pts[i][1]+(-dy/len)*wdt]);
   }
-  L.polygon(left.concat(right.reverse()),{color:'rgba(255,255,255,0.55)',weight:1.4,fillColor:'#ffffff',fillOpacity:0.15}).addTo(stormGroup);
-  /* Same track treatment as the snapshot storms: white halo + a solid
-     coloured centre line + readable dots, so the live GDACS path is just
-     as clear as the snapshot one. */
+  L.polygon(left.concat(right.reverse()),{color:'rgba(255,255,255,0.55)',weight:1.4,fillColor:'#ffffff',fillOpacity:0.16}).addTo(stormGroup);
+  /* Identical treatment to the snapshot storms: white halo + ONE
+     unbroken solid coloured line — no dashes anywhere on a storm path. */
   L.polyline(pts,{color:'#ffffff',weight:7.5,opacity:0.5}).addTo(stormGroup);
-  L.polyline(pts,{color:col,weight:3.2,opacity:1,dashArray:'7 5'}).addTo(stormGroup);
-  pts.forEach(function(p){L.circleMarker(p,{radius:4.6,color:'#ffffff',weight:1.8,fillColor:col,fillOpacity:1}).addTo(stormGroup);});
+  L.polyline(pts,{color:col,weight:3.2,opacity:1}).addTo(stormGroup);
+  /* Dots spaced like the snapshot tracks (a handful along the path),
+     not one per centroid: first point, last point, and any point at
+     least ~0.9° beyond the previous dot. */
+  var lastDot=null;
+  pts.forEach(function(p,i){
+    var dl=lastDot?Math.sqrt((p[0]-lastDot[0])*(p[0]-lastDot[0])+(p[1]-lastDot[1])*(p[1]-lastDot[1])):9;
+    if(i===0||i===pts.length-1||dl>=0.9){
+      L.circleMarker(p,{radius:5.6,color:'#ffffff',weight:2.2,fillColor:col,fillOpacity:1}).addTo(stormGroup);
+      lastDot=p;
+    }
+  });
 }
 function fetchStormTrack(s){
   if(!s.geoUrl)return;
@@ -2599,6 +2627,45 @@ function fetchStorms(){
     syncLayerOrder();
   }).catch(function(){});
 }
+function installRvFrames(){
+  if(!lastRvFrames||!lastRvFrames.length)return;
+  radarSource='rainviewer';
+  pastCount=lastRvPast;
+  allFrames=lastRvFrames;
+  var fr=document.getElementById('frameRange');
+  fr.max=Math.max(0,allFrames.length-1);
+  if(frameIdx>=allFrames.length||frameIdx===0)frameIdx=Math.max(0,pastCount-1);
+  fr.value=frameIdx;
+  resetRadarLayer();
+  showRadarFrame(frameIdx);
+}
+/* Probe one real RainViewer tile over Sri Lanka (the z7 tile containing
+   7.8N 80.7E) from the given frame and count its rain pixels. Any failure
+   — network, CORS, timeout — answers "has echoes", so a broken probe can
+   never take the radar down; only a tile that loads cleanly AND is
+   (near-)empty switches the radar to the IMERG satellite estimate. */
+function probeRvCoverage(frame,done){
+  if(!frame||!frame.url){done(true);return;}
+  var z=7,n=Math.pow(2,z);
+  var x=Math.floor((80.7+180)/360*n);
+  var y=Math.floor((1-Math.asinh(Math.tan(7.8*Math.PI/180))/Math.PI)/2*n);
+  var img=new Image();img.crossOrigin='anonymous';
+  var finished=false;
+  function fin(v){if(!finished){finished=true;done(v);}}
+  img.onload=function(){
+    try{
+      var cv=document.createElement('canvas');cv.width=256;cv.height=256;
+      var cx=cv.getContext('2d');cx.drawImage(img,0,0,256,256);
+      var px=cx.getImageData(0,0,256,256).data;
+      var c=0;
+      for(var i=3;i<px.length;i+=16){if(px[i]>10)c++;}
+      fin(c>=10); /* sampled every 4th pixel: >=10 hits ≈ >=40 rain pixels */
+    }catch(e){fin(true);}
+  };
+  img.onerror=function(){fin(true);};
+  img.src=frame.url.replace('{z}',z).replace('{x}',x).replace('{y}',y);
+  setTimeout(function(){fin(true);},9000);
+}
 function fetchRadarFrames(retries){
   retries=retries||0;
   fetch('https://api.rainviewer.com/public/weather-maps.json').then(function(r){return r.json();}).then(function(data){
@@ -2606,8 +2673,6 @@ function fetchRadarFrames(retries){
     var past=(data.radar&&data.radar.past)?data.radar.past:[];
     var nowc=(data.radar&&data.radar.nowcast)?data.radar.nowcast:[];
     if(past.length||nowc.length){
-      radarSource='rainviewer';
-      pastCount=past.length;
       /* The colour segment is ignored by the current feed (one fixed blue
          product) — the canvas remap in getRecolorLayer() re-grades it onto
          the legend's blue rain scale. 1_1 = smoothed + snow shown.
@@ -2616,13 +2681,37 @@ function fetchRadarFrames(retries){
          which painted over / hid the radar when zooming in. With
          maxNativeZoom 7 Leaflet upscales the z7 tiles instead, so the radar
          stays visible and scales with zoom at every level. */
-      allFrames=past.concat(nowc).map(function(f){return {time:f.time,url:host+f.path+'/256/{z}/{x}/{y}/2/1_1.png',native:7};});
-      var fr=document.getElementById('frameRange');
-      fr.max=Math.max(0,allFrames.length-1);
-      if(frameIdx>=allFrames.length||frameIdx===0)frameIdx=Math.max(0,pastCount-1);
-      fr.value=frameIdx;
-      resetRadarLayer();
-      showRadarFrame(frameIdx);
+      lastRvFrames=past.concat(nowc).map(function(f){return {time:f.time,url:host+f.path+'/256/{z}/{x}/{y}/2/1_1.png',native:7};});
+      lastRvPast=past.length;
+      /* COVERAGE CHECK — the "rain missing on the live site" diagnosis,
+         verified against the real feeds on 8 Dec 2026: RainViewer is a
+         ground-radar composite and NO contributing radar covers Sri
+         Lanka or the surrounding ocean. Its newest tile over the island
+         was 100% transparent for every past frame and a 20-tile regional
+         grid held 745 rain pixels in total, while a UK control tile held
+         16,334 and the NASA IMERG satellite estimate held 19,906 in the
+         same Sri Lanka tile. The Muse app only LOOKED better because
+         its webview blocks the RainViewer fetch, so the app fell back
+         to IMERG, which does cover the island. Same code in both places
+         (verified byte-identical) — a different source was selected.
+         So: probe the newest RainViewer frame's tile over Sri Lanka;
+         if it carries no echoes, run the radar on IMERG instead. The
+         probe repeats on every refresh, and RainViewer takes back over
+         automatically if its echoes ever reach the island. */
+      probeRvCoverage(lastRvFrames[Math.max(0,lastRvPast-1)],function(hasEchoes){
+        if(hasEchoes){
+          rvNoCoverage=false;
+          installRvFrames();
+        }else if(imergFrames.length){
+          radarSource='imerg';rvNoCoverage=false;
+          if(Date.now()-lastImergBuild>35*60*1000)buildFallbackFrames();
+          applyImergFrames();
+        }else{
+          rvNoCoverage=true;
+          if(radarSource!=='imerg'&&!allFrames.length)installRvFrames();
+        }
+        maybeAutoPlay();
+      });
     }
     var si=data.satellite&&data.satellite.infrared;
     var satArr=Array.isArray(si)?si:((si&&si.past)||[]);
