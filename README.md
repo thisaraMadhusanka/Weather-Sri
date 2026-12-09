@@ -1,91 +1,115 @@
-<p align="center">
-  <img src="docs/banner.svg" alt="Weather Sri — live weather for Sri Lanka" width="100%">
-</p>
+# 🌦️ Weather Sri — Live Radar, Wind & Cyclone Tracker for Sri Lanka
 
-<p align="center">
-  <a href="https://thisaramadhusanka.github.io/Weather-Sri/"><img src="https://img.shields.io/badge/🔴_LIVE-Open_the_app-0ea5e9?style=for-the-badge" alt="Live app"></a>
-  <img src="https://img.shields.io/badge/version-1.0-2563eb?style=for-the-badge" alt="Version 1.0">
-  <img src="https://img.shields.io/badge/data-100%25_free-16a34a?style=for-the-badge" alt="100% free data">
-  <img src="https://img.shields.io/badge/API_keys-none-f59e0b?style=for-the-badge" alt="No API keys">
-</p>
+![Version](https://img.shields.io/badge/version-1.0-blue)
+![Platform](https://img.shields.io/badge/platform-web%20(HTML%20%2B%20JS)-brightgreen)
+![License](https://img.shields.io/badge/data-open%20sources-orange)
 
-**Weather Sri (වෙදර් ශ්‍රී)** is a free, educational, mobile-first weather app for
-Sri Lanka: a live interactive map with animated rain, wind flow and worldwide
-cyclone tracking, plus full weather reports for every province, district and
-town — in **English and Sinhala**.
-
-### 🔴 Live app → **https://thisaramadhusanka.github.io/Weather-Sri/**
-
-![Weather Sri — live map with cyclone tracking](docs/screenshots/map-storms.jpg)
-
-## ✨ Features
-
-1. **Live rain map** — satellite rain estimate (NASA IMERG) recoloured onto one
-   blue scale; auto-switches sources so Sri Lanka always has coverage
-2. **Animated timeline** — play/pause, scrub, jump-to-latest and a follow-live
-   mode that keeps advancing as new frames arrive (Zoom Earth-style)
-3. **Wind flow** — animated particles from a real model wind grid, flowing
-   around the island and swirling cyclonically around active storms
-4. **Global cyclone tracking** — every active tropical system on Earth with
-   its name, maximum wind speed, one clean forecast path and affected areas
-5. **Your exact location** — with permission, your town (not just district)
-   and its full report appear first; the map marks only your position
-6. **Town search** — Google-Maps-style autocomplete for ~85 Sri Lankan towns
-   (plus online geocoding); pick one and its whole report loads
-7. **Reports everywhere** — all 9 provinces and 25 districts, opening in place
-8. **Next 12 hours** — hour-by-hour conditions with wind speed & direction
-9. **14-day forecast** — follows *your* district/town, never a fixed city
-10. **Three basemaps** — Satellite, Streets and Dark, plus fullscreen map mode
-11. **Bilingual** — English by default, one-tap full Sinhala (සිංහල) mode
-12. **Always honest** — live data labelled live; anything from a dated
-    snapshot is labelled with its date, never passed off as live
-13. **Zero backend** — one self-contained HTML file; no server, no build
-    step, no API keys, nothing to pay for
+**Weather Sri** is a map-first weather app for Sri Lanka: live rain radar, animated wind,
+global cyclone tracking, town-by-town forecasts and a full English / Sinhala interface —
+all in a single self-contained `index.html` with no build step and no API keys.
 
 ## 📸 Screenshots
 
-| Live map & storms | Rain radar (fullscreen) | Satellite view |
-|---|---|---|
-| ![Map with named cyclones and wind speeds](docs/screenshots/map-storms.jpg) | ![Fullscreen satellite rain estimate with cyclone swirl](docs/screenshots/radar-fullscreen.jpg) | ![Satellite map with warnings and storm tracks](docs/screenshots/satellite-view.jpg) |
+<p align="center">
+  <img src="images/desktop-home.jpg" width="720" alt="Weather Sri on desktop — live report for Colombo with hourly strip">
+</p>
+<p align="center">
+  <img src="images/mobile-home.png" width="240" alt="Weather Sri on mobile — home report">
+  <img src="images/mobile-rain.jpg" width="240" alt="Live IMERG rain over Sri Lanka with wind flow on mobile">
+  <img src="images/mobile-storms.jpg" width="240" alt="Cyclone SIX and Intense Tropical Cyclone Bertrand with tracks and forecast cones on mobile">
+</p>
 
-## 🌐 Data sources & licences
+---
+
+## ✨ Features
+
+1. **Live rain radar** — NASA GIBS **IMERG** satellite rain estimate as the primary rain
+   layer for Sri Lanka (RainViewer's composite has no ground-radar coverage over the
+   island, which the app detects automatically: it probes a real RainViewer tile over
+   Sri Lanka on every refresh and switches sources by itself if echoes ever appear).
+2. **Zoom-true rain** — rain intensity is alpha-graded, so light rain stays translucent
+   and only heavy rain is solid; the rain stays locked to its real geographic cells at
+   every zoom level instead of smearing into a blanket.
+3. **Animated timeline** — play/pause, a tick scrubber and a **LIVE** button; the frame
+   window advances on its own every 10 minutes (and on tab-return / reconnect), with
+   smooth crossfades and a hold on the newest frame, Zoom Earth style.
+4. **Satellite & basemaps** — animated satellite cloud layer plus three basemaps:
+   Satellite (Esri World Imagery), Streets (OpenStreetMap) and Dark.
+5. **Animated wind flow** — live wind particles driven by a real Open-Meteo wind grid
+   over the region, colour-coded by speed, following the December NE monsoon.
+6. **Global cyclone tracking (GDACS, live)** — every active tropical cyclone worldwide
+   with its name, maximum wind speed, a spinning cyclone icon, **one clean solid track
+   with dots**, a forecast cone and affected areas. If the live feed is unreachable, a
+   clearly-labelled dated snapshot is shown instead (8 Dec 2026: Cyclonic Storm SIX,
+   Intense Tropical Cyclone Bertrand, Tropical Cyclone Xavier).
+7. **Town search, Google-Maps style** — type and get auto-suggestions from ~85 Sri
+   Lankan towns (plus online geocoding for smaller places); picking a town loads its
+   full report and drops a marker on the map.
+8. **Exact device location** — GPS/network position is reverse-geocoded to the town
+   you are actually in (e.g. **Baddegama**, not just the nearest district), shown as a
+   red dot with an accuracy ring; tap it for that spot's live weather details.
+9. **Full local report** — current conditions, a next-12-hours strip and a 14-day
+   forecast with temperature-range bars for the selected town or your own location.
+10. **Animated weather icons** — Meteocons animated SVG icons across the report,
+    the hourly strip and the forecast list.
+11. **English / Sinhala** — one toggle switches the whole app, including storm names,
+    alerts and map labels.
+12. **Met Dept alert banner** — the current Sri Lanka Meteorological Department
+    warning, shown with the report.
+13. **Fast, lazy loading** — the report section loads first; the map boots only when
+    you scroll near it, with preconnected tile/data hosts for a fast first paint.
+    Fully responsive: phone layout and a dedicated wide desktop layout.
+
+---
+
+## 🛰️ Data sources & licences
 
 | Source | Used for | Terms |
 |---|---|---|
-| [Open-Meteo](https://open-meteo.com) | Forecasts, current weather, wind grid, geocoding | CC BY 4.0 |
-| [RainViewer](https://www.rainviewer.com/api.html) | Rain radar (where it has coverage) | Free API, attribution required |
-| [NASA GIBS / IMERG](https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs) | Satellite rain estimate, cloud imagery | NASA Earthdata (public) |
-| [Esri World Imagery](https://www.arcgis.com) | Satellite basemap | Esri terms, attribution in-app |
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Street basemap & labels | © OpenStreetMap contributors, ODbL |
-| [GDACS](https://www.gdacs.org) | Global tropical-cyclone events & severity | GDACS (UN/EC) public data |
-| JTWC (via GDACS / storm feeds) | Cyclone tracks & intensities | Public agency data |
+| [Open-Meteo](https://open-meteo.com) | Forecasts, hourly/daily data, wind grid, geocoding | CC BY 4.0 |
+| [NASA GIBS / IMERG (GPM)](https://gibs.earthdata.nasa.gov) | Satellite rain-estimate tiles, satellite imagery | NASA Earthdata (free & open) |
+| [RainViewer](https://www.rainviewer.com/api.html) | Radar/satellite frames where coverage exists | Free API, attribution required |
+| [GDACS](https://www.gdacs.org) | Live global tropical-cyclone events, tracks, alerts | Free & open (UN / European Commission) |
+| [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9) | Satellite basemap | Esri attribution required |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Streets basemap | © OpenStreetMap contributors, ODbL |
+| [Leaflet 1.9.4](https://leafletjs.com) | Map engine (inlined, no CDN) | BSD-2-Clause |
+| [Meteocons](https://meteocons.com) | Animated weather icons | MIT (Bas Milius) |
+| Google Fonts — Plus Jakarta Sans, Noto Sans Sinhala | Typography | SIL Open Font License 1.1 |
 
-## 🧩 Libraries
+The site icon (`assets/favicon.svg` + PNG set) is an original cyclone-spiral mark
+drawn for this project.
 
-| Library | Used for | Licence |
-|---|---|---|
-| [Leaflet](https://leafletjs.com) | Map engine | BSD-2-Clause |
-| [GSAP](https://gsap.com) | Smooth scrolling & radar crossfades | GreenSock standard licence (free) |
-| [Meteocons](https://meteocons.com) by Bas Milius | Animated weather-icon style | MIT |
+---
 
-## 🚀 Run locally
+## 🛠️ Tech
 
-It's a single self-contained file — no build step:
+- **Single file** — one `index.html` (Leaflet inlined; no build step, no backend,
+  no API keys). Open it in any modern browser or serve it statically.
+- Live data is fetched in the browser from the free sources above; when a feed is
+  unreachable the app falls back to a clearly-labelled dated snapshot rather than
+  presenting old data as live.
 
-```bash
-git clone https://github.com/thisaraMadhusanka/Weather-Sri.git
-# open index.html in any browser, or serve it:
-python3 -m http.server
-```
+## 🚀 Run it
 
-## ⚠️ Notes
+- **Live site:** open the GitHub Pages deployment of this repo.
+- **Locally:** `python3 -m http.server` in this folder, then visit
+  `http://localhost:8000` — or simply open `index.html` in a browser.
 
-- Forecasts are model data (ICON/GFS family via Open-Meteo) — for official
-  warnings always follow the Sri Lanka Department of Meteorology.
-- IMERG is a satellite *estimate* with a few hours' latency; the app labels
-  its frames with their real observation time.
-- Educational project; not affiliated with any meteorological agency.
+---
 
-## 🏷️ Version
+## 📦 Release — v1.0 (9 Dec 2026)
 
-**v1.0** — first public release (December 2026).
+First public release:
+
+- IMERG-primary rain radar with automatic RainViewer coverage detection
+- Zoom-true, alpha-graded rain rendering (no smearing at city zoom)
+- Live-advancing timeline with LIVE hold, crossfades and 10-minute auto-refresh
+- GDACS live cyclone tracks — one anchored, solid path per storm with dots and cone
+- Town search with auto-suggest and exact device-location town names
+- Site icon (SVG favicon + PNG / Apple touch set)
+- Smoother zooming: tiles no longer churn mid-gesture, and the map can no
+  longer open zoomed out to a repeating world (min zoom + settled re-fit)
+
+---
+
+<sub>Developed by <a href="https://github.com/thisaraMadhusanka">Madhusanka</a> · <a href="https://thisaramadhusanka.github.io/Weather-Sri/">Live site</a></sub>
