@@ -1309,7 +1309,7 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
           <div class="cell"><b><span id="rcRain">7.3</span> mm</b><span data-i="rainTodayL">Rain today</span></div>
           <div class="cell"><b><span id="rcPress">—</span> hPa</b><span data-i="pressure">Pressure</span></div>
           <div class="cell"><b><span id="rcSun">—</span></b><span data-i="sunrise">Sunrise</span></div>
-          <div class="cell"><b><span id="rcUV">—</span></b><span>UV Index (max)</span></div>
+          <div class="cell"><b><span id="rcUV">—</span></b><span data-i="uvMax">UV Index (max)</span></div>
         </div>
       </div>
     </div>
@@ -1547,8 +1547,8 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 <script>
 var LANG='en';
 var I18N={
- en:{feels:'Feels like',humidity:'Humidity',wind:'Wind',rainToday:'Rain today',range:'Today min – max',myLoc:'My location',openMap:'Live map',liveCond:'Live conditions',snapCond:'Snapshot conditions',mapTitle:'Live weather map',mapSub:'Animated satellite & rain radar, storm tracks and live wind flow — only your location is marked on the map',layersTitle:'Layers',layerRadar:'Rain radar',layerClouds:'Satellite clouds',layerWind:'Wind flow',markers:'Districts',baseSat:'Satellite',baseStreet:'Streets',baseDark:'Dark',legendRain:'Rain:',legDrizzle:'Drizzle',legLight:'Light',legMod:'Moderate',legHeavy:'Heavy',legVHeavy:'Very heavy',legCalm:'Calm',legBreeze:'Breeze',legWindy:'Windy',legStrong:'Strong',legStorm:'Storm alert:',legMinor:'Minor',legHigh:'High',legSevere:'Severe',legMarks:'Map marks:',legSelected:'Selected place',legendWind:'Wind flow:',opacity:'Layer opacity',reportTitle:'Weather report',reportSub:'Your live location loads automatically — or search any town, or pick a province / district',useLoc:'Use my location',allView:'All — view all 9 provinces',selProv:'Province',selDist:'District',citySearchL:'Search a town or city',cityPh:'Type a town — e.g. Ella, Negombo, Baddegama',cityNone:'No town matches — check the spelling, or pick a district below',loadReport:'Show report',gustL:'Gusts',rainTodayL:'Rain today',pressure:'Pressure',sunrise:'Sunrise',hourlyTitle:'Next 12 hours',provTitle:'Weather by province',provSub:'Tap a card — its full report opens right here, inside the card',weekTitle:'14-day forecast',weekSub:'Daily outlook for the selected place · rain, rain chance and temperature range',weekLocating:'Finding your location…',weekWaiting:'Your 14-day forecast loads here for the district you are in, as soon as your location is found. If location is off, pick your district in the Report section above and tap “Show report”.',hum:'Humidity',windL:'Wind',rain:'Rain today',rangeL:'Today',tapMore:'Details & advice ▾',tapLess:'Close ▴',riskHigh:'HIGH RISK',riskMod:'MODERATE',riskLow:'LOWER RISK',live:'Live',snap:'Snapshot',loading:'Loading…',failed:'Live data unavailable — showing snapshot',navHome:'Home',navMap:'Map',navReport:'Report',navProv:'Provinces',navForecast:'Forecast',allProvinces:'All provinces',locDenied:'Location not available. Allow location permission in your browser, or pick a province/district.',locLoading:'Finding your location and loading the report…',yourLoc:'Your location',reportFor:'Report:',rainWord:'Rain',nowcast:'Forecast',observed:'Observed',windAt:'Wind',nextHours:'temperature · next 12 hours',radarOff:'Radar feed unavailable right now.',mapFail:'Map failed to load — check your connection and reload.',locHere:'Showing live weather for your current location.',locAutoOff:'Location is off — tap “Use my location”, or pick your district below to load its forecast.',layerStorms:'Storm tracks',animTitle:'Animate',animSat:'Satellite',estRain:'Satellite rain estimate',todayW:'Today',legendBtn:'Legend',layerOff:'Rain radar is off — turn it on in Layers',mapLoading:'Loading the live map…',newsTitle:'Weather news',newsSub:'Latest Sri Lanka weather headlines from Google News — tap a headline to read the full story',newsNote:'Headlines via Google News. The Department of Meteorology (meteo.gov.lk) and the Disaster Management Centre publish warnings on their own websites but offer no public live feed — for official warnings, always follow the alert above and meteo.gov.lk.'},
- si:{feels:'දැනෙන උෂ්ණත්වය',humidity:'ආර්ද්‍රතාවය',wind:'සුළඟ',rainToday:'අද වැස්ස',range:'අද අවම – උපරිම',myLoc:'මගේ ස්ථානය',openMap:'සජීවී සිතියම',liveCond:'සජීවී තත්ත්වය',snapCond:'Snapshot තත්ත්වය',mapTitle:'සජීවී කාලගුණ සිතියම',mapSub:'චලනය වන චන්ද්‍රිකා සහ වැසි රේඩාර්, කුණාටු ගමන් මාර්ග සහ සජීවී සුළං ප්‍රවාහය — සිතියමේ පෙන්වන්නේ ඔබේ ස්ථානය පමණි',layersTitle:'ස්ථර',layerRadar:'වැසි රේඩාර්',layerClouds:'චන්ද්‍රිකා වලාකුළු',layerWind:'සුළං ප්‍රවාහය',markers:'දිස්ත්‍රික්ක',baseSat:'චන්ද්‍රිකා',baseStreet:'වීදි',baseDark:'අඳුරු',legendRain:'වැස්ස:',legDrizzle:'ඉතා සැහැල්ලු',legLight:'සැහැල්ලු',legMod:'මධ්‍යම',legHeavy:'තද',legVHeavy:'ඉතා තද',legCalm:'නිශ්චල',legBreeze:'මද සුළඟ',legWindy:'සුළං සහිත',legStrong:'තද සුළඟ',legStorm:'කුණාටු අවවාදය:',legMinor:'සුළු',legHigh:'ඉහළ',legSevere:'දරුණු',legMarks:'සිතියම් සලකුණු:',legSelected:'තෝරාගත් ස්ථානය',legendWind:'සුළං ප්‍රවාහය:',opacity:'ස්ථර පැහැදිලි බව',reportTitle:'කාලගුණ වාර්තාව',reportSub:'ඔබේ location එක ස්වයංක්‍රීයව පූරණය වේ — නැත්නම් ඕනෑම නගරයක් සොයන්න, හෝ පළාතක් / දිස්ත්‍රික්කයක් තෝරන්න',useLoc:'මගේ Location එක භාවිතා කරන්න',allView:'සියල්ල — පළාත් 9 ම බලන්න',selProv:'පළාත',selDist:'දිස්ත්‍රික්කය',citySearchL:'නගරය සොයන්න',cityPh:'නගරයේ නම type කරන්න — උදා: ඇල්ල, මීගමුව, බද්දේගම',cityNone:'ගැලපෙන නගරයක් නැත — අක්ෂර වින්‍යාසය බලන්න, නැත්නම් පහළින් දිස්ත්‍රික්කයක් තෝරන්න',loadReport:'වාර්තාව පෙන්වන්න',gustL:'සුළං වේගය (gust)',rainTodayL:'අද වැස්ස',pressure:'පීඩනය',sunrise:'හිරු උදාව',hourlyTitle:'ඉදිරි පැය 12',provTitle:'පළාත් අනුව කාලගුණය',provSub:'කාඩ්පතක් ඔබන්න — එම පළාතේ සම්පූර්ණ වාර්තාව කාඩ්පත තුළම මෙතැනින් විවෘත වේ',weekTitle:'දින 14 අනාවැකිය',weekSub:'තෝරාගත් ස්ථානය සඳහා දෛනික අනාවැකිය · වැස්ස, වැසි සම්භාවිතාව සහ උෂ්ණත්ව පරාසය',weekLocating:'ඔබේ ස්ථානය සොයමින්…',weekWaiting:'ඔබ සිටින දිස්ත්‍රික්කයට අදාළ දින 14 අනාවැකිය, ඔබේ location එක ලැබුණු විගස මෙහි පූරණය වේ. Location එක අක්‍රිය නම්, ඉහළ Report කොටසින් ඔබේ දිස්ත්‍රික්කය තෝරා “වාර්තාව පෙන්වන්න” ඔබන්න.',hum:'ආර්ද්‍රතාවය',windL:'සුළඟ',rain:'අද වැස්ස',rangeL:'අද උෂ්ණත්වය',tapMore:'විස්තර සහ උපදෙස් ▾',tapLess:'වසන්න ▴',riskHigh:'ඉහළ අවදානම',riskMod:'මධ්‍යම අවදානම',riskLow:'අඩු අවදානම',live:'සජීවී',snap:'Snapshot',loading:'පූරණය වෙමින්…',failed:'සජීවී දත්ත ලැබුණේ නැත — snapshot එක පෙන්වයි',navHome:'මුල් පිටුව',navMap:'සිතියම',navReport:'වාර්තාව',navProv:'පළාත්',navForecast:'අනාවැකිය',allProvinces:'සියලුම පළාත්',locDenied:'Location එක ලැබුණේ නැත. Browser එකේ location අවසරය දෙන්න, නැත්නම් පළාත/දිස්ත්‍රික්කය තෝරන්න.',locLoading:'ඔබේ location එක සොයමින් සහ වාර්තාව පූරණය කරමින්…',yourLoc:'ඔබේ ස්ථානය',reportFor:'වාර්තාව:',rainWord:'වැස්ස',nowcast:'අනාවැකිය',observed:'නිරීක්ෂිත',windAt:'සුළඟ',nextHours:'උෂ්ණත්වය · ඉදිරි පැය 12',radarOff:'රේඩාර් දත්ත දැනට ලැබෙන්නේ නැත.',mapFail:'සිතියම පූරණය වුණේ නැත — සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',locHere:'ඔබ සිටින ස්ථානයේ සජීවී කාලගුණය පෙන්වයි.',locAutoOff:'Location එක අක්‍රියයි — “මගේ Location එක” ඔබන්න, නැත්නම් පහළින් ඔබේ දිස්ත්‍රික්කය තෝරා එහි අනාවැකිය පූරණය කරන්න.',layerStorms:'කුණාටු ගමන් මාර්ග',animTitle:'චලනය',animSat:'චන්ද්‍රිකා',estRain:'චන්ද්‍රිකා වැසි ඇස්තමේන්තුව',todayW:'අද',legendBtn:'සංකේත',layerOff:'වැසි රේඩාර් එක අක්‍රියයි — Layers වලින් සක්‍රිය කරන්න',mapLoading:'සජීවී සිතියම පූරණය වෙමින්…',newsTitle:'කාලගුණ පුවත්',newsSub:'Google News වෙතින් ශ්‍රී ලංකාවේ නවතම කාලගුණ පුවත් — සම්පූර්ණ විස්තරය කියවීමට පුවත ඔබන්න',newsNote:'පුවත් Google News හරහා ලැබේ. කාලගුණ විද්‍යා දෙපාර්තමේන්තුව (meteo.gov.lk) සහ ආපදා කළමනාකරණ මධ්‍යස්ථානය නිවේදන පළ කරන්නේ ඔවුන්ගේම වෙබ් අඩවිවලයි — පොදු සජීවී feed එකක් නැත. නිල අවවාද සඳහා ඉහළ නිවේදනය සහ meteo.gov.lk අනුගමනය කරන්න.'}
+ en:{feels:'Feels like',humidity:'Humidity',wind:'Wind',rainToday:'Rain today',range:'Today min – max',myLoc:'My location',openMap:'Live map',liveCond:'Live conditions',snapCond:'Snapshot conditions',mapTitle:'Live weather map',mapSub:'Animated satellite & rain radar, storm tracks and live wind flow — only your location is marked on the map',layersTitle:'Layers',layerRadar:'Rain radar',layerClouds:'Satellite clouds',layerWind:'Wind flow',markers:'Districts',baseSat:'Satellite',baseStreet:'Streets',baseDark:'Dark',legendRain:'Rain:',legDrizzle:'Drizzle',legLight:'Light',legMod:'Moderate',legHeavy:'Heavy',legVHeavy:'Very heavy',legCalm:'Calm',legBreeze:'Breeze',legWindy:'Windy',legStrong:'Strong',legStorm:'Storm alert:',legMinor:'Minor',legHigh:'High',legSevere:'Severe',legMarks:'Map marks:',legSelected:'Selected place',legendWind:'Wind flow:',opacity:'Layer opacity',reportTitle:'Weather report',reportSub:'Your live location loads automatically — or search any town, or pick a province / district',useLoc:'Use my location',allView:'All — view all 9 provinces',selProv:'Province',selDist:'District',citySearchL:'Search a town or city',cityPh:'Type a town — e.g. Ella, Negombo, Baddegama',cityNone:'No town matches — check the spelling, or pick a district below',loadReport:'Show report',gustL:'Gusts',rainTodayL:'Rain today',pressure:'Pressure',sunrise:'Sunrise',uvMax:'UV Index (max)',hourlyTitle:'Next 12 hours',provTitle:'Weather by province',provSub:'Tap a card — its full report opens right here, inside the card',weekTitle:'14-day forecast',weekSub:'Daily outlook for the selected place · rain, rain chance and temperature range',weekLocating:'Finding your location…',weekWaiting:'Your 14-day forecast loads here for the district you are in, as soon as your location is found. If location is off, pick your district in the Report section above and tap “Show report”.',hum:'Humidity',windL:'Wind',rain:'Rain today',rangeL:'Today',tapMore:'Details & advice ▾',tapLess:'Close ▴',riskHigh:'HIGH RISK',riskMod:'MODERATE',riskLow:'LOWER RISK',live:'Live',snap:'Snapshot',loading:'Loading…',failed:'Live data unavailable — showing snapshot',navHome:'Home',navMap:'Map',navReport:'Report',navProv:'Provinces',navForecast:'Forecast',allProvinces:'All provinces',locDenied:'Location not available. Allow location permission in your browser, or pick a province/district.',locLoading:'Finding your location and loading the report…',yourLoc:'Your location',reportFor:'Report:',rainWord:'Rain',nowcast:'Forecast',observed:'Observed',windAt:'Wind',nextHours:'temperature · next 12 hours',radarOff:'Radar feed unavailable right now.',mapFail:'Map failed to load — check your connection and reload.',locHere:'Showing live weather for your current location.',locAutoOff:'Location is off — tap “Use my location”, or pick your district below to load its forecast.',layerStorms:'Storm tracks',animTitle:'Animate',animSat:'Satellite',estRain:'Satellite rain estimate',todayW:'Today',legendBtn:'Legend',layerOff:'Rain radar is off — turn it on in Layers',mapLoading:'Loading the live map…',newsTitle:'Weather news',newsSub:'Latest Sri Lanka weather headlines from Google News — tap a headline to read the full story',newsNote:'Headlines via Google News. The Department of Meteorology (meteo.gov.lk) and the Disaster Management Centre publish warnings on their own websites but offer no public live feed — for official warnings, always follow the alert above and meteo.gov.lk.'},
+ si:{feels:'දැනෙන උෂ්ණත්වය',humidity:'ආර්ද්‍රතාවය',wind:'සුළඟ',rainToday:'අද වැස්ස',range:'අද අවම – උපරිම',myLoc:'මගේ ස්ථානය',openMap:'සජීවී සිතියම',liveCond:'සජීවී තත්ත්වය',snapCond:'Snapshot තත්ත්වය',mapTitle:'සජීවී කාලගුණ සිතියම',mapSub:'චලනය වන චන්ද්‍රිකා සහ වැසි රේඩාර්, කුණාටු ගමන් මාර්ග සහ සජීවී සුළං ප්‍රවාහය — සිතියමේ පෙන්වන්නේ ඔබේ ස්ථානය පමණි',layersTitle:'ස්ථර',layerRadar:'වැසි රේඩාර්',layerClouds:'චන්ද්‍රිකා වලාකුළු',layerWind:'සුළං ප්‍රවාහය',markers:'දිස්ත්‍රික්ක',baseSat:'චන්ද්‍රිකා',baseStreet:'වීදි',baseDark:'අඳුරු',legendRain:'වැස්ස:',legDrizzle:'ඉතා සැහැල්ලු',legLight:'සැහැල්ලු',legMod:'මධ්‍යම',legHeavy:'තද',legVHeavy:'ඉතා තද',legCalm:'නිශ්චල',legBreeze:'මද සුළඟ',legWindy:'සුළං සහිත',legStrong:'තද සුළඟ',legStorm:'කුණාටු අවවාදය:',legMinor:'සුළු',legHigh:'ඉහළ',legSevere:'දරුණු',legMarks:'සිතියම් සලකුණු:',legSelected:'තෝරාගත් ස්ථානය',legendWind:'සුළං ප්‍රවාහය:',opacity:'ස්ථර පැහැදිලි බව',reportTitle:'කාලගුණ වාර්තාව',reportSub:'ඔබේ location එක ස්වයංක්‍රීයව පූරණය වේ — නැත්නම් ඕනෑම නගරයක් සොයන්න, හෝ පළාතක් / දිස්ත්‍රික්කයක් තෝරන්න',useLoc:'මගේ Location එක භාවිතා කරන්න',allView:'සියල්ල — පළාත් 9 ම බලන්න',selProv:'පළාත',selDist:'දිස්ත්‍රික්කය',citySearchL:'නගරය සොයන්න',cityPh:'නගරයේ නම type කරන්න — උදා: ඇල්ල, මීගමුව, බද්දේගම',cityNone:'ගැලපෙන නගරයක් නැත — අක්ෂර වින්‍යාසය බලන්න, නැත්නම් පහළින් දිස්ත්‍රික්කයක් තෝරන්න',loadReport:'වාර්තාව පෙන්වන්න',gustL:'සුළං වේගය (gust)',rainTodayL:'අද වැස්ස',pressure:'පීඩනය',sunrise:'හිරු උදාව',uvMax:'UV දර්ශකය (උපරිම)',hourlyTitle:'ඉදිරි පැය 12',provTitle:'පළාත් අනුව කාලගුණය',provSub:'කාඩ්පතක් ඔබන්න — එම පළාතේ සම්පූර්ණ වාර්තාව කාඩ්පත තුළම මෙතැනින් විවෘත වේ',weekTitle:'දින 14 අනාවැකිය',weekSub:'තෝරාගත් ස්ථානය සඳහා දෛනික අනාවැකිය · වැස්ස, වැසි සම්භාවිතාව සහ උෂ්ණත්ව පරාසය',weekLocating:'ඔබේ ස්ථානය සොයමින්…',weekWaiting:'ඔබ සිටින දිස්ත්‍රික්කයට අදාළ දින 14 අනාවැකිය, ඔබේ location එක ලැබුණු විගස මෙහි පූරණය වේ. Location එක අක්‍රිය නම්, ඉහළ Report කොටසින් ඔබේ දිස්ත්‍රික්කය තෝරා “වාර්තාව පෙන්වන්න” ඔබන්න.',hum:'ආර්ද්‍රතාවය',windL:'සුළඟ',rain:'අද වැස්ස',rangeL:'අද උෂ්ණත්වය',tapMore:'විස්තර සහ උපදෙස් ▾',tapLess:'වසන්න ▴',riskHigh:'ඉහළ අවදානම',riskMod:'මධ්‍යම අවදානම',riskLow:'අඩු අවදානම',live:'සජීවී',snap:'Snapshot',loading:'පූරණය වෙමින්…',failed:'සජීවී දත්ත ලැබුණේ නැත — snapshot එක පෙන්වයි',navHome:'මුල් පිටුව',navMap:'සිතියම',navReport:'වාර්තාව',navProv:'පළාත්',navForecast:'අනාවැකිය',allProvinces:'සියලුම පළාත්',locDenied:'Location එක ලැබුණේ නැත. Browser එකේ location අවසරය දෙන්න, නැත්නම් පළාත/දිස්ත්‍රික්කය තෝරන්න.',locLoading:'ඔබේ location එක සොයමින් සහ වාර්තාව පූරණය කරමින්…',yourLoc:'ඔබේ ස්ථානය',reportFor:'වාර්තාව:',rainWord:'වැස්ස',nowcast:'අනාවැකිය',observed:'නිරීක්ෂිත',windAt:'සුළඟ',nextHours:'උෂ්ණත්වය · ඉදිරි පැය 12',radarOff:'රේඩාර් දත්ත දැනට ලැබෙන්නේ නැත.',mapFail:'සිතියම පූරණය වුණේ නැත — සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',locHere:'ඔබ සිටින ස්ථානයේ සජීවී කාලගුණය පෙන්වයි.',locAutoOff:'Location එක අක්‍රියයි — “මගේ Location එක” ඔබන්න, නැත්නම් පහළින් ඔබේ දිස්ත්‍රික්කය තෝරා එහි අනාවැකිය පූරණය කරන්න.',layerStorms:'කුණාටු ගමන් මාර්ග',animTitle:'චලනය',animSat:'චන්ද්‍රිකා',estRain:'චන්ද්‍රිකා වැසි ඇස්තමේන්තුව',todayW:'අද',legendBtn:'සංකේත',layerOff:'වැසි රේඩාර් එක අක්‍රියයි — Layers වලින් සක්‍රිය කරන්න',mapLoading:'සජීවී සිතියම පූරණය වෙමින්…',newsTitle:'කාලගුණ පුවත්',newsSub:'Google News වෙතින් ශ්‍රී ලංකාවේ නවතම කාලගුණ පුවත් — සම්පූර්ණ විස්තරය කියවීමට පුවත ඔබන්න',newsNote:'පුවත් Google News හරහා ලැබේ. කාලගුණ විද්‍යා දෙපාර්තමේන්තුව (meteo.gov.lk) සහ ආපදා කළමනාකරණ මධ්‍යස්ථානය නිවේදන පළ කරන්නේ ඔවුන්ගේම වෙබ් අඩවිවලයි — පොදු සජීවී feed එකක් නැත. නිල අවවාද සඳහා ඉහළ නිවේදනය සහ meteo.gov.lk අනුගමනය කරන්න.'}
 };
 var CONDS={0:{en:'Clear sky',si:'පැහැදිලි අහස',i:'sun'},1:{en:'Mainly clear',si:'බොහෝ දුරට පැහැදිලියි',i:'sun'},2:{en:'Partly cloudy',si:'අර්ධ වලාකුළු',i:'cloudsun'},3:{en:'Overcast',si:'වලාකුළින් බරයි',i:'cloud'},45:{en:'Fog',si:'මීදුම',i:'fog'},48:{en:'Fog',si:'මීදුම',i:'fog'},51:{en:'Light drizzle',si:'සැහැල්ලු පොද වැස්ස',i:'drizzle'},53:{en:'Drizzle',si:'පොද වැස්ස',i:'drizzle'},55:{en:'Drizzle',si:'පොද වැස්ස',i:'drizzle'},61:{en:'Rain',si:'වැස්ස',i:'rain'},63:{en:'Rain',si:'වැස්ස',i:'rain'},65:{en:'Heavy rain',si:'තද වැස්ස',i:'rain'},80:{en:'Rain showers',si:'කඩින් කඩ තද වැසි',i:'rain'},81:{en:'Rain showers',si:'කඩින් කඩ තද වැසි',i:'rain'},82:{en:'Violent showers',si:'ඉතා තද වැසි',i:'rain'},95:{en:'Thunderstorm',si:'අකුණු සහිත වැස්ස',i:'storm'},96:{en:'Thunderstorm, hail',si:'අකුණු සහ හිමකැට වැස්ස',i:'storm'},99:{en:'Thunderstorm, hail',si:'අකුණු සහ හිමකැට වැස්ස',i:'storm'}};
 /* Weather icons: hand-built inline SVGs animated with CSS keyframes
@@ -1606,6 +1606,13 @@ var FOOT={en:'Weather data: Open-Meteo (CC BY 4.0) · Rain radar: RainViewer · 
 
 /* ---------- Render ---------- */
 var isLive=false, heroLiveLoaded=false, lastLiveStamp='';
+/* The hero mirrors the LAST LIVE REPORT the user loaded: loadReport stores
+   it here (values + its hourly strip). renderAll() — which a language
+   switch triggers — re-renders the hero from THIS data, so toggling
+   EN/සිංහල after picking a town (e.g. Baddegama) keeps the hero on that
+   town in the new language instead of snapping back to the Colombo
+   snapshot defaults while the report card stays on the picked town. */
+var heroLive=null,heroHours=null;
 function updateCondLabel(){var el=document.getElementById('condLabel');if(el)el.textContent=isLive?t().liveCond:t().snapCond;}
 /* The header pill is a real clock, not a frozen snapshot stamp: while live
    data is in, it shows the live data's own time; otherwise it shows the
@@ -1770,7 +1777,43 @@ function setWeatherBg(code,day){
    to the bright sunny-day photo) is instant instead of waiting on a
    download while the old sky lingers. */
 Object.keys(BG_BY_KIND).forEach(function(k){var im=new Image();im.src=BG_BY_KIND[k];});
+/* Re-render the hero (and the report card's name + condition line) from
+   the stored live report, in the CURRENT language and for the CURRENTLY
+   selected place — this is what a language switch shows. */
+function renderHeroLive(){
+  var h=heroLive;if(!h)return;var c=cond(h.code);
+  setWeatherBg(h.code,h.day);
+  document.getElementById('heroTemp').textContent=h.temp.toFixed(1);
+  document.getElementById('heroCond').textContent=LANG==='si'?c.si:c.en;
+  document.getElementById('heroCondIcon').innerHTML=icon(c.i);
+  document.getElementById('heroCity').textContent=LANG==='si'?selectedLoc.nameSi:selectedLoc.nameEn;
+  document.getElementById('barPlace').textContent=(LANG==='si'?selectedLoc.nameSi:selectedLoc.nameEn)+', Sri Lanka';
+  document.getElementById('heroFeels').textContent=h.feels.toFixed(1);
+  document.getElementById('heroHum').textContent=h.hum;
+  document.getElementById('heroWind').textContent=h.wind.toFixed(1);
+  document.getElementById('heroGust').textContent=h.gust.toFixed(1);
+  document.getElementById('heroRain').textContent=h.rain.toFixed(1);
+  document.getElementById('heroMax').textContent=h.max.toFixed(1);
+  document.getElementById('heroMin').textContent=h.min.toFixed(1);
+  document.getElementById('heroRange').textContent=h.min.toFixed(1)+'° – '+h.max.toFixed(1)+'°';
+  /* The report card's place name and condition text follow the language
+     too — they used to stay in whichever language the report was loaded
+     in (e.g. "Light drizzle" left in English in Sinhala mode). */
+  document.getElementById('rcName').textContent=LANG==='si'?selectedLoc.nameSi:selectedLoc.nameEn;
+  document.getElementById('rcCond').textContent=LANG==='si'?c.si:c.en;
+}
+function renderHourlyLive(){
+  var h=document.getElementById('hourlyStrip');if(!h||!heroHours)return;h.innerHTML='';
+  document.getElementById('hourlyNote').textContent=t().nextHours;
+  heroHours.items.forEach(function(it,i){
+    var c=cond(it.code);var el=document.createElement('div');el.className='hour'+(i===0?' now':'');
+    el.innerHTML='<div class="h">'+(i===0?(LANG==='si'?'දැන්':'Now'):it.time)+'</div>'+icon(c.i)+'<div class="ht">'+it.temp.toFixed(0)+'°</div><div class="hp">'+DROP+' '+(it.prob==null?'—':it.prob+'%')+'</div>'+(it.wind!=null?'<div class="hw">'+WINDIC+'<span>'+windArrow(it.dir)+' '+Math.round(it.wind)+' km/h</span></div>':'');
+    h.appendChild(el);
+  });
+  drawSpark(heroHours.temps);
+}
 function renderHero(){
+  if(heroLive){renderHeroLive();return;}
   var p=PROVINCES[0];var c=cond(p.code);
   setWeatherBg(p.code,isDayNow());
   document.getElementById('heroTemp').textContent=p.temp.toFixed(1);
@@ -1786,7 +1829,7 @@ function renderHero(){
   document.getElementById('heroMin').textContent=p.min.toFixed(1);
   document.getElementById('heroRange').textContent=p.min.toFixed(1)+'° – '+p.max.toFixed(1)+'°';
 }
-function renderAll(){var y=window.scrollY;renderStatic();renderProvinces();renderWeek();renderHero();renderHourlySnapshot();if(window.scrollY!==y)window.scrollTo(0,y);}
+function renderAll(){var y=window.scrollY;renderStatic();renderProvinces();renderWeek();renderHero();if(heroLive&&heroHours)renderHourlyLive();else renderHourlySnapshot();if(window.scrollY!==y)window.scrollTo(0,y);}
 function setLang(l){LANG=l;renderAll();if(window._refreshMarkers)window._refreshMarkers();if(window._updateFrameLabel)window._updateFrameLabel();if(window._rebuildStorms)window._rebuildStorms();}
 document.getElementById('btnSi').addEventListener('click',function(){setLang('si');});
 document.getElementById('btnEn').addEventListener('click',function(){setLang('en');});
@@ -1876,18 +1919,24 @@ function loadReport(lat,lon,label,quiet,inlineEl){
     document.getElementById('heroMax').textContent=d.daily.temperature_2m_max[0].toFixed(1);
     document.getElementById('heroMin').textContent=d.daily.temperature_2m_min[0].toFixed(1);
     document.getElementById('heroRange').textContent=d.daily.temperature_2m_min[0].toFixed(1)+'° – '+d.daily.temperature_2m_max[0].toFixed(1)+'°';
+    /* Remember this report as the hero's own data: a later language switch
+       re-renders the hero from it (renderHeroLive) for the selected place,
+       instead of falling back to the Colombo snapshot hero. */
+    heroLive={temp:cur.temperature_2m,code:cur.weather_code,feels:cur.apparent_temperature,hum:cur.relative_humidity_2m,wind:cur.wind_speed_10m,gust:cur.wind_gusts_10m,rain:d.daily.precipitation_sum[0],max:d.daily.temperature_2m_max[0],min:d.daily.temperature_2m_min[0],day:(cur.is_day==null?isDayNow():cur.is_day===1)};
     msg.textContent=t().reportFor+' '+label+' · '+lat.toFixed(3)+', '+lon.toFixed(3);
     setWeatherBg(cur.weather_code,cur.is_day==null?isDayNow():cur.is_day===1);
     var h=document.getElementById('hourlyStrip');h.innerHTML='';
     document.getElementById('hourlyNote').textContent=t().nextHours;
     var startIdx=0;for(var i=0;i<d.hourly.time.length;i++){if(d.hourly.time[i]>=cur.time){startIdx=i;break;}}
-    var temps=[];
+    var temps=[];var hItems=[];
     for(var j=startIdx;j<Math.min(startIdx+12,d.hourly.time.length);j++){
       var hc=cond(d.hourly.weather_code[j]);var el=document.createElement('div');el.className='hour'+(j===startIdx?' now':'');
       temps.push(d.hourly.temperature_2m[j]);
       el.innerHTML='<div class="h">'+(j===startIdx?(LANG==='si'?'දැන්':'Now'):d.hourly.time[j].slice(11,16))+'</div>'+icon(hc.i)+'<div class="ht">'+d.hourly.temperature_2m[j].toFixed(0)+'°</div><div class="hp">'+DROP+' '+(d.hourly.precipitation_probability[j]==null?'—':d.hourly.precipitation_probability[j]+'%')+'</div>'+(d.hourly.wind_speed_10m?'<div class="hw">'+WINDIC+'<span>'+windArrow(d.hourly.wind_direction_10m[j])+' '+Math.round(d.hourly.wind_speed_10m[j])+' km/h</span></div>':'');
       h.appendChild(el);
+      hItems.push({time:d.hourly.time[j].slice(11,16),code:d.hourly.weather_code[j],temp:d.hourly.temperature_2m[j],prob:d.hourly.precipitation_probability[j],wind:(d.hourly.wind_speed_10m?d.hourly.wind_speed_10m[j]:null),dir:(d.hourly.wind_direction_10m?d.hourly.wind_direction_10m[j]:0)});
     }
+    heroHours={items:hItems,temps:temps.slice()};
     drawSpark(temps);
     WEEK=d.daily.time.map(function(dt,i){return{d:dt,code:d.daily.weather_code[i],max:d.daily.temperature_2m_max[i],min:d.daily.temperature_2m_min[i],rain:d.daily.precipitation_sum[i]||0,prob:d.daily.precipitation_probability_max[i]};});
     weekLive=true;
@@ -1904,7 +1953,7 @@ function loadReport(lat,lon,label,quiet,inlineEl){
       +'<div class="cell"><b>'+d.daily.precipitation_sum[0].toFixed(1)+' mm</b><span>'+t().rainTodayL+'</span></div>'
       +'<div class="cell"><b>'+Math.round(cur.surface_pressure)+' hPa</b><span>'+t().pressure+'</span></div>'
       +'<div class="cell"><b>'+d.daily.sunrise[0].slice(11,16)+'</b><span>'+t().sunrise+'</span></div>'
-      +'<div class="cell"><b>'+d.daily.uv_index_max[0].toFixed(1)+'</b><span>UV Index (max)</span></div>'
+      +'<div class="cell"><b>'+d.daily.uv_index_max[0].toFixed(1)+'</b><span>'+t().uvMax+'</span></div>'
       +'</div>';
     }
     /* The 14-day header names the place via selectedLoc, which every caller
@@ -2541,6 +2590,14 @@ function blockStartFor(ts){
 }
 function blockListFor(makeUrl,newest){
   var out=[],start=blockStartFor(newest);
+  /* Early in a block the window would hold only a frame or two — and the
+     IMERG rain feed lags real time by ~5 hours, so its newest frame often
+     lands right at a block start (e.g. exactly 06:00), leaving the
+     animation a SINGLE frozen frame: the play button shows "playing" but
+     the time never moves — the reported "play has stopped" bug. Extend
+     the window into the previous block whenever the current block holds
+     under ~2 hours of frames, so playback always has a real sequence. */
+  if(newest-start<7200)start-=21600;
   for(var ts=start;ts<=newest;ts+=1800)out.push({time:ts,url:makeUrl(ts),native:6});
   return out;
 }
@@ -3311,6 +3368,11 @@ function probeRvCoverage(frame,done){
 function blockThin(frames){
   if(!frames.length)return frames;
   var newest=frames[frames.length-1],start=blockStartFor(newest.time);
+  /* Same single-frame trap as blockListFor: just after a block boundary
+     the thinned list collapses to one or two frames and playback has
+     nothing to animate — reach back into the previous block (the 6-hour
+     shift keeps the 30-minute grid alignment intact). */
+  if(newest.time-start<7200)start-=21600;
   var kept=frames.filter(function(f){return f.time>=start&&(f.time-start)%1800===0;});
   if(!kept.length||kept[kept.length-1].time!==newest.time)kept.push(newest);
   return kept;
@@ -3399,27 +3461,51 @@ function stopPlay(){playing=false;setPlayIcon();if(playTimer){clearTimeout(playT
    sliding forward on the refresh timers, so the loop always runs over
    recent data — never a frozen stretch of old frames repeating while
    the clock claims to be live. */
+var playLastStep=0;
 function scheduleStep(){
   if(playTimer)clearTimeout(playTimer);
   var frames=activeFrames();if(!frames.length)return;
   var atEnd=frameIdx>=frames.length-1;
   playTimer=setTimeout(function(){
+    playTimer=null;
     if(!playing)return;
-    var fr=activeFrames();if(!fr.length){stopPlay();return;}
-    showRadarFrame(frameIdx>=fr.length-1?0:frameIdx+1);
-    scheduleStep();
+    playLastStep=Date.now();
+    /* A throw inside a frame render must never kill the chain: before
+       this guard, one bad frame left `playing` true (pause icon showing)
+       with no timer pending — the timeline sat frozen forever. */
+    try{
+      var fr=activeFrames();if(!fr.length){stopPlay();return;}
+      showRadarFrame(frameIdx>=fr.length-1?0:frameIdx+1);
+    }catch(e){}
+    if(playing)scheduleStep();
   },atEnd?(FS_FADE_S*1000+2500):1500);
 }
 function startPlay(){
   if(playing||!activeFrames().length)return;
   if(animMode==='radar'&&!radarOn)return;
-  playing=true;setPlayIcon();
+  playing=true;playLastStep=Date.now();setPlayIcon();
   scheduleStep();
 }
 function togglePlay(){if(playing)stopPlay();else startPlay();}
 function maybeAutoPlay(){
   if(liveMode&&!playing&&activeFrames().length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)startPlay();
 }
+/* Playback watchdog: the step loop is a single setTimeout chain, and a
+   busy webview can drop or stall a timer (background throttling, a long
+   tile-recolor task) — `playing` then stays true with the pause icon up
+   while the radar time never advances. Every few seconds, if playback
+   claims to be running but no step has landed in 6 s, restart the chain.
+   The longest legitimate gap between steps is the ~3.65 s live-edge
+   hold, so 6 s only ever fires on a genuinely dead chain. */
+setInterval(function(){
+  if(!playing)return;
+  if(!activeFrames().length){stopPlay();return;}
+  if(Date.now()-playLastStep>6000){
+    if(playTimer){clearTimeout(playTimer);playTimer=null;}
+    playLastStep=Date.now();
+    scheduleStep();
+  }
+},4000);
 /* The LIVE button is lit only while live mode is on AND the view is
    following the newest frame — scrubbing back into history dims it,
    exactly like Zoom Earth's live indicator, so an old replayed frame
