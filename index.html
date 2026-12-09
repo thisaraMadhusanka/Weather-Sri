@@ -1005,6 +1005,25 @@ select.sel option{background:#0d1826;color:var(--ink)}
 .dayrow .mx{text-align:right}
 .rangebar{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.12)}
 .rangebar i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#f59e0b)}
+/* Forecast-list paint stability (the reported "some rows sometimes don't
+   show properly" bug): the daylist is the TALLEST glass panel on the page,
+   and on Android Chrome/WebView a tall backdrop-filtered surface is
+   rasterised in tiles that get dropped or evicted under GPU pressure —
+   random rows then paint partially (a date, a cloud, the % or the temps
+   missing while the range bar survives), exactly as in the user's
+   screenshot. Three compounding factors are removed for THIS panel only:
+   (1) its own blur backdrop-filter — replaced with a near-opaque gradient
+   in the same colours, so the panel is one cheap opaque layer;
+   (2) the .glass::before refract layer (an SVG-turbulence backdrop-filter
+   spanning the full height, stacked ABOVE the rows at z-index:1) — its
+   backdrop-filter is disabled here, keeping only the static rim gradient;
+   (3) the icons' infinite CSS animations inside the list — ~40 perpetual
+   animations constantly invalidated the panel's tiles; the icons keep
+   their full shapes (cloud, drops, bolt) but render statically here.
+   Everywhere else (hero, cards, nav) the glass + animated icons stay. */
+.daylist{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(165deg,rgba(20,36,56,.94),rgba(8,16,28,.96) 55%,rgba(13,24,40,.95))}
+.daylist::before{backdrop-filter:none;-webkit-backdrop-filter:none}
+.daylist svg.ic .rays,.daylist svg.ic .drift,.daylist svg.ic .drop,.daylist svg.ic .bolt,.daylist svg.ic .fogline{animation:none}
 .weekwait{padding:22px 18px;color:var(--ink-dim);font-size:.93rem;line-height:1.65;text-align:center}
 /* Province card details open IN the card (full live report grid), never by
    scrolling the user up to the Report section. */
@@ -1740,17 +1759,23 @@ function renderWeek(){
   }
   document.getElementById('weekLocName').textContent=LANG==='si'?selectedLoc.nameSi:selectedLoc.nameEn;
   var fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
-  var gMin=Math.min.apply(null,WEEK.map(function(d){return d.min;}))-1;
-  var gMax=Math.max.apply(null,WEEK.map(function(d){return d.max;}))+1;
+  /* Null-safe: Open-Meteo can return null temps / probability for far-out
+     days on some models. The old code called d.min.toFixed(0) unguarded —
+     a single null would throw mid-row and blank that row's numbers (or
+     abort the remaining rows). Missing values now render as '—' and the
+     row always renders completely. */
+  var gMin=Math.min.apply(null,WEEK.map(function(d){return isFinite(d.min)?d.min:99;}))-1;
+  var gMax=Math.max.apply(null,WEEK.map(function(d){return isFinite(d.max)?d.max:-99;}))+1;
   WEEK.forEach(function(d,i){
     var c=cond(d.code);var el=document.createElement('div');el.className='dayrow'+(i===0?' today':'');
-    var left=((d.min-gMin)/(gMax-gMin)*100).toFixed(1);var width=Math.max(8,(d.max-d.min)/(gMax-gMin)*100).toFixed(1);
+    var hasRange=isFinite(d.min)&&isFinite(d.max);
+    var left=hasRange?((d.min-gMin)/(gMax-gMin)*100).toFixed(1):0;var width=hasRange?Math.max(8,(d.max-d.min)/(gMax-gMin)*100).toFixed(1):0;
     el.innerHTML='<div class="d">'+fmt.format(new Date(d.d+'T12:00:00'))+'</div><div>'+icon(c.i)+'</div>'
-      +'<div class="rp" title="'+(LANG==='si'?c.si:c.en)+'">'+DROP+' '+(d.prob==null?'—':d.prob+'%')+'</div>'
-      +'<div class="mn">'+d.min.toFixed(0)+'°</div>'
+      +'<div class="rp" title="'+(LANG==='si'?c.si:c.en)+'">'+DROP+' '+((d.prob==null||!isFinite(d.prob))?'—':d.prob+'%')+'</div>'
+      +'<div class="mn">'+(hasRange?Math.round(d.min)+'°':'—')+'</div>'
       +'<div class="rangebar"><i style="left:'+left+'%;width:'+width+'%"></i></div>'
-      +'<div class="mx">'+d.max.toFixed(0)+'°</div>';
-    el.title=(LANG==='si'?c.si:c.en)+' · '+t().rainWord+' '+d.rain.toFixed(1)+' mm';
+      +'<div class="mx">'+(hasRange?Math.round(d.max)+'°':'—')+'</div>';
+    el.title=(LANG==='si'?c.si:c.en)+' · '+t().rainWord+' '+(isFinite(d.rain)?d.rain.toFixed(1):'0.0')+' mm';
     w.appendChild(el);
   });
 }
