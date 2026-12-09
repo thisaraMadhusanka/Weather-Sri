@@ -1054,6 +1054,7 @@ footer{margin-top:32px;color:var(--ink-faint);font-size:.79rem;line-height:1.6;b
 .news-item .ns{background:rgba(56,189,248,.16);color:#bae6fd;border:1px solid rgba(56,189,248,.32);padding:1px 8px;border-radius:999px;font-weight:700;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .news-state{padding:16px 10px;color:var(--ink-dim);font-size:.9rem}
 .news-note{color:var(--ink-faint);font-size:.8rem;line-height:1.55;margin:10px 4px 0}
+#news{margin-bottom:40px}
 #news .sec-head{margin-bottom:18px}
 .news-headline-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .news-pill{flex:none;display:inline-flex;align-items:center;gap:7px;margin-top:2px;padding:6px 10px;border-radius:999px;background:rgba(8,20,34,.58);border:1px solid rgba(125,211,252,.30);color:#bae6fd;font-size:.72rem;font-weight:800;white-space:nowrap}
@@ -1084,13 +1085,14 @@ footer{margin-top:32px;color:var(--ink-faint);font-size:.79rem;line-height:1.6;b
 .wxfx-sun{position:absolute;top:-24vmin;right:-24vmin;width:68vmin;height:68vmin;border-radius:50%;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(circle,rgba(255,219,130,.55) 0%,rgba(255,183,77,.20) 42%,rgba(255,183,77,0) 68%)}
 .wxfx-sun::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,205,100,.13) 0deg 7deg,transparent 7deg 17deg);-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 66%);mask-image:radial-gradient(circle,#000 0%,transparent 66%);animation:wxfx-rays 52s linear infinite}
 body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
+.wxfx-flash{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% -10%,rgba(224,242,255,.95),rgba(165,205,255,.5) 46%,rgba(150,190,255,0) 74%)}
 @keyframes wxfx-rays{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.wxfx-sun::before{animation:none}}
 
 /* ---------- Weather bot (real-time Three.js character) ----------
-   Fixed bottom-right, floating ABOVE the bottom app nav: its offset is
-   the nav's own safe-area padding plus the nav height, so the two never
-   overlap on phones or desktop. A local Three.js scene renders the bot
+   Fixed bottom-right, floating about 50px above the bottom edge (plus
+   the safe-area inset), just over the bottom app nav. A local Three.js
+   scene renders the bot
    as a glossy, rounded 3D character with real depth, shadows and
    weather props; the original SVG stays underneath only as a no-WebGL
    fallback. The bot's face, props and motion follow the weather code of
@@ -1099,7 +1101,7 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
    shiver, clear day -> sunglasses, sun pal and a wave, overcast -> a
    small cloud companion, fog -> fog lines, strong wind -> a flapping
    scarf and a lean, night -> closed eyes, moon and Zzz. */
-.botdock{position:fixed;right:14px;bottom:calc(max(env(safe-area-inset-bottom,0px),12px) + 68px);z-index:1250;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.botdock{position:fixed;right:14px;bottom:calc(max(env(safe-area-inset-bottom,0px),12px) + 50px);z-index:1250;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .bot-row{display:flex;align-items:flex-end;gap:6px}
 .wxbot{width:126px;height:126px;background:radial-gradient(circle at 50% 78%,rgba(56,189,248,.20),rgba(56,189,248,0) 62%);border:0;border-radius:50%;padding:0;cursor:pointer;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42));-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;overflow:visible}
 .bot-stage{position:absolute;inset:-5px -7px;display:block;pointer-events:none}
@@ -1169,6 +1171,12 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 @keyframes bot-scarf{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-8deg) translateX(2px)}}
 @keyframes bot-streak{0%{transform:translateX(7px);opacity:0}30%{opacity:.9}100%{transform:translateX(-11px);opacity:0}}
 @keyframes bot-antpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+@keyframes bot-scare{0%{transform:translateY(0) rotate(0deg)}16%{transform:translateY(-13px) rotate(-2.6deg)}32%{transform:translateY(0) rotate(2.1deg)}48%{transform:translateY(-6px) rotate(-1.7deg)}64%{transform:translateY(0) rotate(1.2deg)}80%{transform:translateY(-2px) rotate(-.6deg)}100%{transform:translateY(0) rotate(0deg)}}
+.wxbot.scared{animation:bot-scare .9s cubic-bezier(.36,.07,.19,.97)}
+.wxbot.scared .eyes-open,.wxbot.scared .eyes-happy{display:none}
+.wxbot.scared .eyes-worried{display:block}
+.wxbot.scared .mouth-smile,.wxbot.scared .mouth-o,.wxbot.scared .mouth-flat{display:none}
+.wxbot.scared .mouth-wavy{display:block}
 .bot-bubble{background:rgba(8,17,29,.9);border:1px solid rgba(255,255,255,.2);color:var(--ink);padding:9px 13px;border-radius:16px 16px 4px 16px;font-size:.83rem;font-weight:700;line-height:1.4;max-width:228px;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
 .bot-bubble[hidden]{display:none}
 .bot-panel{width:min(338px,calc(100vw - 28px));max-height:min(58vh,500px);display:flex;flex-direction:column;background:rgba(8,17,29,.9);border:1px solid rgba(255,255,255,.18);border-radius:22px;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 22px 50px rgba(0,0,0,.5);overflow:hidden}
@@ -1191,7 +1199,7 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 .bot-form .bot-send svg{width:18px;height:18px}
 @media (max-width:420px){.botdock{right:10px}.wxbot{width:108px;height:108px}.bot-bubble{max-width:178px;font-size:.78rem}.bot-panel{width:calc(100vw - 20px)}}
 @media (prefers-reduced-motion: reduce){
-  .bot-bob,.bot-shadow,.eyes-open .eye,.arm-r,.fx-sun .sunrays,.fx-rain line,.fx-bolt polygon,.fx-night text,.fx-wind .scarf,.fx-streaks line,.fx-fog line,.fx-cloudpal .drift2,.ant-ball,.wxbot[data-mood="rain"] .bot-lean,.wxbot[data-mood="storm"] .bot-lean{animation:none!important}
+  .bot-bob,.bot-shadow,.eyes-open .eye,.arm-r,.fx-sun .sunrays,.fx-rain line,.fx-bolt polygon,.fx-night text,.fx-wind .scarf,.fx-streaks line,.fx-fog line,.fx-cloudpal .drift2,.ant-ball,.wxbot[data-mood="rain"] .bot-lean,.wxbot[data-mood="storm"] .bot-lean,.wxbot.scared{animation:none!important}
 }
 
 </style>
@@ -1410,7 +1418,7 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 
 <!-- Ambient weather FX overlay: rain streaks / sun glow across the
      whole app, following the on-screen weather (see window._wxFxSet). -->
-<div class="wxfx" id="wxFx" aria-hidden="true"><div class="wxfx-sun"></div><canvas id="wxFxCanvas"></canvas></div>
+<div class="wxfx" id="wxFx" aria-hidden="true"><div class="wxfx-sun"></div><canvas id="wxFxCanvas"></canvas><div class="wxfx-flash" id="wxFxFlash"></div></div>
 
 <!-- Bottom app navigation -->
 <nav class="appnav" aria-label="App">
@@ -1731,6 +1739,7 @@ var BG_BY_KIND={sunny:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QCMRX
 var bgKind='',bgToken=0;
 function isDayNow(){var h=new Date().getHours();return h>=6&&h<18;}
 function setWeatherBg(code,day){
+  if(window._wxFxCode)window._wxFxCode(code,day);
   var kind;
   if(code>=95)kind='storm';
   else if(code===51||code===53||code===55||code===56||code===57||code===61||code===63||code===65||code===66||code===67||code===80||code===81||code===82)kind='rain';
@@ -3801,7 +3810,7 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
 /* Real-time 3D Weather Buddy. The character is modelled in the page with
    Three.js primitives and rounded geometry: a glossy aqua rounded body, a
    dark glass face screen, jointed capsule arms, an antenna, and separate
-   3D weather props for each mood. It reacts to pointer movement, blinks,
+   3D weather props for each mood. It always faces the viewer, blinks,
    bobs, waves on sunny reports, holds a coral umbrella in rain, and uses
    the existing data-mood attribute as its single source of truth. If
    WebGL or Three.js is unavailable, the button keeps its SVG fallback. */
@@ -3829,7 +3838,7 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
 
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(37,140/136,0.1,50);
-  camera.position.set(0.62,0.36,6.15);
+  camera.position.set(0,0.30,6.15);
   camera.lookAt(0,0.05,0);
   try{
     var pmrem=new THREE.PMREMGenerator(renderer);
@@ -4013,17 +4022,17 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
      character and every weather prop have constructed successfully. */
   button.classList.add('bot-3d-on');
 
-  var targetRY=0,targetRX=0,visible=true;
-  button.addEventListener('pointermove',function(e){
-    var r=button.getBoundingClientRect();if(!r.width)return;
-    targetRY=((e.clientX-r.left)/r.width-0.5)*0.62;
-    targetRX=-((e.clientY-r.top)/r.height-0.5)*0.24;
-    if(reduced)renderFrame(0);
-  });
-  button.addEventListener('pointerleave',function(){targetRY=0;targetRX=0;});
+  var visible=true;
+  /* The bot always faces the viewer straight-on: no pointer tracking and
+     no idle yaw, so it never appears turned to the side. */
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:0.05}).observe(button);
 
   var lastNow=performance.now();
+  var scareT=0;
+  /* Lightning startle, fired by the ambient FX driver on every strike
+     (window._botScare in the bot script relays it here): the bot hops,
+     trembles and throws both arms up for just under a second. */
+  window._botScare3D=function(){if(!reduced)scareT=1;};
   function renderFrame(t){
     var now=performance.now();
     var dt=reduced?0:Math.min((now-lastNow)/1000,0.05);
@@ -4031,8 +4040,14 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
     var time=reduced?0:t;
     bot.position.y=Math.sin(time*1.75)*0.045;
     bot.position.x=(mood==='rain'||mood==='storm')?Math.sin(time*34)*0.010:0;
-    bot.rotation.y+= (targetRY+Math.sin(time*0.65)*0.055-bot.rotation.y)*0.075;
-    bot.rotation.x+= (targetRX-bot.rotation.x)*0.075;
+    if(scareT>0){
+      var sp=1-scareT;
+      bot.position.y+=-Math.sin(sp*Math.PI)*0.06+Math.sin(sp*Math.PI*2)*0.05*scareT;
+      bot.position.x+=Math.sin(time*64)*0.022*scareT;
+      scareT=Math.max(0,scareT-dt/0.9);
+    }
+    bot.rotation.y=Math.sin(time*0.65)*0.03;
+    bot.rotation.x=0;
     bot.rotation.z=mood==='wind'?-0.065:0;
     bot.scale.y=1+Math.sin(time*2.1)*0.012;
     antennaBall.scale.setScalar(1+Math.sin(time*2.6)*0.10);
@@ -4043,6 +4058,7 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
     else if(mood==='rain'||mood==='storm')armR.rotation.z=-2.02+Math.sin(time*1.4)*0.04;
     else if(mood==='night')armR.rotation.z=-0.16+Math.sin(time*0.9)*0.03;
     else armR.rotation.z=armR.userData.base+Math.sin(time*1.7+0.6)*0.07;
+    if(scareT>0){armL.rotation.z=armL.userData.base-2.2*scareT;armR.rotation.z=armR.userData.base+2.2*scareT;}
     sunRays.rotation.z=time*0.35;
     sunCore.scale.setScalar(1+Math.sin(time*2.2)*0.045);
     drops.forEach(function(d){d.position.y-=dt*d.userData.speed*1.25;if(d.position.y<-0.95)d.position.y=1.85;});
@@ -4067,9 +4083,12 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
 
 <script>
 /* ---------- Ambient weather FX driver ----------
-   Rain/storm moods run a lightweight full-screen rain canvas; the
-   sunny mood is pure CSS (body[data-wxfx="sunny"] shows the sun glow).
-   Pauses while the tab is hidden; disabled under reduced motion. */
+   Rain/storm moods run a lightweight full-screen rain canvas — rain
+   falling across the whole app; storm mode adds irregular lightning
+   strikes (a jagged canvas bolt + a quick screen flash) that startle
+   the bot via window._botScare. The sunny mood is pure CSS
+   (body[data-wxfx="sunny"] shows the sun glow). Pauses while the tab
+   is hidden; disabled under reduced motion. */
 (function(){
 "use strict";
 var cv=document.getElementById('wxFxCanvas');if(!cv)return;
@@ -4078,9 +4097,9 @@ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduc
 var mode='off',raf=0,drops=[],W=0,H=0;
 function seed(){
   var heavy=mode==='storm';
-  var n=Math.round(Math.min(heavy?170:120,Math.max(40,(W*H)/(heavy?11000:15000))));
+  var n=Math.round(Math.min(heavy?210:150,Math.max(50,(W*H)/(heavy?9500:12500))));
   drops=[];
-  for(var i=0;i<n;i++)drops.push({x:Math.random()*(W+80)-40,y:Math.random()*H,l:10+Math.random()*14,s:(heavy?15:10)+Math.random()*9,o:0.10+Math.random()*0.22});
+  for(var i=0;i<n;i++)drops.push({x:Math.random()*(W+80)-40,y:Math.random()*H,l:10+Math.random()*14,s:(heavy?15:10)+Math.random()*9,o:0.16+Math.random()*0.30});
 }
 function size(){
   var dpr=Math.min(window.devicePixelRatio||1,1.5);
@@ -4093,7 +4112,7 @@ function frame(){
   raf=requestAnimationFrame(frame);
   if(document.hidden)return;
   ctx.clearRect(0,0,W,H);
-  ctx.lineWidth=1.15;ctx.lineCap='round';
+  ctx.lineWidth=1.35;ctx.lineCap='round';
   var slant=mode==='storm'?3.4:1.8;
   for(var i=0;i<drops.length;i++){
     var d=drops[i];
@@ -4102,18 +4121,60 @@ function frame(){
     d.y+=d.s;d.x+=slant*0.35;
     if(d.y>H+20){d.y=-20;d.x=Math.random()*(W+80)-40;}
   }
+  if(boltPts&&performance.now()<boltUntil){
+    ctx.save();
+    ctx.strokeStyle='rgba(240,249,255,.95)';ctx.lineWidth=2.4;ctx.shadowColor='rgba(165,220,255,.95)';ctx.shadowBlur=16;
+    ctx.beginPath();ctx.moveTo(boltPts[0][0],boltPts[0][1]);
+    for(var b=1;b<boltPts.length;b++)ctx.lineTo(boltPts[b][0],boltPts[b][1]);
+    ctx.stroke();ctx.restore();
+  }
 }
 function start(){if(!raf&&!reduced){size();raf=requestAnimationFrame(frame);}}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}if(W&&H)ctx.clearRect(0,0,W,H);}
+var boltPts=null,boltUntil=0,strikeTimer=0,flashEl=document.getElementById('wxFxFlash');
+/* Thunderstorms: irregular lightning strikes — a jagged bolt on the
+   canvas, a quick double flash across the whole app, and a startle for
+   the bot (window._botScare) on every strike. Strikes stay seconds
+   apart so the flashes never strobe; nothing strikes under reduced
+   motion. */
+function strike(){
+  if(mode!=='storm')return;
+  var bx=W*(0.12+Math.random()*0.76),by=-6,pts=[[bx,by]];
+  var segs=6+Math.floor(Math.random()*3);
+  for(var s2=1;s2<=segs;s2++){bx+=(Math.random()-0.5)*46;by+=(H*0.42)/segs*(0.7+Math.random()*0.6);pts.push([bx,by]);}
+  boltPts=pts;boltUntil=performance.now()+170;
+  if(flashEl){
+    flashEl.style.transition='none';flashEl.style.opacity='0.5';
+    setTimeout(function(){flashEl.style.transition='opacity .07s linear';flashEl.style.opacity='0.06';},70);
+    setTimeout(function(){flashEl.style.transition='opacity .09s linear';flashEl.style.opacity='0.30';},150);
+    setTimeout(function(){flashEl.style.transition='opacity .45s ease-out';flashEl.style.opacity='0';},250);
+  }
+  if(window._botScare)window._botScare();
+  strikeTimer=setTimeout(strike,2600+Math.random()*4600);
+}
+function strikeStart(){if(reduced||strikeTimer)return;strikeTimer=setTimeout(strike,900+Math.random()*1600);}
+function strikeStop(){if(strikeTimer){clearTimeout(strikeTimer);strikeTimer=0;}boltPts=null;if(flashEl){flashEl.style.transition='none';flashEl.style.opacity='0';}}
 window.addEventListener('resize',function(){if(mode==='rain'||mode==='storm')size();});
 window._wxFxSet=function(m){
   document.body.setAttribute('data-wxfx',m==='sunny'?'sunny':'off');
   var next=(m==='rain'||m==='storm')?m:'off';
-  if(next===mode)return;
+  if(next===mode){if(mode==='storm')strikeStart();return;}
   var was=mode;mode=next;
-  if(mode==='off')stop();
+  if(mode==='off'){stop();strikeStop();}
   else if(was==='off')start();
   else size(); /* rain <-> storm: re-seed at the new density/speed */
+  if(mode==='storm')strikeStart();else strikeStop();
+};
+/* The sky-background driver knows only the weather code; let it feed the
+   FX layer too, so the falling rain / sunshine follows EVERY weather
+   render (boot snapshot, province renders, live reports alike) and not
+   just the full live-report path that feeds the bot. */
+window._wxFxCode=function(code,day){
+  var m='off';
+  if(code>=95)m='storm';
+  else if([51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(code)>-1)m='rain';
+  else if((code===0||code===1||code===2)&&day)m='sunny';
+  window._wxFxSet(m);
 };
 })();
 </script>
@@ -4319,6 +4380,16 @@ function botApplyMood(){
   var bub=document.getElementById('botBubble');
   if(bub&&!botOpened){var fn=botTxt().bubble[m];if(fn)bub.textContent=fn(window._botData.place);}
 }
+/* Called by the ambient FX driver on every lightning strike: the bot
+   startles — a hop-and-tremble (the .scared class on the button, which
+   also swaps the fallback SVG to its worried face) plus the in-scene
+   3D startle when the Three.js buddy is live. */
+window._botScare=function(){
+  var el=document.getElementById('wxBot');if(!el)return;
+  el.classList.remove('scared');void el.offsetWidth;el.classList.add('scared');
+  setTimeout(function(){el.classList.remove('scared');},950);
+  if(window._botScare3D)window._botScare3D();
+};
 function botSummary(){
   var b=window._botData,c=cond(b.code);
   return botTxt().summary(b.place,LANG==='si'?c.si:c.en,f1(b.temp),f1(b.feels),f1(b.wind),b.hum,f1(b.rain));
