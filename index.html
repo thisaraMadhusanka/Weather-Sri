@@ -2618,6 +2618,11 @@ function fsClear(kind){fsHide(kind);FS[kind].cache={};FS[kind].loaded={};}
 function showRadarFrame(i){
   var frames=activeFrames();if(!frames.length)return;
   frameIdx=Math.max(0,Math.min(i,frames.length-1));
+  /* "Following live" is a property of what is ON SCREEN, not of how it
+     got there: stepping onto the newest frame during playback lights
+     the LIVE button exactly as tapping LIVE or ⏭ does, and looping
+     back to an old frame dims it again. */
+  followLive=frameIdx>=frames.length-1;
   if(animMode==='sat')fsShow('sat',frameIdx);
   else if(radarOn)fsShow('radar',frameIdx);
   document.getElementById('frameRange').value=frameIdx;
@@ -2983,10 +2988,13 @@ function setPlayIcon(){var el=document.getElementById('playIco');if(el)el.innerH
 function stopPlay(){playing=false;setPlayIcon();if(playTimer){clearTimeout(playTimer);playTimer=null;}}
 /* Playback, Zoom Earth style: step forward at a calm pace with the
    crossfade melting between frames, HOLD on the newest frame (the live
-   edge) for a beat, then loop back to the start of the window. The
-   window itself keeps sliding forward on the refresh timers, so the
-   loop always runs over recent data — never a frozen stretch of old
-   frames repeating while the clock claims to be live. */
+   edge) for a clear ~2.5 s AFTER its crossfade has settled — the fade
+   itself takes FS_FADE_S, so the wrap is scheduled that much later,
+   otherwise the fully-visible hold shrinks to about one ordinary step —
+   then loop back to the start of the window. The window itself keeps
+   sliding forward on the refresh timers, so the loop always runs over
+   recent data — never a frozen stretch of old frames repeating while
+   the clock claims to be live. */
 function scheduleStep(){
   if(playTimer)clearTimeout(playTimer);
   var frames=activeFrames();if(!frames.length)return;
@@ -2996,7 +3004,7 @@ function scheduleStep(){
     var fr=activeFrames();if(!fr.length){stopPlay();return;}
     showRadarFrame(frameIdx>=fr.length-1?0:frameIdx+1);
     scheduleStep();
-  },atEnd?2600:1500);
+  },atEnd?(FS_FADE_S*1000+2500):1500);
 }
 function startPlay(){
   if(playing||!activeFrames().length)return;
