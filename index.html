@@ -2121,11 +2121,11 @@ function initWindParticles(){
    Streets = OpenStreetMap. Dark = Esri Dark Gray Canvas. Radar/clouds = RainViewer. */
 var map=null,allFrames=[],pastCount=0,frameIdx=0,playing=false,playTimer=null;
 var satFrames=[],animMode='radar',stormsOn=true,stormGroup=null,satAnimLayer=null;
-var currentBase='sat',radarOn=true,cloudsOn=false,liveMode=true;
+var currentBase='sat',radarOn=true,cloudsOn=false,liveMode=true,followLive=true;
 var baseSat=null,baseStreet=null,baseDark=null,radarLayer=null,radarOld=null,satOld=null,cloudsLayer=null,selectedMarker=null,userMarker=null,userCircle=null,satFramePath=null;
-var radarTimer=null,weatherTimer=null,stormTimer=null;
+var radarTimer=null,weatherTimer=null,stormTimer=null,frameTimer=null;
 var himawariFrames=[],imergFrames=[],radarSource='rainviewer',satSource='himawari';
-var rvNoCoverage=false,lastRvFrames=null,lastRvPast=0,lastImergBuild=0;
+var rvNoCoverage=false,lastRvFrames=null,lastRvPast=0,lastImergBuild=0,lastFallbackBuild=0;
 function gibsUrl(){
   var d=new Date(Date.now()-86400000);
   var ds=d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);
@@ -2156,10 +2156,27 @@ function syncTimeline(){
   var frames=activeFrames();var fr=document.getElementById('frameRange');
   fr.max=Math.max(0,frames.length-1);fr.value=Math.min(frameIdx,Math.max(0,frames.length-1));
 }
+/* Adopt a freshly built frame list WITHOUT dropping the loaded layers
+   (the frame cache is keyed by timestamp — see fsMake — so frames that
+   survive the slide keep their tiles and the change is a crossfade, not
+   a blink). Position: if the user is following live, land on the new
+   newest frame; otherwise stay on the frame closest to the time they
+   were looking at. Returns the index to show. */
+function adoptFrames(kind,newFrames){
+  var cur=kind==='sat'?satFrames:allFrames;
+  var idx=newFrames.length-1;
+  if(cur.length&&!followLive){
+    var ct=cur[Math.min(frameIdx,cur.length-1)].time,best=-1,bd=1e18;
+    newFrames.forEach(function(f,i){var d=Math.abs(f.time-ct);if(d<bd){bd=d;best=i;}});
+    if(best>=0)idx=best;
+  }
+  if(kind==='sat')satFrames=newFrames;else allFrames=newFrames;
+  return idx;
+}
 function applyImergFrames(){
   if(!imergFrames.length||!map)return;
-  allFrames=imergFrames;pastCount=imergFrames.length;frameIdx=imergFrames.length-1;
-  resetRadarLayer();syncTimeline();showRadarFrame(frameIdx);syncLayerOrder();maybeAutoPlay();
+  frameIdx=adoptFrames('radar',imergFrames);pastCount=imergFrames.length;
+  syncTimeline();showRadarFrame(frameIdx);syncLayerOrder();maybeAutoPlay();
 }
 /* Probe the newest available GIBS frame by loading one real tile as an image —
    image loads succeed in webviews where fetch() is blocked. A plain onload is
@@ -2207,14 +2224,15 @@ function showRadarOff(){
   document.getElementById('radarStep').textContent=t().radarOff;
 }
 function buildFallbackFrames(){
+  lastFallbackBuild=Date.now();
   var nowS=Math.floor(Date.now()/1000);
   probeLatest(himawariUrl,Math.floor((nowS-2400)/600)*600,600,12,function(t){
     if(t==null)return;
     himawariFrames=[];
     for(var i=17;i>=0;i--)himawariFrames.push({time:t-i*600,url:himawariUrl(t-i*600),native:6});
     if(satSource==='himawari'){
-      satFrames=himawariFrames;
-      if(animMode==='sat'){resetSatLayer();syncTimeline();showRadarFrame(Math.min(frameIdx,Math.max(0,satFrames.length-1)));maybeAutoPlay();}
+      var hi=adoptFrames('sat',himawariFrames);
+      if(animMode==='sat'){frameIdx=hi;syncTimeline();showRadarFrame(frameIdx);maybeAutoPlay();}
     }
     if(cloudsLayer&&!satFramePath)cloudsLayer.setUrl(himawariUrl(t));
   });
@@ -2230,6 +2248,22 @@ function buildFallbackFrames(){
        no echoes over Sri Lanka and was waiting for these frames. */
     if(radarSource==='imerg'||rvNoCoverage){radarSource='imerg';rvNoCoverage=false;applyImergFrames();}
   });
+}
+/* The GIBS fallback frame lists (IMERG rain, Himawari clouds) are built
+   from timestamps computed at build time, so without a rebuild the
+   animation window stays frozen at whatever "now" was when the page
+   loaded — the reported bug: the same hours-old stretch (21:00 → 02:00)
+   looping forever under a lit LIVE badge, never advancing to the real
+   current time. On the user's phone the RainViewer fetch fails
+   outright, so this rebuild is the ONLY path that can move the window
+   there. It re-probes for the newest available frames; adoptFrames()
+   then slides the window forward, following the live edge when the
+   user is on it, and the timestamp-keyed layer cache keeps it a smooth
+   crossfade instead of a reload. */
+function refreshFallbackFrames(){
+  if(!map)return;
+  if(Date.now()-lastFallbackBuild<10*60*1000)return;
+  buildFallbackFrames();
 }
 /* Basemap health: if the active basemap's tile host is unreachable from this
    device (blocked host, dead CDN), Leaflet just shows an empty dark map.
@@ -2284,7 +2318,8 @@ function frameLabel(){
   var hm=dt.toLocaleTimeString(LANG==='si'?'si-LK':'en-GB',{hour:'2-digit',minute:'2-digit'});
   document.getElementById('radarTime').textContent=(sameDay?t().todayW+' ':'')+hm;
   var modeLbl=animMode==='sat'?(LANG==='si'?'චන්ද්‍රිකා':'Satellite'):(radarSource==='imerg'?t().estRain:'');
-  document.getElementById('radarStep').textContent=(modeLbl?modeLbl+' · ':'')+((animMode==='sat'||frameIdx<pastCount)?t().observed:t().nowcast)+' · '+dt.toLocaleDateString(LANG==='si'?'si-LK':'en-GB',{day:'numeric',month:'short'});
+  var atLiveEdge=frameIdx>=frames.length-1;
+  document.getElementById('radarStep').textContent=(modeLbl?modeLbl+' · ':'')+((animMode==='sat'||frameIdx<pastCount)?t().observed:t().nowcast)+' · '+dt.toLocaleDateString(LANG==='si'?'si-LK':'en-GB',{day:'numeric',month:'short'})+(atLiveEdge?' · '+t().live:'');
 }
 window._updateFrameLabel=frameLabel;
 function ensureSatLayer(){
@@ -2476,12 +2511,21 @@ function getRecolorLayer(){
    approach (fresh layer per frame, old layer dropped on a fixed timer)
    flashed the bare basemap whenever tiles were slower than the timer,
    which is exactly the ugly blink this replaces. */
-var FS={radar:{cache:{},loaded:{},cur:null,req:-1},sat:{cache:{},loaded:{},cur:null,req:-1}};
+var FS={radar:{cache:{},loaded:{},cur:null,reqKey:null},sat:{cache:{},loaded:{},cur:null,reqKey:null}};
 function fsFrames(kind){return kind==='sat'?satFrames:allFrames;}
 function fsTarget(kind){return kind==='sat'?Math.min(1,opacityVal()+0.15):opacityVal();}
+/* Frame layers are cached by SOURCE + TIMESTAMP, never by list index:
+   the frame window slides forward on every refresh (old frames drop
+   off the back, new ones append at the live edge), so an index-keyed
+   cache would either show the wrong time at an index or force a full
+   clear-and-reload — the blink this replaces. Keyed by time, a refresh
+   reuses every still-valid loaded layer and only genuinely new frames
+   download, which is what makes the slide smooth. */
+function fsKey(kind,f){return (kind==='sat'?satSource:radarSource)+':'+(f?f.time:0);}
 function fsMake(kind,idx){
-  var st=FS[kind];if(st.cache[idx])return st.cache[idx];
+  var st=FS[kind];
   var f=fsFrames(kind)[idx];if(!f)return null;
+  var key=fsKey(kind,f);if(st.cache[key])return st.cache[key];
   var frameOpts={opacity:0,className:'wx-layer'+(kind==='radar'?' wx-smooth':''),attribution:kind==='sat'?(satSource==='rainviewer'?'Satellite © RainViewer':'Satellite © NASA GIBS · Himawari-9'):(radarSource==='imerg'?'Rain estimate © NASA GIBS IMERG':'Radar © RainViewer'),zIndex:kind==='sat'?8:10,maxNativeZoom:f.native||18};
   /* BOTH radar sources go through the recolor layer: RainViewer tiles are
      re-graded onto the legend blues, IMERG tiles are remapped from their
@@ -2490,8 +2534,9 @@ function fsMake(kind,idx){
   var ly;
   if(kind==='radar'){frameOpts.recolorMode=radarSource;ly=new (getRecolorLayer())(f.url,frameOpts);}
   else ly=L.tileLayer(f.url,frameOpts);
-  ly.on('load',function(){st.loaded[idx]=1;if(st.req===idx&&st.cur!==ly)fsSwap(kind,idx,ly);});
-  st.cache[idx]=ly;return ly;
+  ly.on('load',function(){st.loaded[key]=1;if(st.reqKey===key&&st.cur!==ly)fsSwap(kind,idx,ly);});
+  ly._fsKey=key;
+  st.cache[key]=ly;return ly;
 }
 /* Slow, smooth frame changes (user request): incoming and outgoing frames
    crossfade over ~1.15 s instead of cutting, so the animation melts from
@@ -2534,33 +2579,39 @@ function fsSwap(kind,idx,ly){
 }
 function fsShow(kind,idx){
   var st=FS[kind];var frames=fsFrames(kind);if(!frames.length||!map)return;
-  idx=Math.max(0,Math.min(idx,frames.length-1));st.req=idx;
+  idx=Math.max(0,Math.min(idx,frames.length-1));
+  var key=fsKey(kind,frames[idx]);st.reqKey=key;
   var ly=fsMake(kind,idx);if(!ly)return;
   if(!map.hasLayer(ly)){if(ly._opTween){ly._opTween.kill();ly._opTween=null;}ly._opVal=0;ly.setOpacity(0);ly.addTo(map);}
-  if(st.loaded[idx]||REDUCED_MOTION)fsSwap(kind,idx,ly);
+  if(st.loaded[key]||REDUCED_MOTION)fsSwap(kind,idx,ly);
   /* Watchdog: if the layer's 'load' event never lands (a tile queue stuck
      on a slow connection), fade the frame in anyway after a few seconds —
      a partially loaded frame beats a radar that never appears at all. */
   if(st.watch)clearTimeout(st.watch);
   st.watch=setTimeout(function(){
-    if(st.req===idx&&st.cur!==ly&&map&&map.hasLayer(ly))fsSwap(kind,idx,ly);
+    if(st.reqKey===key&&st.cur!==ly&&map&&map.hasLayer(ly))fsSwap(kind,idx,ly);
   },7000);
-  /* preload the neighbouring frames at opacity 0 so the next change is instant */
-  [idx+1,idx-1].forEach(function(j){
+  /* preload the neighbouring frames at opacity 0 so the next change is
+     instant — two ahead, because playback steps forward and a frame
+     that is already loaded crossfades instead of cutting in late */
+  [idx+1,idx+2,idx-1].forEach(function(j){
     if(j<0||j>=frames.length)return;
     var pl=fsMake(kind,j);if(pl&&!map.hasLayer(pl)){pl.setOpacity(0);pl.addTo(map);}
   });
-  /* prune layers far from the current frame to bound memory */
+  /* prune layers outside the ±2-frame window around the current frame
+     (by timestamp key, so frames that slid out of the list go too) */
+  var valid={};valid[key]=1;
+  for(var j2=idx-2;j2<=idx+2;j2++){if(j2>=0&&j2<frames.length)valid[fsKey(kind,frames[j2])]=1;}
+  if(st.cur&&st.cur._fsKey)valid[st.cur._fsKey]=1;
   Object.keys(st.cache).forEach(function(k){
-    var j=+k;
-    if(Math.abs(j-idx)>2&&st.cache[j]!==st.cur){if(map.hasLayer(st.cache[j]))map.removeLayer(st.cache[j]);delete st.cache[j];delete st.loaded[j];}
+    if(!valid[k]&&st.cache[k]!==st.cur){if(map.hasLayer(st.cache[k]))map.removeLayer(st.cache[k]);delete st.cache[k];delete st.loaded[k];}
   });
 }
 function fsHide(kind){
   var st=FS[kind];if(!st)return;
   if(st.watch){clearTimeout(st.watch);st.watch=null;}
   Object.keys(st.cache).forEach(function(k){var ly=st.cache[k];if(ly._opTween){ly._opTween.kill();ly._opTween=null;}if(map&&map.hasLayer(ly))map.removeLayer(ly);});
-  st.cur=null;st.req=-1;
+  st.cur=null;st.reqKey=null;
   if(kind==='sat'){satAnimLayer=null;satOld=null;}else{radarLayer=null;radarOld=null;}
 }
 function fsClear(kind){fsHide(kind);FS[kind].cache={};FS[kind].loaded={};}
@@ -2571,6 +2622,7 @@ function showRadarFrame(i){
   else if(radarOn)fsShow('radar',frameIdx);
   document.getElementById('frameRange').value=frameIdx;
   frameLabel();
+  syncLiveBtn();
 }
 function syncLayerOrder(){
   if(!map)return;
@@ -2824,12 +2876,8 @@ function installRvFrames(){
   if(!lastRvFrames||!lastRvFrames.length)return;
   radarSource='rainviewer';
   pastCount=lastRvPast;
-  allFrames=lastRvFrames;
-  var fr=document.getElementById('frameRange');
-  fr.max=Math.max(0,allFrames.length-1);
-  if(frameIdx>=allFrames.length||frameIdx===0)frameIdx=Math.max(0,pastCount-1);
-  fr.value=frameIdx;
-  resetRadarLayer();
+  frameIdx=adoptFrames('radar',lastRvFrames);
+  syncTimeline();
   showRadarFrame(frameIdx);
 }
 /* Probe one real RainViewer tile over Sri Lanka (the z7 tile containing
@@ -2897,7 +2945,7 @@ function fetchRadarFrames(retries){
           installRvFrames();
         }else if(imergFrames.length){
           radarSource='imerg';rvNoCoverage=false;
-          if(Date.now()-lastImergBuild>35*60*1000)buildFallbackFrames();
+          refreshFallbackFrames();
           applyImergFrames();
         }else{
           rvNoCoverage=true;
@@ -2910,58 +2958,94 @@ function fetchRadarFrames(retries){
     var satArr=Array.isArray(si)?si:((si&&si.past)||[]);
     if(satArr.length){
       satSource='rainviewer';
-      satFrames=satArr.map(function(f){return {time:f.time,url:host+f.path+'/256/{z}/{x}/{y}/0/0_0.png',native:7};});
+      var satIdx=adoptFrames('sat',satArr.map(function(f){return {time:f.time,url:host+f.path+'/256/{z}/{x}/{y}/0/0_0.png',native:7};}));
       satFramePath=satArr[satArr.length-1].path;
-      resetSatLayer();
-      if(animMode==='sat'){syncTimeline();showRadarFrame(Math.min(frameIdx,satFrames.length-1));}
+      if(animMode==='sat'){frameIdx=satIdx;syncTimeline();showRadarFrame(frameIdx);}
     }
     if(cloudsLayer){cloudsLayer.setUrl(cloudsUrl());cloudsLayer.options.maxNativeZoom=satFramePath?7:6;}
     syncLayerOrder();
     maybeAutoPlay();
   }).catch(function(){
     if(retries<2){setTimeout(function(){fetchRadarFrames(retries+1);},3000);}
-    else if(radarSource!=='imerg'){radarSource='imerg';if(imergFrames.length)applyImergFrames();else showRadarOff();}
+    else{
+      /* The phone-webview path: the RainViewer fetch itself is what
+         fails here, so without this the app would re-show the frame
+         list built at page load forever. Rebuild the GIBS fallback
+         window (staleness-gated) so the timeline keeps sliding to the
+         newest available data even when this feed never answers. */
+      refreshFallbackFrames();
+      if(radarSource!=='imerg'){radarSource='imerg';if(imergFrames.length)applyImergFrames();else showRadarOff();}
+    }
   });
 }
 var PLAY_SVG='<path d="M7 4.5v15l13-7.5z"/>',PAUSE_SVG='<path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/>';
 function setPlayIcon(){var el=document.getElementById('playIco');if(el)el.innerHTML=playing?PAUSE_SVG:PLAY_SVG;}
-function stopPlay(){playing=false;setPlayIcon();if(playTimer){clearInterval(playTimer);playTimer=null;}}
+function stopPlay(){playing=false;setPlayIcon();if(playTimer){clearTimeout(playTimer);playTimer=null;}}
+/* Playback, Zoom Earth style: step forward at a calm pace with the
+   crossfade melting between frames, HOLD on the newest frame (the live
+   edge) for a beat, then loop back to the start of the window. The
+   window itself keeps sliding forward on the refresh timers, so the
+   loop always runs over recent data — never a frozen stretch of old
+   frames repeating while the clock claims to be live. */
+function scheduleStep(){
+  if(playTimer)clearTimeout(playTimer);
+  var frames=activeFrames();if(!frames.length)return;
+  var atEnd=frameIdx>=frames.length-1;
+  playTimer=setTimeout(function(){
+    if(!playing)return;
+    var fr=activeFrames();if(!fr.length){stopPlay();return;}
+    showRadarFrame(frameIdx>=fr.length-1?0:frameIdx+1);
+    scheduleStep();
+  },atEnd?2600:1500);
+}
 function startPlay(){
   if(playing||!activeFrames().length)return;
   if(animMode==='radar'&&!radarOn)return;
   playing=true;setPlayIcon();
-  playTimer=setInterval(function(){showRadarFrame((frameIdx+1)%activeFrames().length);},1700);
+  scheduleStep();
 }
 function togglePlay(){if(playing)stopPlay();else startPlay();}
 function maybeAutoPlay(){
   if(liveMode&&!playing&&activeFrames().length&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)startPlay();
 }
+/* The LIVE button is lit only while live mode is on AND the view is
+   following the newest frame — scrubbing back into history dims it,
+   exactly like Zoom Earth's live indicator, so an old replayed frame
+   can never sit under a lit LIVE badge again. */
+function syncLiveBtn(){
+  var b=document.getElementById('liveBtn');if(!b)return;
+  var on=liveMode&&followLive;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+}
 function setLiveMode(on){
   liveMode=on;
-  var b=document.getElementById('liveBtn');
-  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
   if(on){
     fetchRadarFrames();
+    refreshFallbackFrames();
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)startPlay();
     if(radarTimer)clearInterval(radarTimer);
     if(weatherTimer)clearInterval(weatherTimer);
+    if(frameTimer)clearInterval(frameTimer);
     radarTimer=setInterval(fetchRadarFrames,5*60*1000);
     weatherTimer=setInterval(refreshLive,10*60*1000);
+    frameTimer=setInterval(refreshFallbackFrames,10*60*1000);
     stormTimer=setInterval(fetchStorms,30*60*1000);
   }else{
     stopPlay();
     if(radarTimer){clearInterval(radarTimer);radarTimer=null;}
     if(weatherTimer){clearInterval(weatherTimer);weatherTimer=null;}
+    if(frameTimer){clearInterval(frameTimer);frameTimer=null;}
     if(stormTimer){clearInterval(stormTimer);stormTimer=null;}
   }
+  syncLiveBtn();
 }
 /* Always-live behaviour: the page re-fetches from the free live sources
    (Open-Meteo, RainViewer, NASA GIBS, GDACS) on the timers above for as long
    as it is open — today, tomorrow, any day — and refreshes immediately when
    the user returns to the tab or the connection comes back. Only when a feed
    is unreachable does it fall back to the labelled 8 Dec 2026 snapshot. */
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&liveMode){fetchRadarFrames();refreshLive();fetchStorms();}});
-window.addEventListener('online',function(){if(liveMode){fetchRadarFrames();refreshLive();fetchStorms();}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&liveMode){fetchRadarFrames();refreshFallbackFrames();refreshLive();fetchStorms();}});
+window.addEventListener('online',function(){if(liveMode){fetchRadarFrames();refreshFallbackFrames();refreshLive();fetchStorms();}});
 function initMap(){
   if(typeof L==='undefined'){document.getElementById('radarStep').textContent=t().mapFail;var bf=document.getElementById('mapBoot');if(bf)bf.textContent=t().mapFail;return;}
   var bootEl=document.getElementById('mapBoot');if(bootEl)bootEl.classList.add('hide');
@@ -3123,8 +3207,18 @@ function initMap(){
   document.getElementById('zoomInBtn').addEventListener('click',function(){if(map)map.zoomIn();});
   document.getElementById('zoomOutBtn').addEventListener('click',function(){if(map)map.zoomOut();});
   document.getElementById('playBtn').addEventListener('click',togglePlay);
-  document.getElementById('liveBtn').addEventListener('click',function(){setLiveMode(!liveMode);});
-  document.getElementById('frameRange').addEventListener('input',function(){stopPlay();showRadarFrame(parseInt(this.value,10));});
+  document.getElementById('liveBtn').addEventListener('click',function(){
+    /* LIVE means "newest frame, kept current" (Zoom Earth): tapping it
+       jumps to the live edge and resumes following as new frames land;
+       tapping it while already live-and-following turns live mode off. */
+    if(liveMode&&followLive){setLiveMode(false);return;}
+    followLive=true;
+    if(!liveMode)setLiveMode(true);else{fetchRadarFrames();refreshFallbackFrames();}
+    var fr2=activeFrames();if(fr2.length)showRadarFrame(fr2.length-1);
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)startPlay();
+    syncLiveBtn();
+  });
+  document.getElementById('frameRange').addEventListener('input',function(){stopPlay();var v=parseInt(this.value,10);showRadarFrame(v);followLive=v>=activeFrames().length-1;syncLiveBtn();});
   document.getElementById('opacityRange').addEventListener('input',function(){
     /* The slider is authoritative: cancel any running crossfade on the
        animated layers and sync their fade state to the chosen opacity. */
@@ -3133,7 +3227,7 @@ function initMap(){
     if(cloudsLayer)cloudsLayer.setOpacity(opacityVal());
     if(satAnimLayer){satAnimLayer.setOpacity(Math.min(1,opacityVal()+0.15));satAnimLayer._opVal=Math.min(1,opacityVal()+0.15);}
   });
-  document.getElementById('nextBtn').addEventListener('click',function(){stopPlay();showRadarFrame(activeFrames().length-1);});
+  document.getElementById('nextBtn').addEventListener('click',function(){stopPlay();showRadarFrame(activeFrames().length-1);followLive=true;syncLiveBtn();});
   document.getElementById('animRadarBtn').addEventListener('click',function(){setAnimMode('radar');});
   document.getElementById('animSatBtn').addEventListener('click',function(){setAnimMode('sat');});
   document.getElementById('layerRadarBtn').addEventListener('click',function(){
