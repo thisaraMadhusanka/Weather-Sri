@@ -1149,9 +1149,10 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 .arm-r{transform-box:fill-box;transform-origin:50% 10%}
 .wxbot[data-mood="sunny"] .arm-r{animation:bot-wave 1.7s ease-in-out infinite}
 /* Fallback bot, rain/storm: the right arm swings up so its hand lands on
-   the umbrella's hook handle — the bot holds the umbrella up, same as
-   the 3D buddy. (81deg about the shoulder puts the hand at ~(78,68),
-   right on the hook at (79,70).) */
+   the umbrella pole — the bot holds the umbrella up, same as the 3D
+   buddy. (81deg about the shoulder puts the hand at ~(76,67), right on
+   the pole at x=77, just above its hook; the canopy is centred on that
+   same x=77 axis, so the pole meets it in the middle.) */
 .wxbot[data-mood="rain"] .arm-r,.wxbot[data-mood="storm"] .arm-r{transform:rotate(81deg)}
 .fx-sun .sunrays{transform-box:fill-box;transform-origin:center;animation:bot-spin 16s linear infinite}
 .fx-rain line{animation:bot-dropfall 1.15s linear infinite}
@@ -1522,8 +1523,7 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
           <g class="fx fx-fog" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round" opacity=".85">
             <line x1="45" y1="71" x2="75" y2="71"/><line class="f2" x1="48" y1="74.5" x2="72" y2="74.5"/>
           </g>
-          <circle cx="60" cy="88" r="6.6" fill="rgba(255,255,255,.35)"/>
-          <path d="M61.8 84 L58.2 88.8 h2.4 L59.4 92 L63.2 87 h-2.4 L62 84 z" fill="#f59e0b"/>
+
           <!-- Right arm is drawn AFTER the body and face so it stays in
                FRONT of the bot — in rain/storm it rotates up (CSS above)
                and its hand must land visibly on the umbrella handle. -->
@@ -1531,9 +1531,9 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
           <g class="fx fx-wind"><path class="scarf" d="M38 79 q22 8 44 0 l11 6 -4 8.5 -12 -5.5 q-19 5.5 -35 -1 z" fill="#f59e0b" stroke="#d97706" stroke-width=".8"/></g>
         </g></g>
         <g class="fx fx-umbrella">
-          <path d="M60 13 L85 63" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <path d="M85 63 q1.5 7 -6 7.5" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <path d="M14 40 Q60 -10 106 40 Q95 31 85 40 Q75 31 65 40 Q60 35 55 40 Q45 31 35 40 Q25 31 14 40 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M77 17 L77 66" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M77 66 q1 7.5 -6.5 8" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M37 40 Q77 -8 117 40 Q107 32 97 40 Q87 32 77 40 Q67 32 57 40 Q47 32 37 40 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.6" stroke-linejoin="round"/>
         </g>
         <g class="fx fx-rain" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round">
           <line x1="18" y1="48" x2="16" y2="58"/><line class="d2" x1="31" y1="43" x2="29" y2="53"/><line class="d3" x1="93" y1="45" x2="91" y2="55"/><line class="d4" x1="104" y1="51" x2="102" y2="61"/>
@@ -4029,19 +4029,17 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
   var wavePts=[new THREE.Vector3(-0.17,0.15,0.82),new THREE.Vector3(-0.085,0.19,0.82),new THREE.Vector3(0,0.13,0.82),new THREE.Vector3(0.085,0.19,0.82),new THREE.Vector3(0.17,0.15,0.82)];
   var mouthWavy=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wavePts),24,0.022,8,false),cyanGlow,0,0,0,bot);mouthWavy.castShadow=false;
 
-  var badge=mesh(new THREE.CylinderGeometry(0.17,0.17,0.055,28),cream,0,-0.43,0.73,bot);
-  badge.rotation.x=Math.PI/2;
-  var boltShape=new THREE.Shape();
-  boltShape.moveTo(0.035,0.11);boltShape.lineTo(-0.065,0.005);boltShape.lineTo(-0.005,0.005);boltShape.lineTo(-0.04,-0.105);boltShape.lineTo(0.07,-0.01);boltShape.lineTo(0.005,-0.01);boltShape.lineTo(0.035,0.11);
-  var badgeBolt=mesh(new THREE.ExtrudeGeometry(boltShape,{depth:0.025,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.006,bevelSegments:1}),amber,0,-0.43,0.78,bot);
-  badgeBolt.castShadow=false;
+  /* No chest badge: the old cream disc + bolt medallion sat low and
+     off-centre on the belly panel and read as a stray circle that had
+     fallen out of place on the bot's front. The belly panel alone is
+     the front now — clean, with nothing stuck on it. */
 
   function makeArm(side){
-    /* Arms sit at the body's FRONT corners (z 0.46), not at its mid-depth:
+    /* Arms sit at the body's FRONT corners (z 0.58), not at its mid-depth:
        at z 0.02 they hung behind the body's front face (z ~0.64) and read
        as pushed to the back. Forward, they hang visibly in front of the
        body, and the raised right hand lands on the umbrella pole. */
-    var g=new THREE.Group();g.position.set(0.88*side,0.08,0.46);bot.add(g);
+    var g=new THREE.Group();g.position.set(0.88*side,0.08,0.58);bot.add(g);
     var a=capsule(0.13,0.43,aquaSoft,0,-0.29,0,g);a.rotation.z=0.08*side;
     var hand=mesh(new THREE.SphereGeometry(0.145,20,14),cream,0,-0.60,0.01,g);hand.scale.set(1,0.88,1);
     g.userData.base=side<0?0.28:-0.28;g.rotation.z=g.userData.base;return g;
@@ -4061,17 +4059,22 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
   mesh(shadeGeo,glass,-0.27,0,0,shades);mesh(shadeGeo,glass,0.27,0,0,shades);
   mesh(new THREE.BoxGeometry(0.2,0.045,0.045),glass,0,0.035,0,shades);
 
-  /* The umbrella group is shifted left and forward so its pole and hook
-     handle meet the bot's raised right hand (see the rain/storm arm angle
-     in the render loop): in rain and thunderstorms the bot visibly GRIPS
-     the umbrella, it does not just float beside a raised arm. */
-  var umbrella=new THREE.Group();umbrella.position.set(-0.02,0.18,0.30);root.add(umbrella);
-  var canopy=mesh(new THREE.SphereGeometry(1.18,36,14,0,Math.PI*2,0,Math.PI/2),coral,0,1.10,0,umbrella);
+  /* The umbrella is ONE centred assembly, parented to the bot so it bobs
+     with him and the grip can never drift apart: canopy, pole and hook
+     handle all share the group's single vertical axis (local x/z = 0 —
+     the pole used to sit 0.49 to the side of the canopy's centre, so the
+     umbrella looked crooked and off its middle), and the group stands
+     exactly where the raised right hand lands (see the rain/storm arm
+     angle in the render loop): hand at ~(0.43, 0.48, 0.58), in FRONT of
+     the body, wrapped on the pole just above the hook. In rain and
+     thunderstorms the bot visibly GRIPS a properly centred umbrella. */
+  var umbrella=new THREE.Group();umbrella.position.set(0.43,0.20,0.56);bot.add(umbrella);
+  var canopy=mesh(new THREE.SphereGeometry(1.18,36,14,0,Math.PI*2,0,Math.PI/2),coral,0,1.02,0,umbrella);
   canopy.scale.set(1,0.48,0.72);
-  for(var sc=0;sc<8;sc++){var a2=sc/8*Math.PI*2;var tip=mesh(new THREE.SphereGeometry(0.045,10,8),physical(0xfff7ed,0.4,0),Math.cos(a2)*1.16,1.10,Math.sin(a2)*0.84,umbrella);tip.castShadow=false;}
-  mesh(new THREE.CylinderGeometry(0.032,0.032,0.28,10),cream,0,1.34,0,umbrella);
-  var pole=mesh(new THREE.CylinderGeometry(0.028,0.028,1.05,10),cream,0.49,0.72,0.10,umbrella);pole.rotation.z=0.06;
-  var handle=mesh(new THREE.TorusGeometry(0.11,0.026,10,20,Math.PI),cream,0.52,0.20,0.10,umbrella);handle.rotation.z=Math.PI;
+  for(var sc=0;sc<8;sc++){var a2=sc/8*Math.PI*2;var tip=mesh(new THREE.SphereGeometry(0.045,10,8),physical(0xfff7ed,0.4,0),Math.cos(a2)*1.16,1.02,Math.sin(a2)*0.84,umbrella);tip.castShadow=false;}
+  mesh(new THREE.CylinderGeometry(0.032,0.032,0.24,10),cream,0,1.58,0,umbrella);
+  var pole=mesh(new THREE.CylinderGeometry(0.028,0.028,1.02,10),cream,0,0.51,0,umbrella);
+  var handle=mesh(new THREE.TorusGeometry(0.10,0.026,10,20,Math.PI),cream,0.10,-0.02,0,umbrella);handle.rotation.z=Math.PI;
   var rainGroup=new THREE.Group();root.add(rainGroup);
   var dropMat=physical(0x38bdf8,0.12,0,{transparent:true,opacity:0.78,emissive:0x0369a1,emissiveIntensity:0.28,depthWrite:false});
   var drops=[];
