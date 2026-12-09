@@ -1148,12 +1148,12 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 .eyes-open .eye{transform-box:fill-box;transform-origin:center;animation:bot-blink 4.8s infinite}
 .arm-r{transform-box:fill-box;transform-origin:50% 10%}
 .wxbot[data-mood="sunny"] .arm-r{animation:bot-wave 1.7s ease-in-out infinite}
-/* Fallback bot, rain/storm: the right arm swings up so its hand lands on
-   the umbrella pole — the bot holds the umbrella up, same as the 3D
-   buddy. (81deg about the shoulder puts the hand at ~(76,67), right on
-   the pole at x=77, just above its hook; the canopy is centred on that
-   same x=77 axis, so the pole meets it in the middle.) */
-.wxbot[data-mood="rain"] .arm-r,.wxbot[data-mood="storm"] .arm-r{transform:rotate(81deg)}
+/* Fallback bot, rain/storm: the hanging side arm is hidden and replaced
+   by the grip arm drawn inside the umbrella group — a diagonal arm
+   across the FRONT of the body whose hand wraps the umbrella pole on
+   the bot's centre line (x=60, the canopy centred on that same axis),
+   the same pose as the 3D buddy. */
+.wxbot[data-mood="rain"] .arm-r,.wxbot[data-mood="storm"] .arm-r{display:none}
 .fx-sun .sunrays{transform-box:fill-box;transform-origin:center;animation:bot-spin 16s linear infinite}
 .fx-rain line{animation:bot-dropfall 1.15s linear infinite}
 .fx-rain line.d2{animation-delay:.35s}
@@ -1531,9 +1531,21 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
           <g class="fx fx-wind"><path class="scarf" d="M38 79 q22 8 44 0 l11 6 -4 8.5 -12 -5.5 q-19 5.5 -35 -1 z" fill="#f59e0b" stroke="#d97706" stroke-width=".8"/></g>
         </g></g>
         <g class="fx fx-umbrella">
-          <path d="M77 17 L77 66" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <path d="M77 66 q1 7.5 -6.5 8" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <path d="M37 40 Q77 -8 117 40 Q107 32 97 40 Q87 32 77 40 Q67 32 57 40 Q47 32 37 40 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Umbrella CENTRED on the bot: pole and canopy share the
+               bot's centre line x=60. The grip arm reaches diagonally
+               across the front of the body and its hand wraps the pole
+               just above the hook. -->
+          <path d="M90 71 L63 59" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+          <!-- The grip hand: a palm disc BEHIND the pole with three
+               finger arcs wrapping OVER the pole's front, so it reads
+               as a hand holding the pole — not a loose circle. -->
+          <circle cx="60" cy="58" r="6.2" fill="#e8f8ff" stroke="#7dd3fc" stroke-width="1.3"/>
+          <path d="M60 14 L60 62" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 62 q1 7.5 -6.5 8" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="#38bdf8" stroke-width="1.7" fill="none" stroke-linecap="round">
+            <path d="M54.8 54.6 q5.2 2.8 10.4 0"/><path d="M54.4 58.2 q5.6 2.8 11.2 0"/><path d="M54.8 61.8 q5.2 2.8 10.4 0"/>
+          </g>
+          <path d="M20 40 Q60 -8 100 40 Q90 32 80 40 Q70 32 60 40 Q50 32 40 40 Q30 32 20 40 Z" fill="#fb7185" stroke="#e11d48" stroke-width="1.6" stroke-linejoin="round"/>
         </g>
         <g class="fx fx-rain" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round">
           <line x1="18" y1="48" x2="16" y2="58"/><line class="d2" x1="31" y1="43" x2="29" y2="53"/><line class="d3" x1="93" y1="45" x2="91" y2="55"/><line class="d4" x1="104" y1="51" x2="102" y2="61"/>
@@ -1563,8 +1575,8 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 <script>
 var LANG='en';
 var I18N={
- en:{feels:'Feels like',humidity:'Humidity',wind:'Wind',rainToday:'Rain today',range:'Today min – max',myLoc:'My location',openMap:'Live map',liveCond:'Live conditions',snapCond:'Snapshot conditions',mapTitle:'Live weather map',mapSub:'Animated satellite & rain radar, storm tracks and live wind flow — only your location is marked on the map',layersTitle:'Layers',layerRadar:'Rain radar',layerClouds:'Satellite clouds',layerWind:'Wind flow',markers:'Districts',baseSat:'Satellite',baseStreet:'Streets',baseDark:'Dark',legendRain:'Rain:',legDrizzle:'Drizzle',legLight:'Light',legMod:'Moderate',legHeavy:'Heavy',legVHeavy:'Very heavy',legCalm:'Calm',legBreeze:'Breeze',legWindy:'Windy',legStrong:'Strong',legStorm:'Storm alert:',legMinor:'Minor',legHigh:'High',legSevere:'Severe',legMarks:'Map marks:',legSelected:'Selected place',legendWind:'Wind flow:',opacity:'Layer opacity',reportTitle:'Weather report',reportSub:'Your live location loads automatically — or search any town, or pick a province / district',useLoc:'Use my location',allView:'All — view all 9 provinces',selProv:'Province',selDist:'District',citySearchL:'Search a town or city',cityPh:'Type a town — e.g. Ella, Negombo, Baddegama',cityNone:'No town matches — check the spelling, or pick a district below',loadReport:'Show report',gustL:'Gusts',rainTodayL:'Rain today',pressure:'Pressure',sunrise:'Sunrise',uvMax:'UV Index (max)',hourlyTitle:'Next 12 hours',provTitle:'Weather by province',provSub:'Tap a card — its full report opens right here, inside the card',weekTitle:'14-day forecast',weekSub:'Daily outlook for the selected place · rain, rain chance and temperature range',weekLocating:'Finding your location…',weekWaiting:'Your 14-day forecast loads here for the district you are in, as soon as your location is found. If location is off, pick your district in the Report section above and tap “Show report”.',hum:'Humidity',windL:'Wind',rain:'Rain today',rangeL:'Today',tapMore:'Details & advice ▾',tapLess:'Close ▴',riskHigh:'HIGH RISK',riskMod:'MODERATE',riskLow:'LOWER RISK',live:'Live',snap:'Snapshot',loading:'Loading…',failed:'Live data unavailable — showing snapshot',navHome:'Home',navMap:'Map',navReport:'Report',navProv:'Provinces',navForecast:'Forecast',allProvinces:'All provinces',locDenied:'Location not available. Allow location permission in your browser, or pick a province/district.',locLoading:'Finding your location and loading the report…',yourLoc:'Your location',reportFor:'Report:',rainWord:'Rain',nowcast:'Forecast',observed:'Observed',windAt:'Wind',nextHours:'temperature · next 12 hours',radarOff:'Radar feed unavailable right now.',mapFail:'Map failed to load — check your connection and reload.',locHere:'Showing live weather for your current location.',locAutoOff:'Location is off — tap “Use my location”, or pick your district below to load its forecast.',layerStorms:'Storm tracks',animTitle:'Animate',animSat:'Satellite',estRain:'Satellite rain estimate',todayW:'Today',legendBtn:'Legend',layerOff:'Rain radar is off — turn it on in Layers',mapLoading:'Loading the live map…',newsTitle:'Weather news',newsSub:'Latest Sri Lanka weather headlines from Google News — tap a headline to read the full story',newsNote:'Headlines via Google News. The Department of Meteorology (meteo.gov.lk) and the Disaster Management Centre publish warnings on their own websites but offer no public live feed — for official warnings, always follow the alert above and meteo.gov.lk.'},
- si:{feels:'දැනෙන උෂ්ණත්වය',humidity:'ආර්ද්‍රතාවය',wind:'සුළඟ',rainToday:'අද වැස්ස',range:'අද අවම – උපරිම',myLoc:'මගේ ස්ථානය',openMap:'සජීවී සිතියම',liveCond:'සජීවී තත්ත්වය',snapCond:'Snapshot තත්ත්වය',mapTitle:'සජීවී කාලගුණ සිතියම',mapSub:'චලනය වන චන්ද්‍රිකා සහ වැසි රේඩාර්, කුණාටු ගමන් මාර්ග සහ සජීවී සුළං ප්‍රවාහය — සිතියමේ පෙන්වන්නේ ඔබේ ස්ථානය පමණි',layersTitle:'ස්ථර',layerRadar:'වැසි රේඩාර්',layerClouds:'චන්ද්‍රිකා වලාකුළු',layerWind:'සුළං ප්‍රවාහය',markers:'දිස්ත්‍රික්ක',baseSat:'චන්ද්‍රිකා',baseStreet:'වීදි',baseDark:'අඳුරු',legendRain:'වැස්ස:',legDrizzle:'ඉතා සැහැල්ලු',legLight:'සැහැල්ලු',legMod:'මධ්‍යම',legHeavy:'තද',legVHeavy:'ඉතා තද',legCalm:'නිශ්චල',legBreeze:'මද සුළඟ',legWindy:'සුළං සහිත',legStrong:'තද සුළඟ',legStorm:'කුණාටු අවවාදය:',legMinor:'සුළු',legHigh:'ඉහළ',legSevere:'දරුණු',legMarks:'සිතියම් සලකුණු:',legSelected:'තෝරාගත් ස්ථානය',legendWind:'සුළං ප්‍රවාහය:',opacity:'ස්ථර පැහැදිලි බව',reportTitle:'කාලගුණ වාර්තාව',reportSub:'ඔබේ location එක ස්වයංක්‍රීයව පූරණය වේ — නැත්නම් ඕනෑම නගරයක් සොයන්න, හෝ පළාතක් / දිස්ත්‍රික්කයක් තෝරන්න',useLoc:'මගේ Location එක භාවිතා කරන්න',allView:'සියල්ල — පළාත් 9 ම බලන්න',selProv:'පළාත',selDist:'දිස්ත්‍රික්කය',citySearchL:'නගරය සොයන්න',cityPh:'නගරයේ නම type කරන්න — උදා: ඇල්ල, මීගමුව, බද්දේගම',cityNone:'ගැලපෙන නගරයක් නැත — අක්ෂර වින්‍යාසය බලන්න, නැත්නම් පහළින් දිස්ත්‍රික්කයක් තෝරන්න',loadReport:'වාර්තාව පෙන්වන්න',gustL:'සුළං වේගය (gust)',rainTodayL:'අද වැස්ස',pressure:'පීඩනය',sunrise:'හිරු උදාව',uvMax:'UV දර්ශකය (උපරිම)',hourlyTitle:'ඉදිරි පැය 12',provTitle:'පළාත් අනුව කාලගුණය',provSub:'කාඩ්පතක් ඔබන්න — එම පළාතේ සම්පූර්ණ වාර්තාව කාඩ්පත තුළම මෙතැනින් විවෘත වේ',weekTitle:'දින 14 අනාවැකිය',weekSub:'තෝරාගත් ස්ථානය සඳහා දෛනික අනාවැකිය · වැස්ස, වැසි සම්භාවිතාව සහ උෂ්ණත්ව පරාසය',weekLocating:'ඔබේ ස්ථානය සොයමින්…',weekWaiting:'ඔබ සිටින දිස්ත්‍රික්කයට අදාළ දින 14 අනාවැකිය, ඔබේ location එක ලැබුණු විගස මෙහි පූරණය වේ. Location එක අක්‍රිය නම්, ඉහළ Report කොටසින් ඔබේ දිස්ත්‍රික්කය තෝරා “වාර්තාව පෙන්වන්න” ඔබන්න.',hum:'ආර්ද්‍රතාවය',windL:'සුළඟ',rain:'අද වැස්ස',rangeL:'අද උෂ්ණත්වය',tapMore:'විස්තර සහ උපදෙස් ▾',tapLess:'වසන්න ▴',riskHigh:'ඉහළ අවදානම',riskMod:'මධ්‍යම අවදානම',riskLow:'අඩු අවදානම',live:'සජීවී',snap:'Snapshot',loading:'පූරණය වෙමින්…',failed:'සජීවී දත්ත ලැබුණේ නැත — snapshot එක පෙන්වයි',navHome:'මුල් පිටුව',navMap:'සිතියම',navReport:'වාර්තාව',navProv:'පළාත්',navForecast:'අනාවැකිය',allProvinces:'සියලුම පළාත්',locDenied:'Location එක ලැබුණේ නැත. Browser එකේ location අවසරය දෙන්න, නැත්නම් පළාත/දිස්ත්‍රික්කය තෝරන්න.',locLoading:'ඔබේ location එක සොයමින් සහ වාර්තාව පූරණය කරමින්…',yourLoc:'ඔබේ ස්ථානය',reportFor:'වාර්තාව:',rainWord:'වැස්ස',nowcast:'අනාවැකිය',observed:'නිරීක්ෂිත',windAt:'සුළඟ',nextHours:'උෂ්ණත්වය · ඉදිරි පැය 12',radarOff:'රේඩාර් දත්ත දැනට ලැබෙන්නේ නැත.',mapFail:'සිතියම පූරණය වුණේ නැත — සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',locHere:'ඔබ සිටින ස්ථානයේ සජීවී කාලගුණය පෙන්වයි.',locAutoOff:'Location එක අක්‍රියයි — “මගේ Location එක” ඔබන්න, නැත්නම් පහළින් ඔබේ දිස්ත්‍රික්කය තෝරා එහි අනාවැකිය පූරණය කරන්න.',layerStorms:'කුණාටු ගමන් මාර්ග',animTitle:'චලනය',animSat:'චන්ද්‍රිකා',estRain:'චන්ද්‍රිකා වැසි ඇස්තමේන්තුව',todayW:'අද',legendBtn:'සංකේත',layerOff:'වැසි රේඩාර් එක අක්‍රියයි — Layers වලින් සක්‍රිය කරන්න',mapLoading:'සජීවී සිතියම පූරණය වෙමින්…',newsTitle:'කාලගුණ පුවත්',newsSub:'Google News වෙතින් ශ්‍රී ලංකාවේ නවතම කාලගුණ පුවත් — සම්පූර්ණ විස්තරය කියවීමට පුවත ඔබන්න',newsNote:'පුවත් Google News හරහා ලැබේ. කාලගුණ විද්‍යා දෙපාර්තමේන්තුව (meteo.gov.lk) සහ ආපදා කළමනාකරණ මධ්‍යස්ථානය නිවේදන පළ කරන්නේ ඔවුන්ගේම වෙබ් අඩවිවලයි — පොදු සජීවී feed එකක් නැත. නිල අවවාද සඳහා ඉහළ නිවේදනය සහ meteo.gov.lk අනුගමනය කරන්න.'}
+ en:{feels:'Feels like',humidity:'Humidity',wind:'Wind',rainToday:'Rain today',range:'Today min – max',myLoc:'My location',openMap:'Live map',liveCond:'Live conditions',snapCond:'Snapshot conditions',mapTitle:'Live weather map',mapSub:'Animated satellite & rain radar, storm tracks and live wind flow — only your location is marked on the map',layersTitle:'Layers',layerRadar:'Rain radar',layerClouds:'Satellite clouds',layerWind:'Wind flow',markers:'Districts',baseSat:'Satellite',baseStreet:'Streets',baseDark:'Dark',legendRain:'Rain:',legDrizzle:'Drizzle',legLight:'Light',legMod:'Moderate',legHeavy:'Heavy',legVHeavy:'Very heavy',legCalm:'Calm',legBreeze:'Breeze',legWindy:'Windy',legStrong:'Strong',legStorm:'Storm alert:',legMinor:'Minor',legHigh:'High',legSevere:'Severe',legMarks:'Map marks:',legSelected:'Selected place',legendWind:'Wind flow:',opacity:'Layer opacity',reportTitle:'Weather report',reportSub:'Your live location loads automatically — or search any town, or pick a province / district',useLoc:'Use my location',allView:'All — view all 9 provinces',selProv:'Province',selDist:'District',citySearchL:'Search a town or city',cityPh:'Type a town — e.g. Ella, Negombo, Baddegama',cityNone:'No town matches — check the spelling, or pick a district below',loadReport:'Show report',gustL:'Gusts',rainTodayL:'Rain today',pressure:'Pressure',sunrise:'Sunrise',uvMax:'UV Index (max)',hourlyTitle:'Next 12 hours',provTitle:'Weather by province',provSub:'Tap a card — its full report opens right here, inside the card',weekTitle:'14-day forecast',weekSub:'Daily outlook for the selected place · rain, rain chance and temperature range',weekLocating:'Finding your location…',weekWaiting:'Your 14-day forecast loads here for the district you are in, as soon as your location is found. If location is off, pick your district in the Report section above and tap “Show report”.',hum:'Humidity',windL:'Wind',rain:'Rain today',rangeL:'Today',tapMore:'Details & advice ▾',tapLess:'Close ▴',riskHigh:'HIGH RISK',riskMod:'MODERATE',riskLow:'LOWER RISK',live:'Live',snap:'Snapshot',loading:'Loading…',failed:'Live data unavailable — showing snapshot',navHome:'Home',navMap:'Map',navReport:'Report',navProv:'Provinces',navForecast:'Forecast',allProvinces:'All provinces',locDenied:'Location not available. Allow location permission in your browser, or pick a province/district.',locLoading:'Finding your location and loading the report…',yourLoc:'Your location',reportFor:'Report:',rainWord:'Rain',nowcast:'Forecast',observed:'Observed',modelEst:'Model estimate',windAt:'Wind',nextHours:'temperature · next 12 hours',radarOff:'Radar feed unavailable right now.',mapFail:'Map failed to load — check your connection and reload.',locHere:'Showing live weather for your current location.',locAutoOff:'Location is off — tap “Use my location”, or pick your district below to load its forecast.',layerStorms:'Storm tracks',animTitle:'Animate',animSat:'Satellite',estRain:'Satellite rain estimate',todayW:'Today',legendBtn:'Legend',layerOff:'Rain radar is off — turn it on in Layers',mapLoading:'Loading the live map…',newsTitle:'Weather news',newsSub:'Latest Sri Lanka weather headlines from Google News — tap a headline to read the full story',newsNote:'Headlines via Google News. The Department of Meteorology (meteo.gov.lk) and the Disaster Management Centre publish warnings on their own websites but offer no public live feed — for official warnings, always follow the alert above and meteo.gov.lk.'},
+ si:{feels:'දැනෙන උෂ්ණත්වය',humidity:'ආර්ද්‍රතාවය',wind:'සුළඟ',rainToday:'අද වැස්ස',range:'අද අවම – උපරිම',myLoc:'මගේ ස්ථානය',openMap:'සජීවී සිතියම',liveCond:'සජීවී තත්ත්වය',snapCond:'Snapshot තත්ත්වය',mapTitle:'සජීවී කාලගුණ සිතියම',mapSub:'චලනය වන චන්ද්‍රිකා සහ වැසි රේඩාර්, කුණාටු ගමන් මාර්ග සහ සජීවී සුළං ප්‍රවාහය — සිතියමේ පෙන්වන්නේ ඔබේ ස්ථානය පමණි',layersTitle:'ස්ථර',layerRadar:'වැසි රේඩාර්',layerClouds:'චන්ද්‍රිකා වලාකුළු',layerWind:'සුළං ප්‍රවාහය',markers:'දිස්ත්‍රික්ක',baseSat:'චන්ද්‍රිකා',baseStreet:'වීදි',baseDark:'අඳුරු',legendRain:'වැස්ස:',legDrizzle:'ඉතා සැහැල්ලු',legLight:'සැහැල්ලු',legMod:'මධ්‍යම',legHeavy:'තද',legVHeavy:'ඉතා තද',legCalm:'නිශ්චල',legBreeze:'මද සුළඟ',legWindy:'සුළං සහිත',legStrong:'තද සුළඟ',legStorm:'කුණාටු අවවාදය:',legMinor:'සුළු',legHigh:'ඉහළ',legSevere:'දරුණු',legMarks:'සිතියම් සලකුණු:',legSelected:'තෝරාගත් ස්ථානය',legendWind:'සුළං ප්‍රවාහය:',opacity:'ස්ථර පැහැදිලි බව',reportTitle:'කාලගුණ වාර්තාව',reportSub:'ඔබේ location එක ස්වයංක්‍රීයව පූරණය වේ — නැත්නම් ඕනෑම නගරයක් සොයන්න, හෝ පළාතක් / දිස්ත්‍රික්කයක් තෝරන්න',useLoc:'මගේ Location එක භාවිතා කරන්න',allView:'සියල්ල — පළාත් 9 ම බලන්න',selProv:'පළාත',selDist:'දිස්ත්‍රික්කය',citySearchL:'නගරය සොයන්න',cityPh:'නගරයේ නම type කරන්න — උදා: ඇල්ල, මීගමුව, බද්දේගම',cityNone:'ගැලපෙන නගරයක් නැත — අක්ෂර වින්‍යාසය බලන්න, නැත්නම් පහළින් දිස්ත්‍රික්කයක් තෝරන්න',loadReport:'වාර්තාව පෙන්වන්න',gustL:'සුළං වේගය (gust)',rainTodayL:'අද වැස්ස',pressure:'පීඩනය',sunrise:'හිරු උදාව',uvMax:'UV දර්ශකය (උපරිම)',hourlyTitle:'ඉදිරි පැය 12',provTitle:'පළාත් අනුව කාලගුණය',provSub:'කාඩ්පතක් ඔබන්න — එම පළාතේ සම්පූර්ණ වාර්තාව කාඩ්පත තුළම මෙතැනින් විවෘත වේ',weekTitle:'දින 14 අනාවැකිය',weekSub:'තෝරාගත් ස්ථානය සඳහා දෛනික අනාවැකිය · වැස්ස, වැසි සම්භාවිතාව සහ උෂ්ණත්ව පරාසය',weekLocating:'ඔබේ ස්ථානය සොයමින්…',weekWaiting:'ඔබ සිටින දිස්ත්‍රික්කයට අදාළ දින 14 අනාවැකිය, ඔබේ location එක ලැබුණු විගස මෙහි පූරණය වේ. Location එක අක්‍රිය නම්, ඉහළ Report කොටසින් ඔබේ දිස්ත්‍රික්කය තෝරා “වාර්තාව පෙන්වන්න” ඔබන්න.',hum:'ආර්ද්‍රතාවය',windL:'සුළඟ',rain:'අද වැස්ස',rangeL:'අද උෂ්ණත්වය',tapMore:'විස්තර සහ උපදෙස් ▾',tapLess:'වසන්න ▴',riskHigh:'ඉහළ අවදානම',riskMod:'මධ්‍යම අවදානම',riskLow:'අඩු අවදානම',live:'සජීවී',snap:'Snapshot',loading:'පූරණය වෙමින්…',failed:'සජීවී දත්ත ලැබුණේ නැත — snapshot එක පෙන්වයි',navHome:'මුල් පිටුව',navMap:'සිතියම',navReport:'වාර්තාව',navProv:'පළාත්',navForecast:'අනාවැකිය',allProvinces:'සියලුම පළාත්',locDenied:'Location එක ලැබුණේ නැත. Browser එකේ location අවසරය දෙන්න, නැත්නම් පළාත/දිස්ත්‍රික්කය තෝරන්න.',locLoading:'ඔබේ location එක සොයමින් සහ වාර්තාව පූරණය කරමින්…',yourLoc:'ඔබේ ස්ථානය',reportFor:'වාර්තාව:',rainWord:'වැස්ස',nowcast:'අනාවැකිය',observed:'නිරීක්ෂිත',modelEst:'ආකෘති ඇස්තමේන්තුව',windAt:'සුළඟ',nextHours:'උෂ්ණත්වය · ඉදිරි පැය 12',radarOff:'රේඩාර් දත්ත දැනට ලැබෙන්නේ නැත.',mapFail:'සිතියම පූරණය වුණේ නැත — සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',locHere:'ඔබ සිටින ස්ථානයේ සජීවී කාලගුණය පෙන්වයි.',locAutoOff:'Location එක අක්‍රියයි — “මගේ Location එක” ඔබන්න, නැත්නම් පහළින් ඔබේ දිස්ත්‍රික්කය තෝරා එහි අනාවැකිය පූරණය කරන්න.',layerStorms:'කුණාටු ගමන් මාර්ග',animTitle:'චලනය',animSat:'චන්ද්‍රිකා',estRain:'චන්ද්‍රිකා වැසි ඇස්තමේන්තුව',todayW:'අද',legendBtn:'සංකේත',layerOff:'වැසි රේඩාර් එක අක්‍රියයි — Layers වලින් සක්‍රිය කරන්න',mapLoading:'සජීවී සිතියම පූරණය වෙමින්…',newsTitle:'කාලගුණ පුවත්',newsSub:'Google News වෙතින් ශ්‍රී ලංකාවේ නවතම කාලගුණ පුවත් — සම්පූර්ණ විස්තරය කියවීමට පුවත ඔබන්න',newsNote:'පුවත් Google News හරහා ලැබේ. කාලගුණ විද්‍යා දෙපාර්තමේන්තුව (meteo.gov.lk) සහ ආපදා කළමනාකරණ මධ්‍යස්ථානය නිවේදන පළ කරන්නේ ඔවුන්ගේම වෙබ් අඩවිවලයි — පොදු සජීවී feed එකක් නැත. නිල අවවාද සඳහා ඉහළ නිවේදනය සහ meteo.gov.lk අනුගමනය කරන්න.'}
 };
 var CONDS={0:{en:'Clear sky',si:'පැහැදිලි අහස',i:'sun'},1:{en:'Mainly clear',si:'බොහෝ දුරට පැහැදිලියි',i:'sun'},2:{en:'Partly cloudy',si:'අර්ධ වලාකුළු',i:'cloudsun'},3:{en:'Overcast',si:'වලාකුළින් බරයි',i:'cloud'},45:{en:'Fog',si:'මීදුම',i:'fog'},48:{en:'Fog',si:'මීදුම',i:'fog'},51:{en:'Light drizzle',si:'සැහැල්ලු පොද වැස්ස',i:'drizzle'},53:{en:'Drizzle',si:'පොද වැස්ස',i:'drizzle'},55:{en:'Drizzle',si:'පොද වැස්ස',i:'drizzle'},61:{en:'Rain',si:'වැස්ස',i:'rain'},63:{en:'Rain',si:'වැස්ස',i:'rain'},65:{en:'Heavy rain',si:'තද වැස්ස',i:'rain'},80:{en:'Rain showers',si:'කඩින් කඩ තද වැසි',i:'rain'},81:{en:'Rain showers',si:'කඩින් කඩ තද වැසි',i:'rain'},82:{en:'Violent showers',si:'ඉතා තද වැසි',i:'rain'},95:{en:'Thunderstorm',si:'අකුණු සහිත වැස්ස',i:'storm'},96:{en:'Thunderstorm, hail',si:'අකුණු සහ හිමකැට වැස්ස',i:'storm'},99:{en:'Thunderstorm, hail',si:'අකුණු සහ හිමකැට වැස්ස',i:'storm'}};
 /* Weather icons: hand-built inline SVGs animated with CSS keyframes
@@ -2541,7 +2553,11 @@ function adoptFrames(kind,newFrames){
 }
 function applyImergFrames(){
   if(!imergFrames.length||!map)return;
-  frameIdx=adoptFrames('radar',imergFrames);pastCount=imergFrames.length;
+  frameIdx=adoptFrames('radar',imergFrames);
+  /* pastCount counts only the OBSERVED (satellite) frames — any
+     model-estimate gap-fill frames appended after them are past the
+     observed edge and label themselves "Model estimate" (frameLabel). */
+  pastCount=0;imergFrames.forEach(function(f){if(!f.model)pastCount++;});
   syncTimeline();showRadarFrame(frameIdx);syncLayerOrder();maybeAutoPlay();
 }
 /* Probe the newest available GIBS frame by loading one real tile as an image —
@@ -2617,6 +2633,97 @@ function blockListFor(makeUrl,newest){
   for(var ts=start;ts<=newest;ts+=1800)out.push({time:ts,url:makeUrl(ts),native:6});
   return out;
 }
+/* ---------- Model-estimate gap fill (IMERG lag) ----------
+   NASA IMERG near-real-time data is published roughly 6 HOURS behind
+   real time, and there is no open ground-radar feed covering Sri Lanka
+   (RainViewer has no echoes here), so the satellite is the only
+   OBSERVED rain source — and on its own the timeline always ended
+   ~6 hours ago (e.g. at 14:00 the newest frame was 08:00), which read
+   as the radar being stuck. The gap from the newest observed frame up
+   to the current 30-minute step is therefore filled with frames
+   rendered locally from Open-Meteo MODEL precipitation on a coarse
+   grid around Sri Lanka. These frames are a different kind of data
+   and are labelled as such everywhere they appear: the frame objects
+   carry model:true, fsMake renders them as canvas image overlays (not
+   GIBS tiles), and frameLabel calls them "Model estimate" with source
+   "Open-Meteo model" — never "Observed". If the model fetch fails
+   (offline, blocked host), the timeline simply keeps the observed
+   frames only, exactly as before. */
+var MODEL_BOUNDS=[[3.4,76.6],[12.2,85.4]];
+function modelGridPoints(){
+  var pts=[];
+  for(var la=4.2;la<=11.41;la+=0.8)for(var lo=77.4;lo<=84.61;lo+=0.8)pts.push([Math.round(la*100)/100,Math.round(lo*100)/100]);
+  return pts;
+}
+function mercY(lat){var r=lat*Math.PI/180;return Math.log(Math.tan(Math.PI/4+r/2));}
+/* Draw one model frame: a soft radial-gradient rain cell per grid
+   point, coloured on the same blue legend scale as the radar tiles
+   (pale sky → royal → deep navy by mm/h), positioned with the same
+   Mercator latitude mapping Leaflet's image overlay uses, so the
+   cells sit on the right places on the map. Returns a data URL. */
+function renderModelFrame(pts,vals){
+  var W=900,H=900;
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var cx=cv.getContext('2d');
+  var latMin=MODEL_BOUNDS[0][0],lonMin=MODEL_BOUNDS[0][1],latMax=MODEL_BOUNDS[1][0],lonMax=MODEL_BOUNDS[1][1];
+  var mTop=mercY(latMax),mBot=mercY(latMin);
+  var pxPerDeg=W/(lonMax-lonMin);
+  var R=0.62*pxPerDeg;
+  for(var i=0;i<pts.length;i++){
+    var p=vals[i];if(!(p>0.05))continue;
+    var x=(pts[i][1]-lonMin)*pxPerDeg;
+    var y=(mTop-mercY(pts[i][0]))/(mTop-mBot)*H;
+    var col=p<0.5?'125,211,252':(p<2?'56,189,248':(p<6?'37,99,235':'29,78,216'));
+    var a=Math.min(0.88,0.30+p*0.16);
+    var g=cx.createRadialGradient(x,y,0,x,y,R);
+    g.addColorStop(0,'rgba('+col+','+a.toFixed(3)+')');
+    g.addColorStop(0.55,'rgba('+col+','+(a*0.55).toFixed(3)+')');
+    g.addColorStop(1,'rgba('+col+',0)');
+    cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R,0,6.2832);cx.fill();
+    if(p>=1.5){
+      var g2=cx.createRadialGradient(x,y,0,x,y,R*0.45);
+      g2.addColorStop(0,'rgba('+col+','+Math.min(0.92,a+0.08).toFixed(3)+')');
+      g2.addColorStop(1,'rgba('+col+',0)');
+      cx.fillStyle=g2;cx.beginPath();cx.arc(x,y,R*0.45,0,6.2832);cx.fill();
+    }
+  }
+  return cv.toDataURL('image/png');
+}
+function buildModelGapFrames(lastObs,done){
+  var nowFloor=Math.floor(Date.now()/1000/1800)*1800;
+  var times=[];
+  for(var ts=lastObs+1800;ts<=nowFloor&&times.length<24;ts+=1800)times.push(ts);
+  if(!times.length){done([]);return;}
+  var pts=modelGridPoints();
+  var lats=[],lons=[];
+  pts.forEach(function(p){lats.push(p[0]);lons.push(p[1]);});
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+lats.join(',')+'&longitude='+lons.join(',')+'&hourly=precipitation&timezone=UTC&past_days=1&forecast_days=1';
+  var finished=false;
+  function fin(frames){if(!finished){finished=true;done(frames||[]);}}
+  setTimeout(function(){fin([]);},14000);
+  if(typeof fetch==='undefined'){fin([]);return;}
+  fetch(url).then(function(r){return r.json();}).then(function(data){
+    var arr=Array.isArray(data)?data:[data];
+    if(!arr.length||!arr[0].hourly||!arr[0].hourly.time||!arr[0].hourly.time.length){fin([]);return;}
+    var s0=String(arr[0].hourly.time[0]);
+    if(s0.length===16)s0+=':00Z';else if(!/Z$/.test(s0))s0+='Z';
+    var t0=Date.parse(s0)/1000;
+    if(!isFinite(t0)){fin([]);return;}
+    var frames=times.map(function(ts){
+      var fi=(ts-t0)/3600,i0=Math.floor(fi),frac=fi-i0;
+      var vals=pts.map(function(p,k){
+        var loc=arr[k];if(!loc||!loc.hourly||!loc.hourly.precipitation)return 0;
+        var ser=loc.hourly.precipitation;
+        var v0=ser[Math.max(0,Math.min(i0,ser.length-1))];
+        var v1=ser[Math.max(0,Math.min(i0+1,ser.length-1))];
+        if(v0==null)v0=0;if(v1==null)v1=v0;
+        return v0+(v1-v0)*frac;
+      });
+      return {time:ts,model:true,img:renderModelFrame(pts,vals),bounds:MODEL_BOUNDS,native:6};
+    });
+    fin(frames);
+  }).catch(function(){fin([]);});
+}
 function buildFallbackFrames(){
   lastFallbackBuild=Date.now();
   var nowS=Math.floor(Date.now()/1000);
@@ -2634,11 +2741,18 @@ function buildFallbackFrames(){
      fallback layer at all rather than grey placeholder tiles. */
   probeLatest(imergUrl,Math.floor((nowS-16200)/1800)*1800,1800,36,function(t){
     if(t==null){imergFrames=[];if(radarSource==='imerg')showRadarOff();return;}
-    imergFrames=blockListFor(imergUrl,t);
+    var obsFrames=blockListFor(imergUrl,t);
     lastImergBuild=Date.now();
-    /* Also take over the radar when the RainViewer coverage probe found
-       no echoes over Sri Lanka and was waiting for these frames. */
-    if(radarSource==='imerg'||rvNoCoverage){radarSource='imerg';rvNoCoverage=false;applyImergFrames();}
+    /* Fill the ~6-hour IMERG publication lag with Open-Meteo model
+       frames so the timeline runs up to the current time; the model
+       frames are flagged and labelled "Model estimate", distinct from
+       the observed satellite frames before them. */
+    buildModelGapFrames(t,function(modelFrames){
+      imergFrames=obsFrames.concat(modelFrames);
+      /* Also take over the radar when the RainViewer coverage probe found
+         no echoes over Sri Lanka and was waiting for these frames. */
+      if(radarSource==='imerg'||rvNoCoverage){radarSource='imerg';rvNoCoverage=false;applyImergFrames();}
+    });
   });
 }
 /* The GIBS fallback frame lists (IMERG rain, Himawari clouds) are built
@@ -2710,13 +2824,20 @@ function frameLabel(){
   var hm=dt.toLocaleTimeString(LANG==='si'?'si-LK':'en-GB',{hour:'2-digit',minute:'2-digit'});
   document.getElementById('radarTime').textContent=(sameDay?t().todayW+' ':'')+hm;
   var modeLbl=animMode==='sat'?(LANG==='si'?'චන්ද්‍රිකා':'Satellite'):(radarSource==='imerg'?t().estRain:'');
+  /* Gap-fill frames (see buildModelGapFrames) are NOT satellite data:
+     they are rendered from Open-Meteo model precipitation, and the
+     label says so honestly — source "Open-Meteo model", kind "Model
+     estimate" — never "Observed". */
+  if(animMode==='radar'&&f.model)modeLbl=(LANG==='si'?'Open-Meteo ආකෘතිය':'Open-Meteo model');
   var atLiveEdge=frameIdx>=frames.length-1;
   /* The window range makes the 6-hour block visible in the label
      (e.g. "06:00–12:00"): first → last frame of the current block,
      stepping every 30 minutes between them. */
   var hm2=function(ts){return new Date(ts*1000).toLocaleTimeString(LANG==='si'?'si-LK':'en-GB',{hour:'2-digit',minute:'2-digit'});};
   var winRange=frames.length>1?(' · '+hm2(frames[0].time)+'–'+hm2(frames[frames.length-1].time)):'';
-  document.getElementById('radarStep').textContent=(modeLbl?modeLbl+' · ':'')+((animMode==='sat'||frameIdx<pastCount)?t().observed:t().nowcast)+' · '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+winRange+(atLiveEdge?' · '+t().live:'');
+  var kindLbl=(animMode==='sat'||frameIdx<pastCount)?t().observed:t().nowcast;
+  if(animMode==='radar'&&f.model)kindLbl=t().modelEst;
+  document.getElementById('radarStep').textContent=(modeLbl?modeLbl+' · ':'')+kindLbl+' · '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+winRange+(atLiveEdge?' · '+t().live:'');
 }
 window._updateFrameLabel=frameLabel;
 function ensureSatLayer(){
@@ -2945,7 +3066,16 @@ function fsMake(kind,idx){
      native green/yellow/orange/red onto the same blues (recolorMode picks
      the right mapping). Satellite frames keep their native imagery. */
   var ly;
-  if(kind==='radar'){frameOpts.recolorMode=radarSource;ly=new (getRecolorLayer())(f.url,frameOpts);}
+  if(kind==='radar'&&f.model){
+    /* Model-estimate gap-fill frame: a locally rendered canvas image
+       (Open-Meteo grid precipitation), not a tile source — shown as an
+       image overlay over its grid bounds. It participates in the same
+       frame stack (cache key, crossfade, preload, prune) as tile
+       frames; L.imageOverlay supports the setOpacity/load surface the
+       stack relies on. */
+    ly=L.imageOverlay(f.img,f.bounds,{opacity:0,className:'wx-layer wx-smooth',zIndex:10,attribution:'Model estimate © Open-Meteo',interactive:false});
+  }
+  else if(kind==='radar'){frameOpts.recolorMode=radarSource;ly=new (getRecolorLayer())(f.url,frameOpts);}
   else ly=L.tileLayer(f.url,frameOpts);
   ly.on('load',function(){st.loaded[key]=1;if(st.reqKey===key&&st.cur!==ly)fsSwap(kind,idx,ly);});
   ly._fsKey=key;
@@ -3991,14 +4121,19 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
 
   var bodySide=mesh(new THREE.RoundedBoxGeometry(1.66,1.90,1.16,7,0.38),aquaDeep,-0.045,0.0,-0.10,bot);
   var body=mesh(new THREE.RoundedBoxGeometry(1.62,1.86,1.24,7,0.36),aqua,0,0.02,0.02,bot);
-  var bodyGloss=mesh(new THREE.SphereGeometry(0.52,24,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.20,depthWrite:false}),-0.38,0.62,0.60,bot);
-  bodyGloss.scale.set(1.15,0.42,0.18);bodyGloss.rotation.z=-0.22;bodyGloss.castShadow=false;
+  /* No gloss blob on the front either: the old flattened white sphere
+     sat on the upper front like a pale round patch stuck to the body —
+     together with the belly ring below it read as a stray circle that
+     had fallen out of place. The clearcoat material gives the body its
+     shine on its own; the front stays clean. */
   var belly=mesh(new THREE.RoundedBoxGeometry(1.02,1.02,0.20,5,0.22),cream,0,-0.34,0.60,bot);
   belly.castShadow=false;
   var earGeo=new THREE.RoundedBoxGeometry(0.30,0.56,0.62,4,0.13);
   mesh(earGeo,violet,-0.90,0.28,0,bot);mesh(earGeo,violet,0.90,0.28,0,bot);
-  var stripe=mesh(new THREE.TorusGeometry(0.66,0.035,10,48),aquaSoft,0,-0.68,0.68,bot);
-  stripe.scale.set(1,0.55,1);
+  /* No belly ring: the old flattened torus arc across the lower front
+     was the round shape the user kept seeing on the bot's front — it
+     belonged to nothing and looked like a part that had slipped out of
+     place. Removed; the belly panel's bottom edge is the front now. */
 
   var antenna=new THREE.Group();antenna.position.set(0,0.94,0);bot.add(antenna);
   mesh(new THREE.CylinderGeometry(0.035,0.045,0.38,12),aquaSoft,0,0.17,0,antenna);
@@ -4042,7 +4177,7 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
     var g=new THREE.Group();g.position.set(0.88*side,0.08,0.58);bot.add(g);
     var a=capsule(0.13,0.43,aquaSoft,0,-0.29,0,g);a.rotation.z=0.08*side;
     var hand=mesh(new THREE.SphereGeometry(0.145,20,14),cream,0,-0.60,0.01,g);hand.scale.set(1,0.88,1);
-    g.userData.base=side<0?0.28:-0.28;g.rotation.z=g.userData.base;return g;
+    g.userData.base=side<0?0.28:-0.28;g.userData.baseX=0.88*side;g.rotation.z=g.userData.base;return g;
   }
   var armL=makeArm(-1),armR=makeArm(1);
   var footGeo=new THREE.SphereGeometry(0.24,22,14);
@@ -4059,16 +4194,18 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
   mesh(shadeGeo,glass,-0.27,0,0,shades);mesh(shadeGeo,glass,0.27,0,0,shades);
   mesh(new THREE.BoxGeometry(0.2,0.045,0.045),glass,0,0.035,0,shades);
 
-  /* The umbrella is ONE centred assembly, parented to the bot so it bobs
-     with him and the grip can never drift apart: canopy, pole and hook
-     handle all share the group's single vertical axis (local x/z = 0 —
-     the pole used to sit 0.49 to the side of the canopy's centre, so the
-     umbrella looked crooked and off its middle), and the group stands
-     exactly where the raised right hand lands (see the rain/storm arm
-     angle in the render loop): hand at ~(0.43, 0.48, 0.58), in FRONT of
-     the body, wrapped on the pole just above the hook. In rain and
-     thunderstorms the bot visibly GRIPS a properly centred umbrella. */
-  var umbrella=new THREE.Group();umbrella.position.set(0.43,0.20,0.56);bot.add(umbrella);
+  /* The umbrella is ONE assembly CENTRED on the bot, parented to him so
+     it bobs with him: the group stands at x = 0 — canopy, pole and hook
+     handle all share the bot's own vertical centre line, so the canopy
+     sits squarely over the middle of his head, never off to one side.
+     The grip is solved from the arm side instead of by moving the
+     umbrella: in rain/storm the render loop slides the right shoulder
+     in toward the front-centre and raises the arm across the front of
+     the body, so the hand lands on the CENTRED pole at ~(0.03, 0.46,
+     0.59), in FRONT of the body, wrapped on the pole just above the
+     hook. In rain and thunderstorms the bot visibly GRIPS a properly
+     centred umbrella. */
+  var umbrella=new THREE.Group();umbrella.position.set(0,0.20,0.56);bot.add(umbrella);
   var canopy=mesh(new THREE.SphereGeometry(1.18,36,14,0,Math.PI*2,0,Math.PI/2),coral,0,1.02,0,umbrella);
   canopy.scale.set(1,0.48,0.72);
   for(var sc=0;sc<8;sc++){var a2=sc/8*Math.PI*2;var tip=mesh(new THREE.SphereGeometry(0.045,10,8),physical(0xfff7ed,0.4,0),Math.cos(a2)*1.16,1.02,Math.sin(a2)*0.84,umbrella);tip.castShadow=false;}
@@ -4167,8 +4304,18 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
     var blink=(time%4.8)>4.52?0.12:1;
     eyeL.scale.y=1.28*blink;eyeR.scale.y=1.28*blink;
     armL.rotation.z=armL.userData.base+Math.sin(time*1.7)*0.07;
+    /* Umbrella grip: the umbrella pole stands on the bot's centre line
+       (x = 0), too far in for the right hand to reach from the body's
+       side — so in rain/storm the right shoulder eases in across the
+       FRONT of the body (x 0.88 → 0.50, still on the body's front face)
+       and the arm raises diagonally, landing the hand on the centred
+       pole at ~(0.03, 0.46, 0.59). The slide is lerped so the arm
+       glides in and out as the mood changes instead of snapping. */
+    var gripPose=(mood==='rain'||mood==='storm');
+    var gripX=gripPose?0.50:armR.userData.baseX;
+    armR.position.x+=(gripX-armR.position.x)*Math.min(1,dt*5+0.02);
     if(mood==='sunny')armR.rotation.z=-2.32+Math.sin(time*5.2)*0.28;
-    else if(mood==='rain'||mood==='storm')armR.rotation.z=-2.30+Math.sin(time*1.4)*0.04; /* raised onto the umbrella pole — hand lands on the handle */
+    else if(gripPose)armR.rotation.z=-2.25+Math.sin(time*1.4)*0.03; /* raised across the front onto the centred pole — hand wraps the pole above the hook */
     else if(mood==='night')armR.rotation.z=-0.16+Math.sin(time*0.9)*0.03;
     else armR.rotation.z=armR.userData.base+Math.sin(time*1.7+0.6)*0.07;
     if(scareT>0){armL.rotation.z=armL.userData.base-2.2*scareT;armR.rotation.z=armR.userData.base+2.2*scareT;}
