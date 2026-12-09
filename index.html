@@ -1553,7 +1553,12 @@ function fetchJSON(url,timeoutMs){
     var done=false;
     var ctl=('AbortController' in window)?new AbortController():null;
     var to=setTimeout(function(){if(ctl){try{ctl.abort();}catch(e){}}if(!done){done=true;reject(new Error('timeout'));}},timeoutMs);
-    fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){return r.json();}).then(function(d){if(!done){done=true;clearTimeout(to);resolve(d);}}).catch(function(e){if(!done){done=true;clearTimeout(to);reject(e);}});
+    /* cache:'no-store' on EVERY data fetch: with the default cache mode a
+       webview happily answers a "refresh" from its HTTP cache, so the app
+       re-rendered the same old payload and looked like it never updated.
+       Live data must always come from the network. */
+    var opts={cache:'no-store'};if(ctl)opts.signal=ctl.signal;
+    fetch(url,opts).then(function(r){return r.json();}).then(function(d){if(!done){done=true;clearTimeout(to);resolve(d);}}).catch(function(e){if(!done){done=true;clearTimeout(to);reject(e);}});
   });
 }
 function loadReport(lat,lon,label,quiet,inlineEl){
@@ -1567,7 +1572,7 @@ function loadReport(lat,lon,label,quiet,inlineEl){
   document.getElementById('weekLocName').textContent=label;
   var url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,precipitation,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,uv_index_max&timezone=Asia%2FColombo&forecast_days=14';
   fetchJSON(url,15000).catch(function(){return fetchJSON(url,20000);}).then(function(d){
-    isLive=true;heroLiveLoaded=true;updateCondLabel();
+    isLive=true;lastLiveOk=Date.now();heroLiveLoaded=true;updateCondLabel();
     lastLiveStamp=d.current.time.replace('T',' ').slice(0,16);tickClock();
     document.getElementById('livePill').classList.add('live');
     var cur=d.current;var c=cond(cur.weather_code);
@@ -1811,15 +1816,15 @@ document.getElementById('heroLocBtn').addEventListener('click',function(){reques
 /* ---------- Provinces live refresh + wind grid ---------- */
 function fetchOne(p){
   var url='https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FColombo&forecast_days=1';
-  return fetch(url).then(function(r){return r.json();}).then(function(d){
+  return fetchJSON(url,15000).then(function(d){
     p.temp=d.current.temperature_2m;p.feels=d.current.apparent_temperature;p.hum=d.current.relative_humidity_2m;p.code=d.current.weather_code;p.wind=d.current.wind_speed_10m;p.gust=d.current.wind_gusts_10m;p.max=d.daily.temperature_2m_max[0];p.min=d.daily.temperature_2m_min[0];p.rain=d.daily.precipitation_sum[0];return d.current.time;});
 }
-var refreshing=false;
+var refreshing=false,refreshStartedAt=0,lastLiveOk=Date.now();
 function refreshLive(){
-  if(refreshing)return;refreshing=true;
+  if(refreshing)return;refreshing=true;refreshStartedAt=Date.now();
   var note=document.getElementById('liveNote');note.textContent=t().loading;
   Promise.all(PROVINCES.map(fetchOne)).then(function(times){
-    isLive=true;updateCondLabel();
+    isLive=true;lastLiveOk=Date.now();updateCondLabel();
     document.getElementById('livePill').classList.add('live');
     lastLiveStamp=times[0]?times[0].replace('T',' ').slice(0,16):'';
     tickClock();
@@ -1851,7 +1856,7 @@ function fetchWindGrid(){
   var lats=[],lons=[];
   WIND_LATS.forEach(function(la){WIND_LONS.forEach(function(lo){lats.push(la);lons.push(lo);});});
   var url='https://api.open-meteo.com/v1/forecast?latitude='+lats.join(',')+'&longitude='+lons.join(',')+'&current=wind_speed_10m,wind_direction_10m&timezone=Asia%2FColombo';
-  fetch(url).then(function(r){return r.json();}).then(function(d){
+  fetchJSON(url,15000).then(function(d){
     var arr=Array.isArray(d)?d:[d];
     if(arr.length===windGrid.length){
       arr.forEach(function(item,i){if(item.current){windGrid[i].speed=item.current.wind_speed_10m;windGrid[i].dir=item.current.wind_direction_10m;}});
@@ -2853,7 +2858,7 @@ function fetchStormTrack(s){
      "Bertrand's path doesn't show" complaint. Retry quietly (twice,
      backing off) before giving up on the track. */
   function fail(){s._trkTry=(s._trkTry||0)+1;if(s._trkTry<=2)setTimeout(function(){if(grp===stormGroup)fetchStormTrack(s);},4000*s._trkTry);}
-  fetch(s.geoUrl).then(function(r){return r.json();}).then(function(g){
+  fetchJSON(s.geoUrl,20000).then(function(g){
     if(!g.features){fail();return;}
     var raw=[],seen={};
     g.features.forEach(function(f){
@@ -2919,7 +2924,7 @@ function stormPopup(s){
   return '<b>'+escHtml(s.name)+'</b><br>'+escHtml(s.desc)+sev+aff+'<br>'+(LANG==='si'?'අවවාද මට්ටම':'Alert level')+': '+escHtml(s.alert)+' · GDACS (live)'+(s.report?'<br><a href="'+escHtml(s.report)+'" target="_blank" rel="noopener">GDACS report ↗</a>':'');
 }
 function fetchStormDetails(s){
-  fetch(s.detailsUrl).then(function(r){return r.json();}).then(function(d){
+  fetchJSON(s.detailsUrl,20000).then(function(d){
     var p=d&&d.properties;if(!p)return;
     if(p.severitydata&&p.severitydata.severitytext)s.severity=p.severitydata.severitytext;
     var ac=p.affectedcountries||[];
@@ -2933,7 +2938,7 @@ function fetchStorms(){
   function ds(d){return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2);}
   var now=Date.now();
   var url='https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?fromdate='+ds(new Date(now-10*86400000))+'&todate='+ds(new Date(now+86400000))+'&eventlist=TC&alertlevel=Green;Orange;Red';
-  fetch(url).then(function(r){return r.json();}).then(function(d){
+  fetchJSON(url,20000).then(function(d){
     if(!d.features||!d.features.length||!map)return;
     gdacsStorms=d.features.map(function(f){
       var p=f.properties;var c=f.geometry.coordinates;
@@ -2996,7 +3001,7 @@ function blockThin(frames){
 }
 function fetchRadarFrames(retries){
   retries=retries||0;
-  fetch('https://api.rainviewer.com/public/weather-maps.json').then(function(r){return r.json();}).then(function(data){
+  fetchJSON('https://api.rainviewer.com/public/weather-maps.json',15000).then(function(data){
     var host=data.host||'https://tilecache.rainviewer.com';
     var past=(data.radar&&data.radar.past)?data.radar.past:[];
     var nowc=(data.radar&&data.radar.nowcast)?data.radar.nowcast:[];
@@ -3381,6 +3386,27 @@ document.querySelectorAll('.appnav a').forEach(function(a){
 renderAll();
 refreshLive();
 requestLocation(true); /* automatic: browser asks permission; if allowed, the live report loads at the top */
+
+/* ---------- Auto-update watchdog (boot-level, map-independent) ----------
+   The periodic refresh timers are created inside initMap's setLiveMode(),
+   so anything that delayed or broke map init left the page with NO
+   auto-update at all: it loaded once and sat on that data forever — the
+   "it doesn't auto update" report. This watchdog runs from boot,
+   independent of the map: every minute, while the page is visible, if
+   the last successful live update is more than 12 minutes old it forces
+   a full refresh cycle — weather + the open report, and the radar /
+   storm feeds too once the map exists. It also un-wedges refreshLive():
+   a refresh still "running" after 90 s is stuck by definition (every
+   fetch inside it times out at 15–20 s now), so the guard flag is reset
+   and the cycle retries instead of swallowing every future refresh —
+   the silent failure that used to kill auto-update until a reload. */
+setInterval(function(){
+  if(document.hidden)return;
+  if(refreshing&&Date.now()-refreshStartedAt>90000)refreshing=false;
+  if(Date.now()-lastLiveOk<12*60*1000)return;
+  refreshLive();
+  if(mapBooted){fetchRadarFrames();refreshFallbackFrames();fetchStorms();}
+},60000);
 
 /* ---------- Lazy map boot (load order + render speed) ----------
    The top of the page — app bar, hero report, selectors — renders and is
