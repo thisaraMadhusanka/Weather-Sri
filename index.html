@@ -1077,8 +1077,10 @@ footer{margin-top:32px;color:var(--ink-faint);font-size:.79rem;line-height:1.6;b
    the bottom nav and the bot) that mirrors the weather on screen:
    rain / storm gets falling rain streaks across the whole app on a
    canvas; a clear day gets a warm sun glow with slowly rotating rays
-   in the top corner, like sunlight falling on the page. Driven by
-   window._wxFxSet, fed the same mood as the bot from loadReport.
+   in the top corner, like sunlight falling on the page. Driven solely
+   by window._wxFxCode — the weather code of whatever report is on
+   screen, fed by setWeatherBg on every render. The bot's mood never
+   drives this layer (see botApplyMood for why).
    An OS reduce-motion setting only calms the effects (slower rays,
    gentler rain in the driver) — it never hides the weather. */
 .wxfx{position:fixed;inset:0;z-index:1150;pointer-events:none;overflow:hidden}
@@ -1423,7 +1425,7 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 </div>
 
 <!-- Ambient weather FX overlay: rain streaks / sun glow across the
-     whole app, following the on-screen weather (see window._wxFxSet). -->
+     whole app, following the on-screen weather (see window._wxFxCode). -->
 <div class="wxfx" id="wxFx" aria-hidden="true"><div class="wxfx-sun"></div><canvas id="wxFxCanvas"></canvas><div class="wxfx-flash" id="wxFxFlash"></div></div>
 
 <!-- Bottom app navigation -->
@@ -4482,7 +4484,19 @@ function botMoodName(){
 var botOpened=false,botGreeted=false;
 function botApplyMood(){
   var m=botMoodName();
-  if(window._wxFxSet)window._wxFxSet(m);
+  /* The bot's mood drives ONLY the bot's own face/props/bubble — it must
+     NOT feed the page-wide FX layer. It used to call window._wxFxSet(m)
+     here, and that was the "animations show on load, then stop" bug:
+     botApplyMood also runs at bot init, on the +1.5 s speech-bubble
+     timer and on language-toggle chrome renders, all from _botData —
+     which sits at its DEFAULT (code 3, "cloud") until the first full
+     report lands in _botUpdate. So the live province render would start
+     the rain via _wxFxCode, then the bubble timer fired with the stale
+     default mood, _wxFxSet('cloud') mapped to OFF, and the rain stopped
+     seconds after load (for good, when geolocation was slow/denied and
+     no report ever overwrote the default). The page FX has exactly one
+     owner now: _wxFxCode, fed the real weather code by setWeatherBg on
+     every render. */
   var el=document.getElementById('wxBot');if(el)el.setAttribute('data-mood',m);
   var bub=document.getElementById('botBubble');
   if(bub&&!botOpened){var fn=botTxt().bubble[m];if(fn)bub.textContent=fn(window._botData.place);}
