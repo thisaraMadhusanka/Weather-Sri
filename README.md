@@ -17,7 +17,8 @@ all in a single self-contained `index.html` with no build step and no API keys.
   <img src="images/desktop-radar.jpg" width="720" alt="Weather Sri live map on desktop — satellite rain radar and a cyclone track over the Indian Ocean">
 </p>
 <p align="center">
-  <img src="images/mobile-home.png" width="240" alt="Weather Sri on mobile — home report">
+  <img src="images/mobile-home.png" width="240" alt="Weather Sri on mobile — home report with the weather bot">
+  <img src="images/mobile-news.jpg" width="240" alt="Weather Sri on mobile — Weather News section with Sri Lanka headlines">
 </p>
 
 ---
