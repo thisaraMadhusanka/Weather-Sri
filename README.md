@@ -14,9 +14,10 @@ all in a single self-contained `index.html` with no build step and no API keys.
   <img src="images/desktop-home.jpg" width="720" alt="Weather Sri on desktop — live report for Colombo with hourly strip">
 </p>
 <p align="center">
+  <img src="images/desktop-radar.jpg" width="720" alt="Weather Sri live map on desktop — satellite rain radar and a cyclone track over the Indian Ocean">
+</p>
+<p align="center">
   <img src="images/mobile-home.png" width="240" alt="Weather Sri on mobile — home report">
-  <img src="images/mobile-rain.jpg" width="240" alt="Live IMERG rain over Sri Lanka with wind flow on mobile">
-  <img src="images/mobile-storms.jpg" width="240" alt="Cyclone SIX and Intense Tropical Cyclone Bertrand with tracks and forecast cones on mobile">
 </p>
 
 ---
@@ -30,9 +31,10 @@ all in a single self-contained `index.html` with no build step and no API keys.
 2. **Zoom-true rain** — rain intensity is alpha-graded, so light rain stays translucent
    and only heavy rain is solid; the rain stays locked to its real geographic cells at
    every zoom level instead of smearing into a blanket.
-3. **Animated timeline** — play/pause, a tick scrubber and a **LIVE** button; the frame
-   window advances on its own every 10 minutes (and on tab-return / reconnect), with
-   smooth crossfades and a hold on the newest frame, Zoom Earth style.
+3. **Animated timeline** — play/pause, a tick scrubber and a **LIVE** button; frames run
+   in calendar-aligned 6-hour blocks (00–06, 06–12, 12–18, 18–00 local) at 30-minute
+   steps, the block advances on its own every 10 minutes (and on tab-return /
+   reconnect), with smooth crossfades and a hold on the newest frame, Zoom Earth style.
 4. **Satellite & basemaps** — animated satellite cloud layer plus three basemaps:
    Satellite (Esri World Imagery), Streets (OpenStreetMap) and Dark.
 5. **Animated wind flow** — live wind particles driven by a real Open-Meteo wind grid
