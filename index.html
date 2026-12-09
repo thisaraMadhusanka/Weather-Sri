@@ -918,6 +918,20 @@ select.sel{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--
 select.sel option{background:#0d1826;color:var(--ink)}
 .loc-msg{font-size:.88rem;color:var(--ink-dim);margin-top:10px;line-height:1.5}
 .loc-msg:empty{display:none}
+.city-search{margin-top:14px}
+.city-search label{font-size:.8rem;font-weight:600;color:var(--ink-dim);display:block;margin-bottom:6px}
+.cs-wrap{position:relative}
+.cs-ic{position:absolute;left:13px;top:15px;width:19px;height:19px;color:var(--ink-dim);pointer-events:none}
+#citySearch{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--glass-line);background:rgba(255,255,255,.07);color:var(--ink);padding:0 12px 0 42px;font-weight:600;font-size:1rem;box-sizing:border-box}
+#citySearch::placeholder{color:var(--ink-dim);font-weight:500}
+#citySearch:focus{outline:2px solid rgba(56,189,248,.65);outline-offset:1px}
+.cs-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:rgba(10,22,36,.97);border:1px solid var(--glass-line);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cs-item{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);padding:12px 14px;color:var(--ink);cursor:pointer;font-size:.98rem}
+.cs-item:last-child{border-bottom:0}
+.cs-item:hover,.cs-item:active{background:rgba(56,189,248,.14)}
+.cs-name{font-weight:700}
+.cs-meta{font-size:.78rem;color:var(--ink-dim);white-space:nowrap}
+.cs-none{padding:12px 14px;color:var(--ink-dim);font-size:.9rem}
 .report-card{margin-top:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:16px}
 .report-card .rc-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
 .report-card .rc-temp{font-size:3.1rem;font-weight:300;line-height:1;letter-spacing:-.02em}
@@ -1079,6 +1093,14 @@ footer{margin-top:32px;color:var(--ink-faint);font-size:.79rem;line-height:1.6;b
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <button type="button" class="btn accent" id="useLocBtn">◎ <span data-i="useLoc">Use my location</span></button>
       </div>
+      <div class="city-search">
+        <label for="citySearch" data-i="citySearchL">Search a town or city</label>
+        <div class="cs-wrap">
+          <svg class="cs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input type="text" id="citySearch" autocomplete="off" spellcheck="false" placeholder="Type a town — e.g. Ella, Negombo, Baddegama">
+          <div class="cs-results" id="cityResults" hidden></div>
+        </div>
+      </div>
       <div class="loc-grid">
         <div>
           <label for="provSelect" data-i="selProv">Province</label>
@@ -1234,8 +1256,8 @@ footer{margin-top:32px;color:var(--ink-faint);font-size:.79rem;line-height:1.6;b
 <script>
 var LANG='en';
 var I18N={
- en:{feels:'Feels like',humidity:'Humidity',wind:'Wind',rainToday:'Rain today',range:'Today min – max',myLoc:'My location',openMap:'Open live map',liveCond:'Live conditions',snapCond:'Snapshot conditions',mapTitle:'Live weather map',mapSub:'Animated satellite & rain radar, storm tracks and live wind flow — only your location is marked on the map',layersTitle:'Layers',layerRadar:'Rain radar',layerClouds:'Satellite clouds',layerWind:'Wind flow',markers:'Districts',baseSat:'Satellite',baseStreet:'Streets',baseDark:'Dark',legendRain:'Rain:',legDrizzle:'Drizzle',legLight:'Light',legMod:'Moderate',legHeavy:'Heavy',legVHeavy:'Very heavy',legCalm:'Calm',legBreeze:'Breeze',legWindy:'Windy',legStrong:'Strong',legStorm:'Storm alert:',legMinor:'Minor',legHigh:'High',legSevere:'Severe',legMarks:'Map marks:',legSelected:'Selected place',legendWind:'Wind flow:',opacity:'Layer opacity',reportTitle:'Weather report',reportSub:'Your live location loads automatically — or pick any province / district',useLoc:'Use my location',allView:'All — view all 9 provinces',selProv:'Province',selDist:'District',loadReport:'Show report',gustL:'Gusts',rainTodayL:'Rain today',pressure:'Pressure',sunrise:'Sunrise',hourlyTitle:'Next 12 hours',provTitle:'Weather by province',provSub:'Tap a card — its full report opens right here, inside the card',weekTitle:'14-day forecast',weekSub:'Daily outlook for the selected place · rain, rain chance and temperature range',weekLocating:'Finding your location…',weekWaiting:'Your 14-day forecast loads here for the district you are in, as soon as your location is found. If location is off, pick your district in the Report section above and tap “Show report”.',hum:'Humidity',windL:'Wind',rain:'Rain today',rangeL:'Today',tapMore:'Details & advice ▾',tapLess:'Close ▴',riskHigh:'HIGH RISK',riskMod:'MODERATE',riskLow:'LOWER RISK',live:'Live',snap:'Snapshot',loading:'Loading…',failed:'Live data unavailable — showing snapshot',navHome:'Home',navMap:'Map',navReport:'Report',navProv:'Provinces',navForecast:'Forecast',allProvinces:'All provinces',locDenied:'Location not available. Allow location permission in your browser, or pick a province/district.',locLoading:'Finding your location and loading the report…',yourLoc:'Your location',reportFor:'Report:',rainWord:'Rain',nowcast:'Forecast',observed:'Observed',windAt:'Wind',nextHours:'temperature · next 12 hours',radarOff:'Radar feed unavailable right now.',mapFail:'Map failed to load — check your connection and reload.',locHere:'Showing live weather for your current location.',locAutoOff:'Location is off — tap “Use my location”, or pick your district below to load its forecast.',layerStorms:'Storm tracks',animTitle:'Animate',animSat:'Satellite',estRain:'Satellite rain estimate',todayW:'Today',legendBtn:'Legend',layerOff:'Rain radar is off — turn it on in Layers',mapLoading:'Loading the live map…'},
- si:{feels:'දැනෙන උෂ්ණත්වය',humidity:'ආර්ද්‍රතාවය',wind:'සුළඟ',rainToday:'අද වැස්ස',range:'අද අවම – උපරිම',myLoc:'මගේ ස්ථානය',openMap:'සජීවී සිතියම අරින්න',liveCond:'සජීවී තත්ත්වය',snapCond:'Snapshot තත්ත්වය',mapTitle:'සජීවී කාලගුණ සිතියම',mapSub:'චලනය වන චන්ද්‍රිකා සහ වැසි රේඩාර්, කුණාටු ගමන් මාර්ග සහ සජීවී සුළං ප්‍රවාහය — සිතියමේ පෙන්වන්නේ ඔබේ ස්ථානය පමණි',layersTitle:'ස්ථර',layerRadar:'වැසි රේඩාර්',layerClouds:'චන්ද්‍රිකා වලාකුළු',layerWind:'සුළං ප්‍රවාහය',markers:'දිස්ත්‍රික්ක',baseSat:'චන්ද්‍රිකා',baseStreet:'වීදි',baseDark:'අඳුරු',legendRain:'වැස්ස:',legDrizzle:'ඉතා සැහැල්ලු',legLight:'සැහැල්ලු',legMod:'මධ්‍යම',legHeavy:'තද',legVHeavy:'ඉතා තද',legCalm:'නිශ්චල',legBreeze:'මද සුළඟ',legWindy:'සුළං සහිත',legStrong:'තද සුළඟ',legStorm:'කුණාටු අවවාදය:',legMinor:'සුළු',legHigh:'ඉහළ',legSevere:'දරුණු',legMarks:'සිතියම් සලකුණු:',legSelected:'තෝරාගත් ස්ථානය',legendWind:'සුළං ප්‍රවාහය:',opacity:'ස්ථර පැහැදිලි බව',reportTitle:'කාලගුණ වාර්තාව',reportSub:'ඔබේ location එක ස්වයංක්‍රීයව පූරණය වේ — නැත්නම් ඕනෑම පළාතක් / දිස්ත්‍රික්කයක් තෝරන්න',useLoc:'මගේ Location එක භාවිතා කරන්න',allView:'සියල්ල — පළාත් 9 ම බලන්න',selProv:'පළාත',selDist:'දිස්ත්‍රික්කය',loadReport:'වාර්තාව පෙන්වන්න',gustL:'සුළං වේගය (gust)',rainTodayL:'අද වැස්ස',pressure:'පීඩනය',sunrise:'හිරු උදාව',hourlyTitle:'ඉදිරි පැය 12',provTitle:'පළාත් අනුව කාලගුණය',provSub:'කාඩ්පතක් ඔබන්න — එම පළාතේ සම්පූර්ණ වාර්තාව කාඩ්පත තුළම මෙතැනින් විවෘත වේ',weekTitle:'දින 14 අනාවැකිය',weekSub:'තෝරාගත් ස්ථානය සඳහා දෛනික අනාවැකිය · වැස්ස, වැසි සම්භාවිතාව සහ උෂ්ණත්ව පරාසය',weekLocating:'ඔබේ ස්ථානය සොයමින්…',weekWaiting:'ඔබ සිටින දිස්ත්‍රික්කයට අදාළ දින 14 අනාවැකිය, ඔබේ location එක ලැබුණු විගස මෙහි පූරණය වේ. Location එක අක්‍රිය නම්, ඉහළ Report කොටසින් ඔබේ දිස්ත්‍රික්කය තෝරා “වාර්තාව පෙන්වන්න” ඔබන්න.',hum:'ආර්ද්‍රතාවය',windL:'සුළඟ',rain:'අද වැස්ස',rangeL:'අද උෂ්ණත්වය',tapMore:'විස්තර සහ උපදෙස් ▾',tapLess:'වසන්න ▴',riskHigh:'ඉහළ අවදානම',riskMod:'මධ්‍යම අවදානම',riskLow:'අඩු අවදානම',live:'සජීවී',snap:'Snapshot',loading:'පූරණය වෙමින්…',failed:'සජීවී දත්ත ලැබුණේ නැත — snapshot එක පෙන්වයි',navHome:'මුල් පිටුව',navMap:'සිතියම',navReport:'වාර්තාව',navProv:'පළාත්',navForecast:'අනාවැකිය',allProvinces:'සියලුම පළාත්',locDenied:'Location එක ලැබුණේ නැත. Browser එකේ location අවසරය දෙන්න, නැත්නම් පළාත/දිස්ත්‍රික්කය තෝරන්න.',locLoading:'ඔබේ location එක සොයමින් සහ වාර්තාව පූරණය කරමින්…',yourLoc:'ඔබේ ස්ථානය',reportFor:'වාර්තාව:',rainWord:'වැස්ස',nowcast:'අනාවැකිය',observed:'නිරීක්ෂිත',windAt:'සුළඟ',nextHours:'උෂ්ණත්වය · ඉදිරි පැය 12',radarOff:'රේඩාර් දත්ත දැනට ලැබෙන්නේ නැත.',mapFail:'සිතියම පූරණය වුණේ නැත — සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',locHere:'ඔබ සිටින ස්ථානයේ සජීවී කාලගුණය පෙන්වයි.',locAutoOff:'Location එක අක්‍රියයි — “මගේ Location එක” ඔබන්න, නැත්නම් පහළින් ඔබේ දිස්ත්‍රික්කය තෝරා එහි අනාවැකිය පූරණය කරන්න.',layerStorms:'කුණාටු ගමන් මාර්ග',animTitle:'චලනය',animSat:'චන්ද්‍රිකා',estRain:'චන්ද්‍රිකා වැසි ඇස්තමේන්තුව',todayW:'අද',legendBtn:'සංකේත',layerOff:'වැසි රේඩාර් එක අක්‍රියයි — Layers වලින් සක්‍රිය කරන්න',mapLoading:'සජීවී සිතියම පූරණය වෙමින්…'}
+ en:{feels:'Feels like',humidity:'Humidity',wind:'Wind',rainToday:'Rain today',range:'Today min – max',myLoc:'My location',openMap:'Open live map',liveCond:'Live conditions',snapCond:'Snapshot conditions',mapTitle:'Live weather map',mapSub:'Animated satellite & rain radar, storm tracks and live wind flow — only your location is marked on the map',layersTitle:'Layers',layerRadar:'Rain radar',layerClouds:'Satellite clouds',layerWind:'Wind flow',markers:'Districts',baseSat:'Satellite',baseStreet:'Streets',baseDark:'Dark',legendRain:'Rain:',legDrizzle:'Drizzle',legLight:'Light',legMod:'Moderate',legHeavy:'Heavy',legVHeavy:'Very heavy',legCalm:'Calm',legBreeze:'Breeze',legWindy:'Windy',legStrong:'Strong',legStorm:'Storm alert:',legMinor:'Minor',legHigh:'High',legSevere:'Severe',legMarks:'Map marks:',legSelected:'Selected place',legendWind:'Wind flow:',opacity:'Layer opacity',reportTitle:'Weather report',reportSub:'Your live location loads automatically — or search any town, or pick a province / district',useLoc:'Use my location',allView:'All — view all 9 provinces',selProv:'Province',selDist:'District',citySearchL:'Search a town or city',cityPh:'Type a town — e.g. Ella, Negombo, Baddegama',cityNone:'No town matches — check the spelling, or pick a district below',loadReport:'Show report',gustL:'Gusts',rainTodayL:'Rain today',pressure:'Pressure',sunrise:'Sunrise',hourlyTitle:'Next 12 hours',provTitle:'Weather by province',provSub:'Tap a card — its full report opens right here, inside the card',weekTitle:'14-day forecast',weekSub:'Daily outlook for the selected place · rain, rain chance and temperature range',weekLocating:'Finding your location…',weekWaiting:'Your 14-day forecast loads here for the district you are in, as soon as your location is found. If location is off, pick your district in the Report section above and tap “Show report”.',hum:'Humidity',windL:'Wind',rain:'Rain today',rangeL:'Today',tapMore:'Details & advice ▾',tapLess:'Close ▴',riskHigh:'HIGH RISK',riskMod:'MODERATE',riskLow:'LOWER RISK',live:'Live',snap:'Snapshot',loading:'Loading…',failed:'Live data unavailable — showing snapshot',navHome:'Home',navMap:'Map',navReport:'Report',navProv:'Provinces',navForecast:'Forecast',allProvinces:'All provinces',locDenied:'Location not available. Allow location permission in your browser, or pick a province/district.',locLoading:'Finding your location and loading the report…',yourLoc:'Your location',reportFor:'Report:',rainWord:'Rain',nowcast:'Forecast',observed:'Observed',windAt:'Wind',nextHours:'temperature · next 12 hours',radarOff:'Radar feed unavailable right now.',mapFail:'Map failed to load — check your connection and reload.',locHere:'Showing live weather for your current location.',locAutoOff:'Location is off — tap “Use my location”, or pick your district below to load its forecast.',layerStorms:'Storm tracks',animTitle:'Animate',animSat:'Satellite',estRain:'Satellite rain estimate',todayW:'Today',legendBtn:'Legend',layerOff:'Rain radar is off — turn it on in Layers',mapLoading:'Loading the live map…'},
+ si:{feels:'දැනෙන උෂ්ණත්වය',humidity:'ආර්ද්‍රතාවය',wind:'සුළඟ',rainToday:'අද වැස්ස',range:'අද අවම – උපරිම',myLoc:'මගේ ස්ථානය',openMap:'සජීවී සිතියම අරින්න',liveCond:'සජීවී තත්ත්වය',snapCond:'Snapshot තත්ත්වය',mapTitle:'සජීවී කාලගුණ සිතියම',mapSub:'චලනය වන චන්ද්‍රිකා සහ වැසි රේඩාර්, කුණාටු ගමන් මාර්ග සහ සජීවී සුළං ප්‍රවාහය — සිතියමේ පෙන්වන්නේ ඔබේ ස්ථානය පමණි',layersTitle:'ස්ථර',layerRadar:'වැසි රේඩාර්',layerClouds:'චන්ද්‍රිකා වලාකුළු',layerWind:'සුළං ප්‍රවාහය',markers:'දිස්ත්‍රික්ක',baseSat:'චන්ද්‍රිකා',baseStreet:'වීදි',baseDark:'අඳුරු',legendRain:'වැස්ස:',legDrizzle:'ඉතා සැහැල්ලු',legLight:'සැහැල්ලු',legMod:'මධ්‍යම',legHeavy:'තද',legVHeavy:'ඉතා තද',legCalm:'නිශ්චල',legBreeze:'මද සුළඟ',legWindy:'සුළං සහිත',legStrong:'තද සුළඟ',legStorm:'කුණාටු අවවාදය:',legMinor:'සුළු',legHigh:'ඉහළ',legSevere:'දරුණු',legMarks:'සිතියම් සලකුණු:',legSelected:'තෝරාගත් ස්ථානය',legendWind:'සුළං ප්‍රවාහය:',opacity:'ස්ථර පැහැදිලි බව',reportTitle:'කාලගුණ වාර්තාව',reportSub:'ඔබේ location එක ස්වයංක්‍රීයව පූරණය වේ — නැත්නම් ඕනෑම නගරයක් සොයන්න, හෝ පළාතක් / දිස්ත්‍රික්කයක් තෝරන්න',useLoc:'මගේ Location එක භාවිතා කරන්න',allView:'සියල්ල — පළාත් 9 ම බලන්න',selProv:'පළාත',selDist:'දිස්ත්‍රික්කය',citySearchL:'නගරය සොයන්න',cityPh:'නගරයේ නම type කරන්න — උදා: ඇල්ල, මීගමුව, බද්දේගම',cityNone:'ගැලපෙන නගරයක් නැත — අක්ෂර වින්‍යාසය බලන්න, නැත්නම් පහළින් දිස්ත්‍රික්කයක් තෝරන්න',loadReport:'වාර්තාව පෙන්වන්න',gustL:'සුළං වේගය (gust)',rainTodayL:'අද වැස්ස',pressure:'පීඩනය',sunrise:'හිරු උදාව',hourlyTitle:'ඉදිරි පැය 12',provTitle:'පළාත් අනුව කාලගුණය',provSub:'කාඩ්පතක් ඔබන්න — එම පළාතේ සම්පූර්ණ වාර්තාව කාඩ්පත තුළම මෙතැනින් විවෘත වේ',weekTitle:'දින 14 අනාවැකිය',weekSub:'තෝරාගත් ස්ථානය සඳහා දෛනික අනාවැකිය · වැස්ස, වැසි සම්භාවිතාව සහ උෂ්ණත්ව පරාසය',weekLocating:'ඔබේ ස්ථානය සොයමින්…',weekWaiting:'ඔබ සිටින දිස්ත්‍රික්කයට අදාළ දින 14 අනාවැකිය, ඔබේ location එක ලැබුණු විගස මෙහි පූරණය වේ. Location එක අක්‍රිය නම්, ඉහළ Report කොටසින් ඔබේ දිස්ත්‍රික්කය තෝරා “වාර්තාව පෙන්වන්න” ඔබන්න.',hum:'ආර්ද්‍රතාවය',windL:'සුළඟ',rain:'අද වැස්ස',rangeL:'අද උෂ්ණත්වය',tapMore:'විස්තර සහ උපදෙස් ▾',tapLess:'වසන්න ▴',riskHigh:'ඉහළ අවදානම',riskMod:'මධ්‍යම අවදානම',riskLow:'අඩු අවදානම',live:'සජීවී',snap:'Snapshot',loading:'පූරණය වෙමින්…',failed:'සජීවී දත්ත ලැබුණේ නැත — snapshot එක පෙන්වයි',navHome:'මුල් පිටුව',navMap:'සිතියම',navReport:'වාර්තාව',navProv:'පළාත්',navForecast:'අනාවැකිය',allProvinces:'සියලුම පළාත්',locDenied:'Location එක ලැබුණේ නැත. Browser එකේ location අවසරය දෙන්න, නැත්නම් පළාත/දිස්ත්‍රික්කය තෝරන්න.',locLoading:'ඔබේ location එක සොයමින් සහ වාර්තාව පූරණය කරමින්…',yourLoc:'ඔබේ ස්ථානය',reportFor:'වාර්තාව:',rainWord:'වැස්ස',nowcast:'අනාවැකිය',observed:'නිරීක්ෂිත',windAt:'සුළඟ',nextHours:'උෂ්ණත්වය · ඉදිරි පැය 12',radarOff:'රේඩාර් දත්ත දැනට ලැබෙන්නේ නැත.',mapFail:'සිතියම පූරණය වුණේ නැත — සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.',locHere:'ඔබ සිටින ස්ථානයේ සජීවී කාලගුණය පෙන්වයි.',locAutoOff:'Location එක අක්‍රියයි — “මගේ Location එක” ඔබන්න, නැත්නම් පහළින් ඔබේ දිස්ත්‍රික්කය තෝරා එහි අනාවැකිය පූරණය කරන්න.',layerStorms:'කුණාටු ගමන් මාර්ග',animTitle:'චලනය',animSat:'චන්ද්‍රිකා',estRain:'චන්ද්‍රිකා වැසි ඇස්තමේන්තුව',todayW:'අද',legendBtn:'සංකේත',layerOff:'වැසි රේඩාර් එක අක්‍රියයි — Layers වලින් සක්‍රිය කරන්න',mapLoading:'සජීවී සිතියම පූරණය වෙමින්…'}
 };
 var CONDS={0:{en:'Clear sky',si:'පැහැදිලි අහස',i:'sun'},1:{en:'Mainly clear',si:'බොහෝ දුරට පැහැදිලියි',i:'sun'},2:{en:'Partly cloudy',si:'අර්ධ වලාකුළු',i:'cloudsun'},3:{en:'Overcast',si:'වලාකුළින් බරයි',i:'cloud'},45:{en:'Fog',si:'මීදුම',i:'fog'},48:{en:'Fog',si:'මීදුම',i:'fog'},51:{en:'Light drizzle',si:'සැහැල්ලු පොද වැස්ස',i:'drizzle'},53:{en:'Drizzle',si:'පොද වැස්ස',i:'drizzle'},55:{en:'Drizzle',si:'පොද වැස්ස',i:'drizzle'},61:{en:'Rain',si:'වැස්ස',i:'rain'},63:{en:'Rain',si:'වැස්ස',i:'rain'},65:{en:'Heavy rain',si:'තද වැස්ස',i:'rain'},80:{en:'Rain showers',si:'කඩින් කඩ තද වැසි',i:'rain'},81:{en:'Rain showers',si:'කඩින් කඩ තද වැසි',i:'rain'},82:{en:'Violent showers',si:'ඉතා තද වැසි',i:'rain'},95:{en:'Thunderstorm',si:'අකුණු සහිත වැස්ස',i:'storm'},96:{en:'Thunderstorm, hail',si:'අකුණු සහ හිමකැට වැස්ස',i:'storm'},99:{en:'Thunderstorm, hail',si:'අකුණු සහ හිමකැට වැස්ස',i:'storm'}};
 /* Weather icons: hand-built inline SVGs animated with CSS keyframes
@@ -1396,6 +1418,7 @@ function renderHourlySnapshot(){
 }
 function renderStatic(){
   document.querySelectorAll('[data-i]').forEach(function(el){var k=el.getAttribute('data-i');if(t()[k])el.textContent=t()[k];});
+  var cse=document.getElementById('citySearch');if(cse)cse.placeholder=t().cityPh;
   document.getElementById('alertTitle').textContent=ALERT[LANG].t;
   document.getElementById('alertBody').textContent=ALERT[LANG].b;
   document.getElementById('alertSrc').textContent=ALERT[LANG].s;
@@ -1602,6 +1625,114 @@ function loadReport(lat,lon,label,quiet,inlineEl){
   }).catch(function(){msg.textContent=t().failed;if(inlineEl)inlineEl.innerHTML='<div class="pd-cond">'+t().failed+'</div>';});
 }
 
+/* ---------- Town / city search + nearest-town naming ----------
+   The report no longer has to be picked district by district: this is a
+   Google-Maps-style place search. Typing filters ~85 Sri Lankan towns
+   instantly, and the free Open-Meteo geocoding API (country LK) is then
+   merged in so smaller places the list does not carry still resolve.
+   Picking a result loads that town's full report (current, hourly,
+   14-day) for its exact coordinates — the same loadReport the district
+   picker uses — and flies the map's selected-place marker to it.
+   The same list also names the device's own position precisely:
+   nearestPlace() resolves a GPS fix to the closest TOWN (Baddegama,
+   not just "Galle district"). */
+var CITIES=[
+ {en:'Colombo',si:'කොළඹ',lat:6.9271,lon:79.8612},{en:'Negombo',si:'මීගමුව',lat:7.2008,lon:79.8737},{en:'Moratuwa',si:'මොරටුව',lat:6.7739,lon:79.8816},{en:'Dehiwala',si:'දෙහිවල',lat:6.8399,lon:79.8651},{en:'Mount Lavinia',si:'ගල්කිස්ස',lat:6.8326,lon:79.8644},{en:'Kotte',si:'ශ්‍රී ජයවර්ධනපුර කෝට්ටේ',lat:6.8868,lon:79.9182},{en:'Kaduwela',si:'කඩුවෙල',lat:6.9333,lon:79.9833},{en:'Wattala',si:'වත්තල',lat:6.9897,lon:80.0103},{en:'Ja-Ela',si:'ජා-ඇල',lat:7.0833,lon:79.8667},{en:'Gampaha',si:'ගම්පහ',lat:7.0917,lon:79.9994},{en:'Kiribathgoda',si:'කිරිබත්ගොඩ',lat:7.0353,lon:79.9278},{en:'Kelaniya',si:'කැලණිය',lat:6.9553,lon:79.9219},{en:'Maharagama',si:'මහරගම',lat:6.8469,lon:79.9266},{en:'Homagama',si:'හෝමාගම',lat:6.8439,lon:80.0031},{en:'Panadura',si:'පානදුර',lat:6.7131,lon:79.9025},{en:'Horana',si:'හොරණ',lat:6.7167,lon:80.0619},{en:'Kalutara',si:'කළුතර',lat:6.5854,lon:79.9607},{en:'Beruwala',si:'බේරුවල',lat:6.4788,lon:79.9823},{en:'Aluthgama',si:'අළුත්ගම',lat:6.4347,lon:79.9892},{en:'Wadduwa',si:'වාද්දුව',lat:6.6631,lon:79.9289},{en:'Avissawella',si:'අවිස්සාවේල්ල',lat:6.9547,lon:80.2044},
+ {en:'Kandy',si:'මහනුවර',lat:7.2906,lon:80.6337},{en:'Peradeniya',si:'පේරාදෙණිය',lat:7.2633,lon:80.5966},{en:'Gampola',si:'ගම්පොළ',lat:7.1645,lon:80.5768},{en:'Nawalapitiya',si:'නාවලපිටිය',lat:7.0483,lon:80.5333},{en:'Hatton',si:'හැටන්',lat:6.8916,lon:80.5955},{en:'Talawakele',si:'තලවාකැලේ',lat:6.9386,lon:80.6608},{en:'Matale',si:'මාතලේ',lat:7.4675,lon:80.6234},{en:'Dambulla',si:'දඹුල්ල',lat:7.8742,lon:80.6511},{en:'Sigiriya',si:'සීගිරිය',lat:7.9572,lon:80.7603},{en:'Nuwara Eliya',si:'නුවරඑළිය',lat:6.9497,lon:80.7891},
+ {en:'Galle',si:'ගාල්ල',lat:6.0535,lon:80.2210},{en:'Ambalangoda',si:'අම්බලන්ගොඩ',lat:6.2353,lon:80.0539},{en:'Hikkaduwa',si:'හික්කඩුව',lat:6.1395,lon:80.1063},{en:'Baddegama',si:'බද්දේගම',lat:6.1728,lon:80.1783},{en:'Elpitiya',si:'ඇල්පිටිය',lat:6.2833,lon:80.1667},{en:'Bentota',si:'බෙන්තොට',lat:6.4203,lon:79.9956},{en:'Matara',si:'මාතර',lat:5.9549,lon:80.5550},{en:'Weligama',si:'වැලිගම',lat:5.9745,lon:80.4303},{en:'Dikwella',si:'දික්වැල්ල',lat:5.9667,lon:80.6833},{en:'Tangalle',si:'තංගල්ල',lat:6.0235,lon:80.7947},{en:'Beliatta',si:'බෙලිඅත්ත',lat:6.0453,lon:80.8167},{en:'Hambantota',si:'හම්බන්තොට',lat:6.1241,lon:81.1185},{en:'Ambalantota',si:'අම්බලන්තොට',lat:6.1167,lon:81.0167},{en:'Tissamaharama',si:'තිස්සමහාරාමය',lat:6.2793,lon:81.2868},{en:'Kataragama',si:'කතරගම',lat:6.4135,lon:81.3325},{en:'Deniyaya',si:'දෙණියාය',lat:6.3438,lon:80.5589},{en:'Akuressa',si:'අකුරැස්ස',lat:6.0950,lon:80.4783},
+ {en:'Jaffna',si:'යාපනය',lat:9.6615,lon:80.0255},{en:'Point Pedro',si:'පේදුරු තුඩුව',lat:9.8167,lon:80.2333},{en:'Chavakachcheri',si:'චාවකච්චේරි',lat:9.6583,lon:80.1583},{en:'Kilinochchi',si:'කිලිනොච්චිය',lat:9.3803,lon:80.3770},{en:'Mannar',si:'මන්නාරම',lat:8.9779,lon:79.9097},{en:'Vavuniya',si:'වව්නියාව',lat:8.7514,lon:80.4971},{en:'Mullaitivu',si:'මුලතිව්',lat:9.2671,lon:80.8142},
+ {en:'Trincomalee',si:'ත්‍රිකුණාමලය',lat:8.5874,lon:81.2152},{en:'Kinniya',si:'කින්නියා',lat:8.4833,lon:81.1833},{en:'Batticaloa',si:'මඩකලපුව',lat:7.7170,lon:81.7000},{en:'Kalmunai',si:'කල්මුණේ',lat:7.4167,lon:81.8167},{en:'Sammanthurai',si:'සම්මන්තුරේ',lat:7.3667,lon:81.8000},{en:'Akkaraipattu',si:'අක්කරේපත්තුව',lat:7.2167,lon:81.8500},{en:'Ampara',si:'අම්පාර',lat:7.3018,lon:81.6747},{en:'Pottuvil',si:'පොත්තුවිල්',lat:6.8667,lon:81.8333},{en:'Arugam Bay',si:'ආරුගම් බොක්ක',lat:6.8408,lon:81.8369},
+ {en:'Kurunegala',si:'කුරුණෑගල',lat:7.4863,lon:80.3647},{en:'Kuliyapitiya',si:'කුලියාපිටිය',lat:7.4708,lon:80.0397},{en:'Nikaweratiya',si:'නිකවැරටිය',lat:7.7500,lon:80.1167},{en:'Puttalam',si:'පුත්තලම',lat:8.0408,lon:79.8394},{en:'Chilaw',si:'හලාවත',lat:7.5759,lon:79.7953},{en:'Wennappuwa',si:'වෙන්නප්පුව',lat:7.3417,lon:79.8583},
+ {en:'Anuradhapura',si:'අනුරාධපුරය',lat:8.3114,lon:80.4037},{en:'Kekirawa',si:'කැකිරාව',lat:8.0333,lon:80.5833},{en:'Polonnaruwa',si:'පොළොන්නරුව',lat:7.9403,lon:81.0188},{en:'Hingurakgoda',si:'හිඟුරක්ගොඩ',lat:8.0333,lon:80.9500},{en:'Medirigiriya',si:'මැදිරිගිරිය',lat:8.1500,lon:80.9833},
+ {en:'Badulla',si:'බදුල්ල',lat:6.9934,lon:81.0550},{en:'Passara',si:'පස්සර',lat:6.9333,lon:81.1500},{en:'Bandarawela',si:'බණ්ඩාරවෙල',lat:6.8300,lon:80.9850},{en:'Ella',si:'ඇල්ල',lat:6.8667,lon:81.0467},{en:'Haputale',si:'හපුතලේ',lat:6.7667,lon:80.9500},{en:'Welimada',si:'වැලිමඩ',lat:6.9000,lon:80.9167},{en:'Moneragala',si:'මොණරාගල',lat:6.8728,lon:81.3456},{en:'Wellawaya',si:'වැල්ලවාය',lat:6.7333,lon:81.1000},{en:'Bibile',si:'බිබිලේ',lat:7.1333,lon:81.2167},{en:'Buttala',si:'බුත්තල',lat:6.7500,lon:81.2333},
+ {en:'Ratnapura',si:'රත්නපුර',lat:6.7056,lon:80.3847},{en:'Kuruwita',si:'කුරුවිට',lat:6.7667,lon:80.3667},{en:'Embilipitiya',si:'ඇඹිලිපිටිය',lat:6.3333,lon:80.8500},{en:'Balangoda',si:'බලංගොඩ',lat:6.6500,lon:80.7000},{en:'Pelmadulla',si:'පැල්මඩුල්ල',lat:6.6167,lon:80.5333},{en:'Kegalle',si:'කෑගල්ල',lat:7.2513,lon:80.3464},{en:'Mawanella',si:'මාවනැල්ල',lat:7.2533,lon:80.4467},{en:'Rambukkana',si:'රඹුක්කන',lat:7.3167,lon:80.4000},{en:'Warakapola',si:'වරකාපොළ',lat:7.2167,lon:80.2000}
+];
+function nearestPlace(lat,lon){
+  var best=null,bd=1e18,cl=Math.cos(lat*Math.PI/180);
+  CITIES.forEach(function(c){var dx=(c.lon-lon)*cl,dy=c.lat-lat,q=dx*dx+dy*dy;if(q<bd){bd=q;best=c;}});
+  return best;
+}
+(function(){
+  var input=document.getElementById('citySearch'),box=document.getElementById('cityResults');
+  if(!input||!box)return;
+  var items=[],token=0,timer=null;
+  function closeBox(){box.hidden=true;box.innerHTML='';items=[];}
+  function pickPlace(p){
+    selectedLoc={nameEn:p.en,nameSi:p.si,lat:p.lat,lon:p.lon};
+    /* Keep the province/district dropdowns in agreement with the town. */
+    var nd=nearestDistrict(p.lat,p.lon);
+    if(nd){var ps=document.getElementById('provSelect');ps.value=nd.p;buildDistricts(nd.p);document.getElementById('distSelect').value=nd.en;}
+    document.getElementById('heroLocNote').textContent='';
+    input.value=(LANG==='si'?p.si:p.en);
+    closeBox();input.blur();
+    loadReport(p.lat,p.lon,LANG==='si'?p.si:p.en);
+  }
+  function renderResults(list,note){
+    items=list;
+    box.innerHTML='';
+    if(!list.length){
+      var d=document.createElement('div');d.className='cs-none';d.textContent=note||t().cityNone;box.appendChild(d);
+    }else{
+      list.forEach(function(c){
+        var nd=nearestDistrict(c.lat,c.lon);
+        var b=document.createElement('button');b.type='button';b.className='cs-item';
+        var nm=document.createElement('span');nm.className='cs-name';nm.textContent=(LANG==='si'?c.si:c.en);
+        var mt=document.createElement('span');mt.className='cs-meta';mt.textContent=(nd?(LANG==='si'?nd.si:nd.en)+' · ':'')+'Sri Lanka';
+        b.appendChild(nm);b.appendChild(mt);
+        /* mousedown, not click: it must land before the input's blur
+           handler closes the list. */
+        b.addEventListener('mousedown',function(e){e.preventDefault();pickPlace(c);});
+        box.appendChild(b);
+      });
+    }
+    box.hidden=false;
+  }
+  function localMatches(q){
+    q=q.trim().toLowerCase();if(!q)return[];
+    var starts=[],incl=[];
+    CITIES.forEach(function(c){
+      var en=c.en.toLowerCase();
+      if(en.indexOf(q)===0||c.si.indexOf(q)===0)starts.push(c);
+      else if(en.indexOf(q)>-1||c.si.indexOf(q)>-1)incl.push(c);
+    });
+    return starts.concat(incl).slice(0,8);
+  }
+  /* Places the built-in list does not carry still resolve through the
+     free Open-Meteo geocoding API (Sri Lanka only), merged after the
+     instant local matches. A token guards against a slow answer for an
+     older keystroke overwriting a newer one. */
+  function geocode(q,tk){
+    var url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=en&format=json&countryCode=LK';
+    fetchJSON(url,8000).then(function(d){
+      if(tk!==token)return;
+      var extra=[];
+      ((d&&d.results)||[]).forEach(function(r){
+        var dup=items.some(function(c){return Math.abs(c.lat-r.latitude)<0.05&&Math.abs(c.lon-r.longitude)<0.05;});
+        if(!dup)extra.push({en:r.name,si:r.name,lat:r.latitude,lon:r.longitude});
+      });
+      if(extra.length)renderResults(items.concat(extra).slice(0,9));
+      else if(!items.length)renderResults([],t().cityNone);
+    }).catch(function(){if(tk===token&&!items.length)renderResults([],t().cityNone);});
+  }
+  input.addEventListener('input',function(){
+    var q=input.value,tk=++token;
+    if(timer)clearTimeout(timer);
+    if(!q.trim()){closeBox();return;}
+    var local=localMatches(q);
+    if(local.length)renderResults(local);
+    else renderResults([],t().loading+'…');
+    timer=setTimeout(function(){geocode(q,tk);},350);
+  });
+  input.addEventListener('focus',function(){
+    if(input.value.trim()&&box.hidden)input.dispatchEvent(new Event('input'));
+  });
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();if(items.length)pickPlace(items[0]);}
+    else if(e.key==='Escape'){closeBox();}
+  });
+  input.addEventListener('blur',function(){setTimeout(closeBox,150);});
+})();
+
 /* ---------- Geolocation: automatic on load + manual buttons ---------- */
 /* The report and the 14-day forecast belong to the district the user is
    actually in — resolve the GPS fix to the nearest of the 25 districts and
@@ -1620,16 +1751,24 @@ function requestLocation(auto){
   function onPos(pos){
     var lat=pos.coords.latitude,lon=pos.coords.longitude;
     var nd=nearestDistrict(lat,lon)||DISTRICTS[0];
-    selectedLoc={nameEn:nd.en,nameSi:nd.si,lat:lat,lon:lon};
+    /* Name the place by its nearest TOWN, not just its district: the GPS
+       fix is the exact spot, so someone standing in Baddegama must see
+       "Baddegama" — not "Galle". The report is fetched for the exact GPS
+       coordinates either way; only the NAME gets more precise, resolved
+       against the town list. The district selectors still sync to nd so
+       the dropdowns agree with where the user is. */
+    var np=nearestPlace(lat,lon);
+    var pEn=np?np.en:nd.en,pSi=np?np.si:nd.si;
+    selectedLoc={nameEn:pEn,nameSi:pSi,lat:lat,lon:lon};
     window._userPos={lat:lat,lon:lon,acc:pos.coords.accuracy};
     note.textContent=t().locHere;
-    /* Name the user's district in the 14-day header IMMEDIATELY — before the
+    /* Name the user's place in the 14-day header IMMEDIATELY — before the
        weather fetch returns — so the forecast never sits labelled "Colombo"
        while (or if) the fetch is slow on this connection. */
-    document.getElementById('weekLocName').textContent=LANG==='si'?nd.si:nd.en;
-    document.getElementById('heroCity').textContent=LANG==='si'?nd.si:nd.en;
+    document.getElementById('weekLocName').textContent=LANG==='si'?pSi:pEn;
+    document.getElementById('heroCity').textContent=LANG==='si'?pSi:pEn;
     var ps=document.getElementById('provSelect');ps.value=nd.p;buildDistricts(nd.p);document.getElementById('distSelect').value=nd.en;
-    loadReport(lat,lon,LANG==='si'?nd.si:nd.en);
+    loadReport(lat,lon,LANG==='si'?pSi:pEn);
     if(window._showUserMarker)window._showUserMarker(lat,lon,pos.coords.accuracy);
     if(!auto)document.getElementById('home').scrollIntoView({behavior:'smooth'});
   }
@@ -2538,15 +2677,18 @@ function escHtml(x){return String(x==null?'':x).replace(/<[^>]*>/g,'').replace(/
 function stormColor(level){return level==='Red'?'#ef4444':(level==='Orange'?'#f97316':'#eab308');}
 function drawStormTrack(s){
   if(!stormGroup||!s.pts||s.pts.length<2)return;
+  /* Idempotent: a storm's track is drawn EXACTLY once per group. Any
+     layers a previous draw of this same storm left in the group are
+     removed first, so a re-fetch or rebuild can never stack copies. */
+  if(s._tl){s._tl.forEach(function(l){if(stormGroup.hasLayer(l))stormGroup.removeLayer(l);});}
+  s._tl=[];
   var raw=s.pts,col=stormColor(s.alert);
   /* The live GDACS path must look EXACTLY like the snapshot tracks (user:
-     the reference rendering is perfect; the live one was full of broken
-     pieces). Three things made it look broken: (1) the whole line was
-     dashed, (2) GDACS returns a wind-buffer centroid every few hours and
-     EVERY one got a dot, chaining them into beads, (3) the centroids
-     jitter step to step, so the line zigzagged and the cone outline
-     came out sawtooth. Fix: a light 3-point moving average smooths the
-     chain first; line and cone are built from the smoothed points. */
+     the reference rendering is perfect). s.pts arrives already merged
+     and ordered into ONE chain by fetchStormTrack; what remains here is
+     jitter: a light 3-point moving average smooths the chain so neither
+     the line nor the cone outline comes out sawtooth, and dots are
+     spaced along the path instead of one per centroid. */
   var pts=raw.map(function(p,i){
     var a=raw[Math.max(0,i-1)],b=raw[Math.min(raw.length-1,i+1)];
     return [(a[0]+p[0]*2+b[0])/4,(a[1]+p[1]*2+b[1])/4];
@@ -2559,11 +2701,14 @@ function drawStormTrack(s){
     left.push([pts[i][0]+(-dx/len)*wdt,pts[i][1]+(dy/len)*wdt]);
     right.push([pts[i][0]+(dx/len)*wdt,pts[i][1]+(-dy/len)*wdt]);
   }
-  L.polygon(left.concat(right.reverse()),{color:'rgba(255,255,255,0.55)',weight:1.4,fillColor:'#ffffff',fillOpacity:0.16}).addTo(stormGroup);
+  s._tl.push(L.polygon(left.concat(right.reverse()),{color:'rgba(255,255,255,0.55)',weight:1.4,fillColor:'#ffffff',fillOpacity:0.16}).addTo(stormGroup));
   /* Identical treatment to the snapshot storms: white halo + ONE
-     unbroken solid coloured line — no dashes anywhere on a storm path. */
-  L.polyline(pts,{color:'#ffffff',weight:7.5,opacity:0.5}).addTo(stormGroup);
-  L.polyline(pts,{color:col,weight:3.2,opacity:1}).addTo(stormGroup);
+     unbroken solid coloured line — no dashes anywhere on a storm path.
+     (fetchStormTrack has already merged GDACS's per-threshold buffer
+     centroids and ordered them into a single chain, so this one line
+     is the whole path — there is no second or third line to draw.) */
+  s._tl.push(L.polyline(pts,{color:'#ffffff',weight:7.5,opacity:0.5}).addTo(stormGroup));
+  s._tl.push(L.polyline(pts,{color:col,weight:3.2,opacity:1}).addTo(stormGroup));
   /* Dots spaced like the snapshot tracks (a handful along the path),
      not one per centroid: first point, last point, and any point at
      least ~0.9° beyond the previous dot. */
@@ -2571,27 +2716,61 @@ function drawStormTrack(s){
   pts.forEach(function(p,i){
     var dl=lastDot?Math.sqrt((p[0]-lastDot[0])*(p[0]-lastDot[0])+(p[1]-lastDot[1])*(p[1]-lastDot[1])):9;
     if(i===0||i===pts.length-1||dl>=0.9){
-      L.circleMarker(p,{radius:5.6,color:'#ffffff',weight:2.2,fillColor:col,fillOpacity:1}).addTo(stormGroup);
+      s._tl.push(L.circleMarker(p,{radius:5.6,color:'#ffffff',weight:2.2,fillColor:col,fillOpacity:1}).addTo(stormGroup));
       lastDot=p;
     }
   });
 }
 function fetchStormTrack(s){
   if(!s.geoUrl)return;
+  /* A rebuild replaces stormGroup wholesale; an answer that lands after
+     a rebuild belongs to the OLD group and must not draw into the new
+     one — late draws were stacking a second copy of the path. */
+  var grp=stormGroup;
   fetch(s.geoUrl).then(function(r){return r.json();}).then(function(g){
     if(!g.features)return;
-    var pts=[],seen={};
+    var raw=[],seen={};
     g.features.forEach(function(f){
       var geo=f.geometry;if(!geo||geo.type!=='Polygon')return;
       var ring=geo.coordinates[0];var cx=0,cy=0;
       ring.forEach(function(p){cx+=p[0];cy+=p[1];});
       cx/=ring.length;cy/=ring.length;
-      var key=cx.toFixed(1)+','+cy.toFixed(1);
-      if(seen[key])return;seen[key]=1;pts.push([cy,cx]);
+      var key=cx.toFixed(2)+','+cy.toFixed(2);
+      if(seen[key])return;seen[key]=1;raw.push([cy,cx]);
     });
+    if(raw.length<2)return;
+    /* Why the live path looked like 2-3 messy overlapping lines: GDACS
+       geometry holds one wind-buffer polygon PER WIND THRESHOLD
+       (34/50/64 kt) for every forecast step, grouped by threshold — so
+       the raw centroid list is really 2-3 near-identical chains laid
+       end to end, and drawing them in feed order zig-zags back and
+       forth over the same ground. Fix in two steps: (1) merge centroids
+       that sit within ~0.3° of each other (the same step's buffers)
+       into a single point; (2) order the survivors as ONE
+       nearest-neighbour chain that starts at the point nearest the
+       storm's live position and stops before any jump over 4° (which
+       can only be an outlier, e.g. a whole-track buffer centroid). */
+    var cl=[];
+    raw.forEach(function(p){
+      for(var i=0;i<cl.length;i++){
+        var dx=p[1]-cl[i][1],dy=p[0]-cl[i][0];
+        if(dx*dx+dy*dy<0.09){cl[i][0]=(cl[i][0]*cl[i][2]+p[0])/(cl[i][2]+1);cl[i][1]=(cl[i][1]*cl[i][2]+p[1])/(cl[i][2]+1);cl[i][2]++;return;}
+      }
+      cl.push([p[0],p[1],1]);
+    });
+    var pool=cl.map(function(c){return [c[0],c[1]];});
+    var start=0,bs=1e18;
+    pool.forEach(function(p,i){var dx=p[1]-s.lon,dy=p[0]-s.lat,q=dx*dx+dy*dy;if(q<bs){bs=q;start=i;}});
+    var pts=[pool.splice(start,1)[0]];
+    while(pool.length){
+      var last=pts[pts.length-1],bi=-1,bd=1e18;
+      pool.forEach(function(p,i){var dx=p[1]-last[1],dy=p[0]-last[0],q=dx*dx+dy*dy;if(q<bd){bd=q;bi=i;}});
+      if(bi<0||bd>16)break;
+      pts.push(pool.splice(bi,1)[0]);
+    }
     if(pts.length<2)return;
     s.pts=pts;
-    if(stormSource==='gdacs'&&stormGroup&&map&&map.hasLayer(stormGroup)){drawStormTrack(s);syncLayerOrder();}
+    if(grp===stormGroup&&stormGroup&&map&&map.hasLayer(stormGroup)){drawStormTrack(s);syncLayerOrder();}
   }).catch(function(){});
 }
 function buildLiveStorms(){
