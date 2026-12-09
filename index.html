@@ -4494,8 +4494,13 @@ window._wxFxCode=function(code,day){
 /* ---------- Ambient weather sound ----------
    Calm, weather-matched sound, synthesized live with the Web Audio
    API — no audio files, no network calls, nothing to download:
-     rain  -> soft filtered-noise rain with a light patter layer,
-              louder for heavy rain, quieter for drizzle
+     rain  -> a warm, calm rain bed in the style of ASMR rain
+              recordings: a brown-noise body for the low wash and a
+              pink-noise mid wash (never raw white noise — that flat
+              hiss is what sounded harsh), a soft dual-LFO patter
+              layer and occasional gentle droplet plinks, all
+              breathing slowly so showers feel alive; fuller and
+              brighter for heavy rain, darker/quieter for drizzle
      storm -> the same rain, a touch fuller, plus low wind — and a
               thunder rumble fired by the FX driver on every visual
               lightning strike (window._wxThunder, called from strike()
@@ -4524,13 +4529,43 @@ var on=false;               /* session-only; never stored */
 var mode='off',intensity=0.6;
 var actx=null,master=null;
 var rainGain=null,patGain=null,windGain=null,padGain=null;
-var birdTimer=0,thunderTimers=[];
+var rainLp=null;            /* rain wash low-pass: cutoff follows intensity */
+var birdTimer=0,dropTimer=0,thunderTimers=[];
+var pinkBuf=null,brownBuf=null;
 var FADE=0.8;               /* crossfade seconds for mode changes */
 var MASTER_ON=reduced?0.10:0.14;  /* hard cap — ambient, never loud */
 
 function noiseBuffer(ctx){
   var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
   for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  return buf;
+}
+/* Pink noise (Paul Kellett's filter): energy falls off as frequency
+   rises, like real rain and real room tone — warm and close, where
+   white noise is a flat, harsh hiss. Generated once, looped. */
+function pinkNoiseBuffer(ctx){
+  var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  for(var i=0;i<len;i++){
+    var w=Math.random()*2-1;
+    b0=0.99886*b0+w*0.0555179;b1=0.99332*b1+w*0.0750759;
+    b2=0.96900*b2+w*0.1538520;b3=0.86650*b3+w*0.3104856;
+    b4=0.55000*b4+w*0.5329522;b5=-0.7616*b5-w*0.0168980;
+    d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11;
+    b6=w*0.115926;
+  }
+  return buf;
+}
+/* Brown noise: deep, soft low rumble-wash — the body of distant rain
+   on ground and foliage, with essentially no high-frequency content. */
+function brownNoiseBuffer(ctx){
+  var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+  var last=0;
+  for(var i=0;i<len;i++){
+    var w=Math.random()*2-1;
+    last=(last+0.02*w)/1.02;
+    d[i]=last*3.2;
+  }
   return buf;
 }
 function loopNoise(ctx,buf){
@@ -4546,22 +4581,50 @@ function buildGraph(){
   actx=new AC();
   master=actx.createGain();master.gain.value=0;master.connect(actx.destination);
   var buf=noiseBuffer(actx);
-  /* Rain bed: broadband noise, high-passed so it hisses like rain
-     rather than rumbling, low-passed so it stays soft. */
-  rainGain=actx.createGain();rainGain.gain.value=0;
-  var rHp=actx.createBiquadFilter();rHp.type='highpass';rHp.frequency.value=420;
-  var rLp=actx.createBiquadFilter();rLp.type='lowpass';rLp.frequency.value=5200;
-  loopNoise(actx,buf).connect(rHp);rHp.connect(rLp);rLp.connect(rainGain);rainGain.connect(master);
-  /* Patter: a second, higher band whose level wobbles at ~11 Hz —
-     the irregular ticking of drops on leaves and roofs. */
-  patGain=actx.createGain();patGain.gain.value=0;
-  var pBp=actx.createBiquadFilter();pBp.type='bandpass';pBp.frequency.value=2600;pBp.Q.value=0.7;
-  var pSrc=loopNoise(actx,buf);pSrc.connect(pBp);
-  var pMod=actx.createGain();pMod.gain.value=0.5;
-  var lfo=actx.createOscillator();lfo.frequency.value=11;
-  var lfoG=actx.createGain();lfoG.gain.value=0.5;
-  lfo.connect(lfoG);lfoG.connect(pMod.gain);lfo.start();
-  pBp.connect(pMod);pMod.connect(patGain);patGain.connect(master);
+  pinkBuf=pinkNoiseBuffer(actx);brownBuf=brownNoiseBuffer(actx);
+  /* Rain — built like a calm ASMR rain recording, in layers under one
+     master (rainGain), breathing slowly through rainBus:
+       body  brown noise low-passed at ~640 Hz: the warm low wash of
+             rain on ground and foliage — no hiss at all.
+       wash  pink noise (energy falls with frequency, like real rain)
+             high-passed at 240 Hz and low-passed by rainLp, whose
+             cutoff applyLevels moves with intensity: drizzle stays
+             dark and muffled, heavy rain opens up fuller/brighter.
+     A 0.06 Hz swell on rainBus (±16%) makes the whole bed rise and
+     fall gently, the way real showers pass in waves. */
+  rainGain=actx.createGain();rainGain.gain.value=0;rainGain.connect(master);
+  var rainBus=actx.createGain();rainBus.gain.value=1;rainBus.connect(rainGain);
+  var swell=actx.createOscillator();swell.frequency.value=0.06;
+  var swellG=actx.createGain();swellG.gain.value=0.16;
+  swell.connect(swellG);swellG.connect(rainBus.gain);swell.start();
+  var bLp=actx.createBiquadFilter();bLp.type='lowpass';bLp.frequency.value=640;
+  var bG=actx.createGain();bG.gain.value=0.7;
+  loopNoise(actx,brownBuf).connect(bLp);bLp.connect(bG);bG.connect(rainBus);
+  var wHp=actx.createBiquadFilter();wHp.type='highpass';wHp.frequency.value=240;
+  rainLp=actx.createBiquadFilter();rainLp.type='lowpass';rainLp.frequency.value=2400;
+  var wG=actx.createGain();wG.gain.value=0.7;
+  loopNoise(actx,pinkBuf).connect(wHp);wHp.connect(rainLp);rainLp.connect(wG);wG.connect(rainBus);
+  /* Patter: pink noise in a soft band around 1.9 kHz, its level
+     wobbled by two LFOs (7.3 + 12.9 Hz) so the ticking of drops on
+     leaves and roofs never sounds mechanical; a second, quieter band
+     at 3.3 kHz panned the other way adds a light stereo sparkle of
+     nearer drops. */
+  patGain=actx.createGain();patGain.gain.value=0;patGain.connect(master);
+  var pMod=actx.createGain();pMod.gain.value=0.62;pMod.connect(patGain);
+  [7.3,12.9].forEach(function(fr){
+    var lf=actx.createOscillator();lf.frequency.value=fr;
+    var lg=actx.createGain();lg.gain.value=0.17;
+    lf.connect(lg);lg.connect(pMod.gain);lf.start();
+  });
+  function patterBand(freq,level,pan){
+    var bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq;bp.Q.value=0.5;
+    var g=actx.createGain();g.gain.value=level;
+    loopNoise(actx,pinkBuf).connect(bp);bp.connect(g);
+    if(actx.createStereoPanner){var pn=actx.createStereoPanner();pn.pan.value=pan;g.connect(pn);pn.connect(pMod);}
+    else g.connect(pMod);
+  }
+  patterBand(1900,0.8,-0.3);
+  patterBand(3300,0.35,0.3);
   /* Wind / breeze: low noise through a low-pass whose cutoff breathes
      slowly (0.07 Hz), so gusts come and go instead of a flat hiss. */
   windGain=actx.createGain();windGain.gain.value=0;
@@ -4596,8 +4659,8 @@ function buildGraph(){
    the app, not a soundtrack. */
 function targets(){
   var t={rain:0,pat:0,wind:0,pad:0};
-  if(mode==='rain'){t.rain=0.34*intensity+0.10;t.pat=0.16*intensity;t.wind=0.05;}
-  else if(mode==='storm'){t.rain=0.46;t.pat=0.20;t.wind=0.13;}
+  if(mode==='rain'){t.rain=0.40*intensity+0.13;t.pat=0.11*intensity+0.02;t.wind=0.05;}
+  else if(mode==='storm'){t.rain=0.52;t.pat=0.15;t.wind=0.12;}
   else if(mode==='sunny'){t.wind=0.055;t.pad=0.05;}
   else if(mode==='cloud'){t.wind=0.075;}
   if(reduced){t.rain*=0.8;t.pat*=0.8;t.wind*=0.85;t.pad*=0.8;}
@@ -4608,7 +4671,10 @@ function applyLevels(sec){
   var t=targets();
   ramp(rainGain.gain,t.rain,sec);ramp(patGain.gain,t.pat,sec);
   ramp(windGain.gain,t.wind,sec);ramp(padGain.gain,t.pad,sec);
+  /* Fuller, brighter wash for heavy rain; darker and softer for drizzle. */
+  if(rainLp)ramp(rainLp.frequency,1500+intensity*1900,sec);
   scheduleBirds();
+  scheduleDrops();
 }
 /* Birdsong: one short chirp phrase at a time, scheduled with random
    gaps (1.4–5 s) and random pitch around 2.4–3.6 kHz, each note a
@@ -4643,6 +4709,43 @@ function scheduleBirds(){
     if(on&&mode==='sunny')birdTimer=setTimeout(tick,1400+Math.random()*3600);
   };
   birdTimer=setTimeout(tick,500+Math.random()*1200);
+}
+/* Droplets: occasional single soft "plink" tones — a short sine that
+   slips down in pitch, like a drop falling from a leaf or a gutter —
+   scattered at random with random stereo placement. They come closer
+   together as the rain gets heavier, and they are whispers (peak
+   ~0.02): texture only, the detail that makes a rain recording feel
+   real. Rain and storm modes only, while sound is on and visible. */
+function dropPlink(){
+  if(!actx||!on||document.hidden)return;
+  if(mode!=='rain'&&mode!=='storm')return;
+  var t=actx.currentTime+0.02;
+  var o=actx.createOscillator();o.type='sine';
+  var f=850+Math.random()*750;
+  o.frequency.setValueAtTime(f,t);
+  o.frequency.exponentialRampToValueAtTime(f*0.55,t+0.09);
+  var g=actx.createGain();g.gain.value=0;
+  var peak=(reduced?0.012:0.02)*(0.6+Math.random()*0.7)*(0.5+intensity*0.6);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(peak,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0006,t+0.16);
+  o.connect(g);
+  if(actx.createStereoPanner){var pn=actx.createStereoPanner();pn.pan.value=Math.random()*1.4-0.7;g.connect(pn);pn.connect(master);}
+  else g.connect(master);
+  o.start(t);o.stop(t+0.22);
+}
+function scheduleDrops(){
+  if(dropTimer){clearTimeout(dropTimer);dropTimer=0;}
+  if(!on||(mode!=='rain'&&mode!=='storm'))return;
+  var tick=function(){
+    dropTimer=0;
+    dropPlink();
+    if(on&&(mode==='rain'||mode==='storm')){
+      var gap=Math.max(500,2600-intensity*1700);
+      dropTimer=setTimeout(tick,300+Math.random()*gap);
+    }
+  };
+  dropTimer=setTimeout(tick,400+Math.random()*900);
 }
 /* Thunder: fired by the FX driver on each visual strike. A beat of
    delay first (flash, then sound), then — full motion — a short soft
@@ -4704,6 +4807,7 @@ function setOn(v){
     applyLevels(FADE);
   }else{
     if(birdTimer){clearTimeout(birdTimer);birdTimer=0;}
+    if(dropTimer){clearTimeout(dropTimer);dropTimer=0;}
     thunderTimers.forEach(function(t){clearTimeout(t);});thunderTimers=[];
     if(actx)ramp(master.gain,0,0.35);
   }
@@ -4714,7 +4818,7 @@ btn.addEventListener('click',function(){setOn(!on);});
 document.addEventListener('visibilitychange',function(){
   if(!actx)return;
   if(document.hidden){if(actx.state==='running')actx.suspend();}
-  else if(on&&actx.state==='suspended'){actx.resume();scheduleBirds();}
+  else if(on&&actx.state==='suspended'){actx.resume();scheduleBirds();scheduleDrops();}
 });
 /* iOS: if the context gets interrupted (call, route change), bring it
    back on the next tap anywhere while sound is on. */
