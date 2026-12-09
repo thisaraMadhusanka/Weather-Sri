@@ -1148,6 +1148,11 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
 .eyes-open .eye{transform-box:fill-box;transform-origin:center;animation:bot-blink 4.8s infinite}
 .arm-r{transform-box:fill-box;transform-origin:50% 10%}
 .wxbot[data-mood="sunny"] .arm-r{animation:bot-wave 1.7s ease-in-out infinite}
+/* Fallback bot, rain/storm: the right arm swings up so its hand lands on
+   the umbrella's hook handle — the bot holds the umbrella up, same as
+   the 3D buddy. (81deg about the shoulder puts the hand at ~(78,68),
+   right on the hook at (79,70).) */
+.wxbot[data-mood="rain"] .arm-r,.wxbot[data-mood="storm"] .arm-r{transform:rotate(81deg)}
 .fx-sun .sunrays{transform-box:fill-box;transform-origin:center;animation:bot-spin 16s linear infinite}
 .fx-rain line{animation:bot-dropfall 1.15s linear infinite}
 .fx-rain line.d2{animation-delay:.35s}
@@ -1489,7 +1494,6 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
           <line x1="60" y1="37" x2="60" y2="24" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
           <circle class="ant-ball" cx="60" cy="20" r="4.4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.4"/>
           <rect x="17" y="60" width="11" height="25" rx="5.5" fill="#38bdf8" transform="rotate(16 22 62)"/>
-          <g class="arm-r"><rect x="92" y="60" width="11" height="25" rx="5.5" fill="#38bdf8" transform="rotate(-16 98 62)"/></g>
           <rect x="42" y="94" width="13" height="10" rx="4.5" fill="#818cf8"/>
           <rect x="65" y="94" width="13" height="10" rx="4.5" fill="#818cf8"/>
           <rect x="29" y="35" width="62" height="62" rx="27" fill="url(#botGrad)" stroke="rgba(255,255,255,.65)" stroke-width="1.6"/>
@@ -1520,6 +1524,10 @@ body[data-wxfx="sunny"] .wxfx-sun{opacity:1}
           </g>
           <circle cx="60" cy="88" r="6.6" fill="rgba(255,255,255,.35)"/>
           <path d="M61.8 84 L58.2 88.8 h2.4 L59.4 92 L63.2 87 h-2.4 L62 84 z" fill="#f59e0b"/>
+          <!-- Right arm is drawn AFTER the body and face so it stays in
+               FRONT of the bot — in rain/storm it rotates up (CSS above)
+               and its hand must land visibly on the umbrella handle. -->
+          <g class="arm-r"><rect x="92" y="60" width="11" height="25" rx="5.5" fill="#38bdf8" transform="rotate(-16 98 62)"/></g>
           <g class="fx fx-wind"><path class="scarf" d="M38 79 q22 8 44 0 l11 6 -4 8.5 -12 -5.5 q-19 5.5 -35 -1 z" fill="#f59e0b" stroke="#d97706" stroke-width=".8"/></g>
         </g></g>
         <g class="fx fx-umbrella">
@@ -3905,8 +3913,9 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
    Three.js primitives and rounded geometry: a glossy aqua rounded body, a
    dark glass face screen, jointed capsule arms, an antenna, and separate
    3D weather props for each mood. It always faces the viewer, blinks,
-   bobs, waves on sunny reports, holds a coral umbrella in rain, and uses
-   the existing data-mood attribute as its single source of truth. If
+   bobs, waves on sunny reports, grips its coral umbrella with its right
+   hand held up on the handle in rain and thunderstorms, and uses the
+   existing data-mood attribute as its single source of truth. If
    WebGL or Three.js is unavailable, the button keeps its SVG fallback. */
 (function(){
   "use strict";
@@ -4028,7 +4037,11 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
   badgeBolt.castShadow=false;
 
   function makeArm(side){
-    var g=new THREE.Group();g.position.set(0.88*side,0.08,0.02);bot.add(g);
+    /* Arms sit at the body's FRONT corners (z 0.46), not at its mid-depth:
+       at z 0.02 they hung behind the body's front face (z ~0.64) and read
+       as pushed to the back. Forward, they hang visibly in front of the
+       body, and the raised right hand lands on the umbrella pole. */
+    var g=new THREE.Group();g.position.set(0.88*side,0.08,0.46);bot.add(g);
     var a=capsule(0.13,0.43,aquaSoft,0,-0.29,0,g);a.rotation.z=0.08*side;
     var hand=mesh(new THREE.SphereGeometry(0.145,20,14),cream,0,-0.60,0.01,g);hand.scale.set(1,0.88,1);
     g.userData.base=side<0?0.28:-0.28;g.rotation.z=g.userData.base;return g;
@@ -4048,7 +4061,11 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
   mesh(shadeGeo,glass,-0.27,0,0,shades);mesh(shadeGeo,glass,0.27,0,0,shades);
   mesh(new THREE.BoxGeometry(0.2,0.045,0.045),glass,0,0.035,0,shades);
 
-  var umbrella=new THREE.Group();umbrella.position.set(0.05,0.18,-0.02);root.add(umbrella);
+  /* The umbrella group is shifted left and forward so its pole and hook
+     handle meet the bot's raised right hand (see the rain/storm arm angle
+     in the render loop): in rain and thunderstorms the bot visibly GRIPS
+     the umbrella, it does not just float beside a raised arm. */
+  var umbrella=new THREE.Group();umbrella.position.set(-0.02,0.18,0.30);root.add(umbrella);
   var canopy=mesh(new THREE.SphereGeometry(1.18,36,14,0,Math.PI*2,0,Math.PI/2),coral,0,1.10,0,umbrella);
   canopy.scale.set(1,0.48,0.72);
   for(var sc=0;sc<8;sc++){var a2=sc/8*Math.PI*2;var tip=mesh(new THREE.SphereGeometry(0.045,10,8),physical(0xfff7ed,0.4,0),Math.cos(a2)*1.16,1.10,Math.sin(a2)*0.84,umbrella);tip.castShadow=false;}
@@ -4148,7 +4165,7 @@ function bootMap(){if(mapBooted)return;mapBooted=true;initMap();}
     eyeL.scale.y=1.28*blink;eyeR.scale.y=1.28*blink;
     armL.rotation.z=armL.userData.base+Math.sin(time*1.7)*0.07;
     if(mood==='sunny')armR.rotation.z=-2.32+Math.sin(time*5.2)*0.28;
-    else if(mood==='rain'||mood==='storm')armR.rotation.z=-2.02+Math.sin(time*1.4)*0.04;
+    else if(mood==='rain'||mood==='storm')armR.rotation.z=-2.30+Math.sin(time*1.4)*0.04; /* raised onto the umbrella pole — hand lands on the handle */
     else if(mood==='night')armR.rotation.z=-0.16+Math.sin(time*0.9)*0.03;
     else armR.rotation.z=armR.userData.base+Math.sin(time*1.7+0.6)*0.07;
     if(scareT>0){armL.rotation.z=armL.userData.base-2.2*scareT;armR.rotation.z=armR.userData.base+2.2*scareT;}
