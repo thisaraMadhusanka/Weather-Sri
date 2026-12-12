@@ -1,0 +1,191 @@
+{
+ "fetchedAt": "2026-12-12T13:59:03Z",
+ "warnings": [
+  {
+   "_id": "6b1ce2c207f2d34d93b3d089",
+   "metApiId": "1ee98b6e-b132-48fa-bf3d-50bcc8746bfe",
+   "__v": 0,
+   "area": "Galle, Kalutara",
+   "areas": [
+    "Galle",
+    "Kalutara"
+   ],
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "content": {
+    "English": {
+     "title": "Amber Warning (Be Prepared)",
+     "details": "<p>There is an increased likelihood of severe lightning associated with thundershowers at several places in the following areas during the evening or night</p> Residents are advised to: <ul><li><p>Suspend or postpone outdoor sports, construction, agricultural and recreational activities when thunderstorms approach.</p></li><li><p>Move immediately into a substantial building or an enclosed hard-topped vehicle.</p></li><li><p>Avoid beaches, swimming areas, lakes, rivers and other water bodies.</p></li><li><p>Do not shelter under isolated trees, tents, open sheds or partially enclosed structures.</p></li><li><p>Stay away from electrical appliances, plumbing and wired electrical systems during thunderstorms.</p></li><li><p>Cancel or move outdoor events to safe indoor locations.</p></li><li><p>Keep children and vulnerable persons indoors.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "තැඹිලි අනතුරු ඇඟවීම (සූදානම් වන්න)",
+     "details": "<p>පහත සඳහන් ප්‍රදේශවල සවස් කාලයේ දී හෝ රාත්‍රී කාලයේ දී තැනින් තැන ගිගුරුම් සහිත වැසි සමඟ ප්‍රබල අකුණු ඇතිවීමේ වැඩි හැකියාවක් පවතී.</p> ජනතාවට උපදෙස් දෙනු ලබන්නේ: <ul><li><p>ගිගුරුම් සහිත වැසි ළඟා වන විට එළිමහන් ක්‍රීඩා, ඉදිකිරීම්, කෘෂිකාර්මික සහ විනෝදාත්මක කටයුතු අත්හිටුවන්න හෝ කල් දමන්න.</p></li><li><p>වහාම ශක්තිමත් ගොඩනැගිල්ලක් හෝ සම්පූර්ණයෙන් වසා ඇති, ශක්තිමත් වහලයක් සහිත වාහනයක් තුළට යන්න.</p></li><li><p>වෙරළ, පිහිනුම් ප්‍රදේශ, වැව්, ගංගා සහ අනෙකුත් ජල ප්‍රභවවලින් වළකින්න.</p></li><li><p>හුදකලා ගස්, කූඩාරම්, විවෘත වහල හෝ අර්ධ වශයෙන් වසා ඇති ව්‍යුහ යට රැකවරණය නොගන්න.</p></li><li><p>ගිගුරුම් සහිත වැසි අතරතුර විදුලි උපකරණ, ජල නල සහ විදුලි රැහැන් පද්ධතිවලින් ඉවත්ව සිටින්න.</p></li><li><p>එළිමහන් උත්සව අවලංගු කරන්න හෝ ආරක්ෂිත ගෘහස්ථ ස්ථානවලට මාරු කරන්න.</p></li><li><p>ළමුන් සහ අවදානමට ලක්විය හැකි පුද්ගලයින් ගෘහස්ථව තබාගන්න.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "ஆம்பர் எச்சரிக்கை (தயாராக இருங்கள்)",
+     "details": "<p>பின்வரும் பகுதிகளில், மாலை அல்லது இரவு நேரங்களில் இடியுடன் கூடிய மழையின் போது கடுமையான மின்னல் தாக்கும் வாய்ப்பு அதிகமாக உள்ளது.</p> பொதுமக்களுக்கான அறிவுறுத்தல்கள்: <ul><li><p>இடியுடன் கூடிய மழை நெருங்கும்போது வெளிப்புற விளையாட்டு, கட்டுமானம், விவசாயம் மற்றும் பொழுதுபோக்குச் செயற்பாடுகளை இடைநிறுத்தவும் அல்லது ஒத்திவைக்கவும்.</p></li><li><p>உடனடியாக உறுதியான கட்டடத்துக்குள் அல்லது முழுமையாக மூடப்பட்ட, கடினக் கூரை கொண்ட வாகனத்துக்குள் செல்லவும்.</p></li><li><p>கடற்கரைகள், நீச்சல் பகுதிகள், ஏரிகள், ஆறுகள் மற்றும் பிற நீர்நிலைகளைத் தவிர்க்கவும்.</p></li><li><p>தனித்து நிற்கும் மரங்கள், கூடாரங்கள், திறந்த கொட்டகைகள் அல்லது பகுதியளவு மூடிய கட்டமைப்புகளின் கீழ் ஒதுங்க வேண்டாம்.</p></li><li><p>இடியுடன் கூடிய மழையின்போது மின் உபகரணங்கள், குழாய்கள் மற்றும் மின் வயரிங் அமைப்புகளிலிருந்து விலகி இருக்கவும்.</p></li><li><p>வெளிப்புற நிகழ்வுகளை இரத்துச் செய்யவும் அல்லது பாதுகாப்பான உள்ளரங்க இடங்களுக்கு மாற்றவும்.</p></li><li><p>குழந்தைகளையும் பாதிக்கப்படக்கூடியவர்களையும் வீட்டுக்குள் வைத்திருக்கவும்.</p></li></ul><p></p>",
+     "customAreaText": ""
+    }
+   },
+   "createdAt": "2026-12-12T05:59:30.271Z",
+   "images": [],
+   "level": "Amber – Be Prepared",
+   "mapImage": {
+    "fileName": "",
+    "mime": ""
+   },
+   "maps": [],
+   "source": "met_api",
+   "status": "published",
+   "type": "Lightning",
+   "unpublishAt": null,
+   "updatedAt": "2026-12-12T13:58:30.336Z",
+   "validFrom": "2026-12-12T08:30:00.000Z",
+   "validTo": "2026-12-12T17:30:00.000Z",
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  },
+  {
+   "_id": "6b1cff6704f1ff7264775774",
+   "level": "Yellow – Be Aware",
+   "type": "Marine",
+   "area": "As shown in the map",
+   "areas": [
+    "As shown in the map"
+   ],
+   "validFrom": "2026-12-12T07:00:00.000Z",
+   "validTo": "2026-12-12T19:00:00.000Z",
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "status": "published",
+   "unpublishAt": null,
+   "metApiId": null,
+   "source": "admin",
+   "content": {
+    "English": {
+     "title": "ADVISORY FOR STRONG WINDS AND ROUGH SEAS For Multi-day boats in the Southeast Arabian Sea areas",
+     "details": "The Cyclonic Storm “Kaani” over the Southeast Arabian Sea has weakened into a Depression and is moving further westwards. The system is expected to further weaken a Well-Marked Low Pressure Area by today (12 December) evening.\nWind speeds in the sea areas marked in the map below, may increase to (55-60) kmph at times, heavy thundershowers can occur, and these sea areas will become rough. The fishing and Naval communities are requested to remain vigilant regarding this situation.\n\n**** This is the final bulletin in this regard.",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "තද සුළං සහ මුහුද රළුවීම පිළිබඳ අවවාදාත්මක නිවේදනය - ගිණිකොණදිග අරාබි මුහුදු  ප්‍රදේශයේ යාත්‍රාකරන බහුදින ධීවර යාත්‍රා සඳහා",
+     "details": "ගිණිකොණදිග අරාබි මුහුදු  ප්‍රදේශයේ පැවති 'කානි' (Kaani) සුළි කුණාටුව, පීඩන අවපාතයක් බවට දුර්වල වී තවදුරටත් බස්නාහිර දෙසට ගමන් කරමින් පවතී. මෙම පද්ධතිය අද (දෙසැම්බර් 12)  දින සවස් කාලය වන විට වඩාත් පැහැදිලි අඩු පීඩන කලාපයක් (Well-marked low pressure area) දක්වාත් දුර්වල වනු ඇතැයි අපේක්ෂා කෙරේ.\nපහත සිතියමේ දැක්වෙන මුහුදු ප්‍රදේශවල සුළඟේ වේගය විටින් විට පැයට කිලෝමීටර (55 – 60) දක්වා ඉහළ යා හැකි අතර, ගිගුරුම් සහිත තද වැසි ඇති විය හැකි බැවින් මෙම මුහුදු ප්‍රදේශ රළු විය හැක. ධීවර සහ නාවුක ප්‍රජාව මේ පිළිබඳව අවධානයෙන් කටයුතු කරන මෙන් ඉල්ලා සිටිනු ලැබේ. \n \n*****මෙය මෙම සුළි කුනාටුව සම්බන්ධයෙන් නිකුත් කරන අවසාන නිවේදනයයි.",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "கடும் காற்று மற்றும் கொந்தளிப்பான கடல் தொடர்பான  ஆலோசனை தென்கிழக்கு  அரேபியக் கடற்பரப்புகளில் நடவடிக்கைகளில் ஈடுபடும் பல நாள் மீன்பிடிக் கலங்களுக்கு",
+     "details": "தென்கிழக்கு  அரேபியக் கடற்பரப்புகளுக்கு மேலாக நிலை கொண்டிருந்தத “கானி” (Kaani) என்ற புயலானது ஒரு தாழமுக்கமாக வலுவிழந்து,  தொடர்ந்தும் மேற்குத் திசையில் நகர்ந்து கொண்டு உள்ளது. இத் தொகுதி இன்று, டிசம்பர் 12ஆம் திகதி மாலையளவில்.\n \nகீழே காட்டப் பட்ட வரைபடத்தில் அடையாளம் இடப் பட்ட கடற்பரப்புகளில் காற்றின் வேகமானது அவ்வப்போது மணித்தியாலத்துக்கு 55-60 கிலோ மீற்றர் வரை அதிகரிக்கக் கூடிய சாத்தியம் காணப்படுவதுடன், இக் கடற்பரப்புகளில் பலத்த இடியுடன் கூடிய மழை பெய்யக்கூடிய சாத்தியம் காணப்படுவதுடன், இக்கடற்பரப்புகள் கொந்தளிப்பாகவும் காணப்படும். கடலில் பயணம் செய்வோரும் மீனவ சமூகமும் இவ்விடயம் தொடர்பாக  அவதானமாக இருக்குமாறு கேட்டுக் கொள்ளப் படுகிறார்கள். \n\n**** இதுவே இத் தொகுதிக்கான இறுதி அறிக்கையாகும்.",
+     "customAreaText": ""
+    }
+   },
+   "maps": [
+    {
+     "fileName": "sea.png",
+     "caption": ""
+    },
+    {
+     "fileName": "sea2.png",
+     "caption": ""
+    }
+   ],
+   "images": [],
+   "createdAt": "2026-12-12T08:01:43.271Z",
+   "updatedAt": "2026-12-12T08:39:48.275Z",
+   "__v": 0,
+   "mapImage": {
+    "mime": "",
+    "fileName": ""
+   },
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  },
+  {
+   "_id": "6b1b7daf7f529d4f67f46790",
+   "level": "Yellow – Be Aware",
+   "type": "Marine",
+   "area": "As shown in the map",
+   "areas": [
+    "As shown in the map"
+   ],
+   "validFrom": "2026-12-11T04:32:00.000Z",
+   "validTo": "2026-12-19T04:33:00.000Z",
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "status": "published",
+   "unpublishAt": null,
+   "metApiId": null,
+   "source": "admin",
+   "content": {
+    "English": {
+     "title": "SPECIAL WEATHER BULLETIN For Multi-day boats in the Southern deep sea of the island",
+     "details": "There is likelihood of formation of a low level atmospheric disturbance over the southern Andaman sea on the 14th of December 2026. This system is likely to develop in to a low pressure area the southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal around the 19th of December.",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "විශේෂ කාලගුණ නිවේදනය - දිවයිනට දකුණු දෙසින්වන ගැඹුරු මුහුදු ප්‍රදේශයේ යාත්‍රාකරන බහුදින ධීවර යාත්‍රා සඳහා.",
+     "details": "දෙසැම්බර් මස 14 දින පමණ වනවිට දකුණු අන්දමන් මුහුදු ප්‍රදේශය ආශ්‍රිතව පහල වායුගෝලීය කැළඹිලි ස්වභාවයක් නිර්මාණය වීමේ හැකියාවක් ඇත. පසුව මෙම පද්ධතිය දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව දෙසැම්බර් මස 19 වන දින පමණ වන විට අඩුපීඩන කලාපයක් දක්වා වර්ධනය වීමේ හැකියාවක් පවතී.",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "",
+     "details": "",
+     "customAreaText": ""
+    }
+   },
+   "maps": [
+    {
+     "fileName": "sea.png",
+     "caption": ""
+    }
+   ],
+   "images": [],
+   "createdAt": "2026-12-11T04:35:59.478Z",
+   "updatedAt": "2026-12-11T04:45:52.662Z",
+   "__v": 0,
+   "mapImage": {
+    "mime": "",
+    "fileName": ""
+   },
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  }
+ ]
+}

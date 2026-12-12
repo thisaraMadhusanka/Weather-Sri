@@ -5294,7 +5294,7 @@ function unwrap(d){
   if(d&&!Array.isArray(d)&&typeof d.contents==='string'){try{return JSON.parse(d.contents);}catch(e){return d;}}
   return d;
 }
-function getWarnings(){
+function proxyWarnings(){
   var urls=[
     'https://api.allorigins.win/raw?url='+encodeURIComponent(API),
     'https://api.allorigins.win/get?url='+encodeURIComponent(API),
@@ -5321,19 +5321,39 @@ function getWarnings(){
     });
   });
 }
+function getWarnings(){
+  /* Permanent fix (12 Dec 2026): a GitHub Action fetches the official
+     feed server-side every 30 minutes into same-origin warnings.json,
+     so the banner no longer depends on CORS-proxy luck on each phone.
+     Try that file FIRST; it only counts as LIVE while its fetchedAt is
+     under 2 hours old. If it is stale, the proxy race gets a chance to
+     beat it, and the stale file is still used (honestly labelled
+     Snapshot) before the baked ALERT snapshot. */
+  return fetchJson('warnings.json?t='+Date.now(),6000).then(function(d){
+    if(!d||!Array.isArray(d.warnings))throw new Error('bad warnings.json');
+    var age=Date.now()-Date.parse(d.fetchedAt||'');
+    if(age>=0&&age<2*3600000)return {warnings:d.warnings,fresh:true,fetchedAt:d.fetchedAt};
+    return proxyWarnings().then(function(a){return {warnings:a,fresh:true};},
+      function(){return {warnings:d.warnings,fresh:false,fetchedAt:d.fetchedAt};});
+  }).catch(function(){
+    return proxyWarnings().then(function(a){return {warnings:a,fresh:true};});
+  });
+}
 var TXT={
  en:{checking:'Checking…',live:'LIVE',snap:'Snapshot',areas:'Areas',valid:'Valid',
      more:function(n){return ' · +'+n+' more warning'+(n>1?'s':'');},
      noneT:'No weather warnings in force',
      noneB:'The Department of Meteorology has no active warnings for Sri Lanka right now. This banner checks the official feed by itself — a new warning will appear here as soon as the Met Department issues one.',
      srcLive:function(t){return 'Source: Department of Meteorology — meteo.gov.lk · Live · checked '+t;},
-     srcSnap:'Snapshot — the live feed could not be reached · 11 Dec 2026'},
+     srcSnap:'Snapshot — the live feed could not be reached · 11 Dec 2026',
+     srcFile:function(t){return 'Snapshot — last official update fetched '+t+' · Department of Meteorology';}},
  si:{checking:'බලමින්…',live:'සජීවී',snap:'Snapshot',areas:'බලපාන ප්‍රදේශ',valid:'බලපැවැත්වෙන්නේ',
      more:function(n){return ' · තවත් අනතුරු ඇඟවීම් '+n+'ක්';},
      noneT:'දැනට ක්‍රියාත්මක අනතුරු ඇඟවීම් නැත',
      noneB:'කාලගුණ විද්‍යා දෙපාර්තමේන්තුව දැනට ශ්‍රී ලංකාව සඳහා ක්‍රියාත්මක අනතුරු ඇඟවීම් නිකුත් කර නැත. මෙම නිවේදනය නිල දත්ත ප්‍රවාහය තනිවම පරීක්ෂා කරයි — දෙපාර්තමේන්තුව නව අනතුරු ඇඟවීමක් නිකුත් කළ විගස එය මෙහි පෙන්වයි.',
      srcLive:function(t){return 'මූලාශ්‍රය: කාලගුණ විද්‍යා දෙපාර්තමේන්තුව — meteo.gov.lk · සජීවී · පරීක්ෂා කළේ '+t;},
-     srcSnap:'Snapshot — සජීවී දත්ත ප්‍රවාහය ලැබුණේ නැත · 11 Dec 2026'}
+     srcSnap:'Snapshot — සජීවී දත්ත ප්‍රවාහය ලැබුණේ නැත · 11 Dec 2026',
+     srcFile:function(t){return 'Snapshot — අවසන් නිල යාවත්කාලීනය '+t+' · කාලගුණ විද්‍යා දෙපාර්තමේන්තුව';}}
 };
 function T(){return TXT[LANG]||TXT.en;}
 function lvlWord(level){var w=String(level||'').toLowerCase();if(w.indexOf('red')===0)return 'red';if(w.indexOf('amber')===0)return 'amber';if(w.indexOf('yellow')===0)return 'yellow';return 'other';}
@@ -5358,7 +5378,7 @@ function itemHtml(w){
   if(vf||vt)h+='<div class="wvalid">'+esc(tx.valid)+': '+(vf||'')+(vf&&vt?' – ':'')+(vt||'')+'</div>';
   return h+'</div>';
 }
-var wMode='boot',wItems=[],wChecked='',wLoading=false,lastCheck=0,lastTitle=null,lastSrc=null;
+var wMode='boot',wItems=[],wChecked='',wFresh=true,wLoading=false,lastCheck=0,lastTitle=null,lastSrc=null;
 function renderWarn(){
   var box=document.getElementById('alertBox'),title=document.getElementById('alertTitle'),
       body=document.getElementById('alertBody'),src=document.getElementById('alertSrc'),
@@ -5373,14 +5393,14 @@ function renderWarn(){
     else if(lc==='yellow')box.classList.add('sev-yellow');
     title.textContent=(contentOf(top).title||'')+(wItems.length>1?tx.more(wItems.length-1):'');
     body.innerHTML=wItems.map(itemHtml).join('');
-    src.textContent=tx.srcLive(wChecked);
-    if(pill&&pillText){pill.classList.add('live');pillText.textContent=tx.live;}
+    src.textContent=wFresh?tx.srcLive(wChecked):tx.srcFile(wChecked);
+    if(pill&&pillText){pill.classList.add(wFresh?'live':'snap');pillText.textContent=wFresh?tx.live:tx.snap;}
   }else if(wMode==='none'){
     box.classList.add('sev-calm');
     title.textContent=tx.noneT;
     body.innerHTML='<p>'+esc(tx.noneB)+'</p>';
-    src.textContent=tx.srcLive(wChecked);
-    if(pill&&pillText){pill.classList.add('live');pillText.textContent=tx.live;}
+    src.textContent=wFresh?tx.srcLive(wChecked):tx.srcFile(wChecked);
+    if(pill&&pillText){pill.classList.add(wFresh?'live':'snap');pillText.textContent=wFresh?tx.live:tx.snap;}
   }else if(wMode==='fail'){
     var A=(typeof ALERT!=='undefined'&&ALERT)?ALERT[LANG]:null;
     if(A){title.textContent=A.t;body.textContent=A.b;}
@@ -5394,9 +5414,11 @@ function renderWarn(){
 }
 function loadWarnings(){
   if(wLoading)return;wLoading=true;
-  getWarnings().then(function(d){
+  getWarnings().then(function(res){
     wLoading=false;lastCheck=Date.now();
+    var d=res&&res.warnings;
     if(!Array.isArray(d))throw new Error('bad shape');
+    wFresh=res.fresh!==false;
     var now=Date.now();
     var items=d.filter(function(w){
       if(!w||w.status!=='published')return false;
@@ -5410,7 +5432,7 @@ function loadWarnings(){
       return (Date.parse(b.validFrom||'')||0)-(Date.parse(a.validFrom||'')||0);
     });
     wItems=items.slice(0,5);
-    wChecked=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    wChecked=wFresh?new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):(fmtDT(res.fetchedAt)||'');
     wMode=wItems.length?'live':'none';
     renderWarn();
   }).catch(function(){
