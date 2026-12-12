@@ -1,0 +1,80 @@
+name: Update Met Dept warnings
+
+# Permanent fix for the Weather Sri warning banner: meteo.gov.lk blocks
+# cross-origin browser requests, so the page used to depend on free CORS
+# proxies and the LIVE/Snapshot pill flipped by network. This job fetches
+# the official feed server-side every 30 minutes into same-origin
+# warnings.json, which index.html tries first. No API key or secret needed.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: warnings-update
+  cancel-in-progress: false
+
+jobs:
+  update-warnings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch official warnings and write warnings.json
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          from datetime import datetime, timezone
+
+          URL = "https://meteo.gov.lk/api/warnings/public"
+          req = urllib.request.Request(URL, headers={"User-Agent": "WeatherSri-warnings-action"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              data = json.loads(r.read().decode("utf-8"))
+          if not isinstance(data, list):
+              sys.exit("Official feed did not return a JSON array; keeping existing warnings.json")
+
+          now = datetime.now(timezone.utc)
+          old = None
+          if os.path.exists("warnings.json"):
+              try:
+                  with open("warnings.json", encoding="utf-8") as f:
+                      old = json.load(f)
+              except Exception:
+                  old = None
+
+          # Commit only when the warnings content changed, or as an
+          # hourly heartbeat so fetchedAt stays fresh (the page shows
+          # LIVE only while fetchedAt is under 2 hours old, so the
+          # heartbeat must land well inside that window).
+          if old and old.get("warnings") == data:
+              try:
+                  fetched = datetime.fromisoformat(str(old.get("fetchedAt", "")).replace("Z", "+00:00"))
+                  age_h = (now - fetched).total_seconds() / 3600
+              except Exception:
+                  age_h = 999
+              if age_h < 1:
+                  print(f"Warnings unchanged and fetchedAt is {age_h:.1f}h old; nothing to commit.")
+                  sys.exit(0)
+
+          out = {"fetchedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "warnings": data}
+          with open("warnings.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=1)
+              f.write("\n")
+          print(f"Wrote warnings.json with {len(data)} warning(s) at {out['fetchedAt']}")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add warnings.json
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+          else
+            git commit -m "Update Met Dept warnings (auto)"
+            git push
+          fi
