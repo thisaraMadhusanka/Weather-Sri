@@ -917,8 +917,8 @@ body.fs-lock{overflow:hidden}
 .playbtn.small svg{width:21px;height:21px}
 .playbtn:active{background:rgba(255,255,255,.12)}
 .timebar .tmeta{text-align:center;flex:1 1 auto;min-width:0}
-.timebar .rtime{font-size:1.02rem;font-weight:700;display:block;letter-spacing:.01em}
-.timebar .rstep{font-size:.7rem;color:var(--ink-dim);display:block;margin-top:1px}
+.timebar .rtime{font-size:1.02rem;font-weight:700;display:block;letter-spacing:.01em;line-height:1.45}
+.timebar .rstep{font-size:.7rem;color:var(--ink-dim);display:block;margin-top:1px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tickwrap{margin-top:5px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 2px,transparent 2px 14px);background-size:100% 9px;background-repeat:no-repeat;background-position:bottom center;padding-bottom:2px}
 .tickwrap input[type=range]{width:100%;accent-color:#38bdf8;height:18px;margin:0;background:transparent}
 .layers-fab{position:absolute;left:12px;bottom:110px;z-index:805}
@@ -2703,8 +2703,30 @@ function blockListFor(makeUrl,newest){
      the window into the previous block whenever the current block holds
      under ~2 hours of frames, so playback always has a real sequence. */
   if(newest-start<7200)start-=21600;
+  /* Cap the window at 6 hours (13 frames): the previous-block extension
+     above plus a newest frame up to 2 h into its block otherwise spans
+     up to 8 hours, so the label read e.g. "12:00 PM–12:00 AM" — a
+     12-hour window once the model gap-fill was appended (midnight
+     report, 13 Dec). The window is the 6-hour block containing the
+     newest frame, reaching into the previous block only as far as the
+     6-hour cap allows. */
+  start=Math.max(start,newest-21600);
   for(var ts=start;ts<=newest;ts+=1800)out.push({time:ts,url:makeUrl(ts),native:6});
   return out;
+}
+/* Trim a combined observed+model frame list to the same 6-hour window
+   rule as blockListFor, anchored on its newest (live-edge) frame. The
+   observed list alone is block-aligned, but appending the ~6-hour
+   model gap-fill stretched the timeline to 7–12 hours depending on
+   the time of day (25 frames at midnight) — the slider, block label
+   and loop all stopped matching the 6-hour blocks. */
+function trimToBlockWindow(frames){
+  if(!frames.length)return frames;
+  var newest=frames[frames.length-1].time;
+  var start=blockStartFor(newest);
+  if(newest-start<7200)start-=21600;
+  start=Math.max(start,newest-21600);
+  return frames.filter(function(f){return f.time>=start;});
 }
 /* ---------- Model-estimate gap fill (IMERG lag) ----------
    NASA IMERG near-real-time data is published roughly 6 HOURS behind
@@ -2735,53 +2757,98 @@ function modelGridPoints(){
   return pts;
 }
 function mercY(lat){var r=lat*Math.PI/180;return Math.log(Math.tan(Math.PI/4+r/2));}
-/* Draw one model frame: a soft radial-gradient rain cell per grid
-   point, coloured on the same blue legend scale as the radar tiles
-   (pale sky → royal → deep navy by mm/h), positioned with the same
-   Mercator latitude mapping Leaflet's image overlay uses, so the
-   cells sit on the right places on the map. Returns a data URL. */
+/* Draw one model frame: the grid precipitation bilinearly
+   interpolated into a continuous field, coloured on the same blue
+   legend scale as the radar tiles (pale sky → royal → deep navy by
+   mm/h), positioned with the same Mercator latitude mapping
+   Leaflet's image overlay uses, so the rain sits on the right
+   places on the map. Returns a data URL. */
 function renderModelFrame(pts,vals){
-  /* Rendered at 1200px (was 900) on the denser 0.5° grid, with a wider
-     four-stop gradient falloff per cell and a final whole-canvas blur
-     pass, so neighbouring cells melt into one smooth field — no visible
-     disc edges, no blocky mosaic (the reported pixelated look). */
-  var W=1200,H=1200;
+  /* Bilinear-interpolated intensity field (replaces the per-point
+     radial-gradient discs): on a night with widespread model rain
+     (124 of 225 grid points >0.05 mm/h at the 13 Dec 00:00 frame) the
+     overlapping discs saturated into a hard-edged square mosaic with
+     a visible rectangle at the overlay bounds — the reported "live
+     prediction isn't working" screenshot. Sampling the 0.5° grid
+     bilinearly per pixel gives one continuous field with no cells,
+     no disc edges and a fade to transparent at the bounds, and the
+     browser's own image scaling plus the .wx-smooth CSS blur melt
+     what little stepping remains. Alpha is graded by intensity with
+     a soft onset so light rain stays translucent texture, never a
+     solid blanket over the island. */
+  var W=300,H=300;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;
   var cx=cv.getContext('2d');
   var latMin=MODEL_BOUNDS[0][0],lonMin=MODEL_BOUNDS[0][1],latMax=MODEL_BOUNDS[1][0],lonMax=MODEL_BOUNDS[1][1];
   var mTop=mercY(latMax),mBot=mercY(latMin);
-  var pxPerDeg=W/(lonMax-lonMin);
-  var R=0.50*pxPerDeg;
-  for(var i=0;i<pts.length;i++){
-    var p=vals[i];if(!(p>0.05))continue;
-    var x=(pts[i][1]-lonMin)*pxPerDeg;
-    var y=(mTop-mercY(pts[i][0]))/(mTop-mBot)*H;
-    var col=p<0.5?'125,211,252':(p<2?'56,189,248':(p<6?'37,99,235':'29,78,216'));
-    var a=Math.min(0.88,0.30+p*0.16);
-    var g=cx.createRadialGradient(x,y,0,x,y,R);
-    g.addColorStop(0,'rgba('+col+','+a.toFixed(3)+')');
-    g.addColorStop(0.38,'rgba('+col+','+(a*0.74).toFixed(3)+')');
-    g.addColorStop(0.72,'rgba('+col+','+(a*0.30).toFixed(3)+')');
-    g.addColorStop(1,'rgba('+col+',0)');
-    cx.fillStyle=g;cx.beginPath();cx.arc(x,y,R,0,6.2832);cx.fill();
-    if(p>=1.5){
-      var g2=cx.createRadialGradient(x,y,0,x,y,R*0.45);
-      g2.addColorStop(0,'rgba('+col+','+Math.min(0.92,a+0.08).toFixed(3)+')');
-      g2.addColorStop(1,'rgba('+col+',0)');
-      cx.fillStyle=g2;cx.beginPath();cx.arc(x,y,R*0.45,0,6.2832);cx.fill();
+  /* Regular grid geometry from modelGridPoints(): lat 4.2→11.2,
+     lon 77.4→84.4, both 0.5° steps, row-major south→north. */
+  var gLat0=4.2,gLon0=77.4,gStep=0.5,gN=15;
+  /* Two 3×3 Gaussian passes over the grid before sampling: bilinear
+     alone still showed rounded-square plateaus around each grid
+     point on widespread-rain nights; smoothing the values first
+     melts neighbouring cells into one field. */
+  for(var pass=0;pass<2;pass++){
+    var sm=new Array(gN*gN);
+    for(var j=0;j<gN;j++)for(var i=0;i<gN;i++){
+      var s=0,w=0;
+      for(var dj=-1;dj<=1;dj++)for(var di=-1;di<=1;di++){
+        var jj=j+dj,ii=i+di;
+        if(jj<0||jj>=gN||ii<0||ii>=gN)continue;
+        var wt=(dj===0?2:1)*(di===0?2:1),vv=vals[jj*gN+ii];
+        s+=((vv==null||!(vv>0))?0:vv)*wt;w+=wt;
+      }
+      sm[j*gN+i]=s/w;
+    }
+    vals=sm;
+  }
+  function gridVal(lat,lon){
+    var fy=(lat-gLat0)/gStep,fx=(lon-gLon0)/gStep;
+    var iy=Math.floor(fy),ix=Math.floor(fx);
+    var ty=fy-iy,tx=fx-ix;
+    function v(j,i){
+      j=Math.max(0,Math.min(gN-1,j));i=Math.max(0,Math.min(gN-1,i));
+      var val=vals[j*gN+i];return (val==null||!(val>0))?0:val;
+    }
+    var top=v(iy,ix)*(1-tx)+v(iy,ix+1)*tx;
+    var bot=v(iy+1,ix)*(1-tx)+v(iy+1,ix+1)*tx;
+    var p=top*(1-ty)+bot*ty;
+    /* Fade out beyond the grid extent so the overlay rectangle edge
+       can never show: full strength inside the grid, zero at bounds. */
+    var dLat=Math.max(gLat0-lat,lat-(gLat0+(gN-1)*gStep),0);
+    var dLon=Math.max(gLon0-lon,lon-(gLon0+(gN-1)*gStep),0);
+    var fade=Math.max(0,1-Math.max(dLat/0.8,dLon/0.8));
+    return p*fade*fade;
+  }
+  var img=cx.createImageData(W,H),px=img.data;
+  for(var y=0;y<H;y++){
+    var m=mTop-(y+0.5)/H*(mTop-mBot);
+    var lat=Math.atan(Math.sinh(m))*180/Math.PI;
+    for(var x=0;x<W;x++){
+      var lon=lonMin+(x+0.5)/W*(lonMax-lonMin);
+      var p=gridVal(lat,lon);
+      if(p<=0.02)continue;
+      /* Blue legend ramp by log intensity: pale drizzle → sky →
+         azure → royal → deep navy (same stops as the radar tiles). */
+      var t=Math.max(0,Math.min(1,(Math.log(p/0.1)/Math.log(200))));
+      var c=radarRamp(t);
+      var onset=Math.min(1,(p-0.02)/0.2);
+      var a=255*Math.min(0.75,0.10+0.24*Math.sqrt(p))*onset;
+      var o=(y*W+x)*4;
+      px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=Math.round(a);
     }
   }
-  /* Final melt: draw the finished field back through a small blur so any
-     remaining per-cell seams disappear. ctx.filter is ignored (a no-op)
-     on engines without support, and any failure leaves the unblurred —
-     still denser — field untouched. */
+  cx.putImageData(img,0,0);
+  /* Final melt: half-size down-and-up bilinear pass (works on every
+     engine, unlike ctx.filter blur which some webviews ignore). */
   try{
-    var tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;
-    var tc=tmp.getContext('2d');tc.drawImage(cv,0,0);
+    var tmp=document.createElement('canvas');tmp.width=W/2;tmp.height=H/2;
+    var tc=tmp.getContext('2d');
+    tc.imageSmoothingEnabled=true;tc.imageSmoothingQuality='high';
+    tc.drawImage(cv,0,0,W/2,H/2);
     cx.clearRect(0,0,W,H);
-    cx.filter='blur(5px)';
-    cx.drawImage(tmp,0,0);
-    cx.filter='none';
+    cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+    cx.drawImage(tmp,0,0,W,H);
   }catch(e){}
   return cv.toDataURL('image/png');
 }
@@ -2844,7 +2911,7 @@ function buildFallbackFrames(){
        frames are flagged and labelled "Model estimate", distinct from
        the observed satellite frames before them. */
     buildModelGapFrames(t,function(modelFrames){
-      imergFrames=obsFrames.concat(modelFrames);
+      imergFrames=trimToBlockWindow(obsFrames.concat(modelFrames));
       /* Also take over the radar when the RainViewer coverage probe found
          no echoes over Sri Lanka and was waiting for these frames. */
       if(radarSource==='imerg'||rvNoCoverage){radarSource='imerg';rvNoCoverage=false;applyImergFrames();}
@@ -2919,21 +2986,30 @@ function frameLabel(){
   var now=new Date();var sameDay=dt.getDate()===now.getDate()&&dt.getMonth()===now.getMonth();
   var hm=dt.toLocaleTimeString(LANG==='si'?'si-LK':'en-GB',{hour:'2-digit',minute:'2-digit'});
   document.getElementById('radarTime').textContent=(sameDay?t().todayW+' ':'')+hm;
-  var modeLbl=animMode==='sat'?(LANG==='si'?'චන්ද්‍රිකා':'Satellite'):(radarSource==='imerg'?t().estRain:'');
+  /* Observed IMERG frames need no mode prefix — kindLbl already says
+     "Observed" and the attribution names NASA GIBS IMERG; the long
+     "Satellite rain estimate" prefix pushed the Sinhala label off
+     both edges of the phone timebar. */
+  var modeLbl=animMode==='sat'?(LANG==='si'?'චන්ද්‍රිකා':'Satellite'):'';
   /* Gap-fill frames (see buildModelGapFrames) are NOT satellite data:
      they are rendered from Open-Meteo model precipitation, and the
      label says so honestly — source "Open-Meteo model", kind "Model
      estimate" — never "Observed". */
-  if(animMode==='radar'&&f.model)modeLbl=(LANG==='si'?'Open-Meteo ආකෘතිය':'Open-Meteo model');
+  if(animMode==='radar'&&f.model)modeLbl='Open-Meteo';
   var atLiveEdge=frameIdx>=frames.length-1;
   /* The window range makes the 6-hour block visible in the label
-     (e.g. "06:00–12:00"): first → last frame of the current block,
-     stepping every 30 minutes between them. */
-  var hm2=function(ts){return new Date(ts*1000).toLocaleTimeString(LANG==='si'?'si-LK':'en-GB',{hour:'2-digit',minute:'2-digit'});};
+     (e.g. "06:00–12:00"): first → last frame of the current window,
+     stepping every 30 minutes between them. Always 24-hour English
+     clock (dates/times stay English in Sinhala mode too) — the
+     12-hour si-LK form made the midnight block read "12:00 PM–12:00
+     AM" and pushed the long Sinhala label off both edges of the
+     timebar on phones. The date is shown only when the frame is not
+     from today, for the same reason. */
+  var hm2=function(ts){return new Date(ts*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false});};
   var winRange=frames.length>1?(' · '+hm2(frames[0].time)+'–'+hm2(frames[frames.length-1].time)):'';
   var kindLbl=(animMode==='sat'||frameIdx<pastCount)?t().observed:t().nowcast;
   if(animMode==='radar'&&f.model)kindLbl=t().modelEst;
-  document.getElementById('radarStep').textContent=(modeLbl?modeLbl+' · ':'')+kindLbl+' · '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+winRange+(atLiveEdge?' · '+t().live:'');
+  document.getElementById('radarStep').textContent=(modeLbl?modeLbl+' · ':'')+kindLbl+(sameDay?'':' · '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+winRange+(atLiveEdge?' · '+t().live:'');
 }
 window._updateFrameLabel=frameLabel;
 function ensureSatLayer(){
@@ -3636,6 +3712,7 @@ function blockThin(frames){
      nothing to animate — reach back into the previous block (the 6-hour
      shift keeps the 30-minute grid alignment intact). */
   if(newest.time-start<7200)start-=21600;
+  start=Math.max(start,newest.time-21600);
   var kept=frames.filter(function(f){return f.time>=start&&(f.time-start)%1800===0;});
   if(!kept.length||kept[kept.length-1].time!==newest.time)kept.push(newest);
   return kept;
