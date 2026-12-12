@@ -2995,7 +2995,9 @@ function frameLabel(){
      they are rendered from Open-Meteo model precipitation, and the
      label says so honestly — source "Open-Meteo model", kind "Model
      estimate" — never "Observed". */
-  if(animMode==='radar'&&f.model)modeLbl='Open-Meteo';
+  /* Model frames: kindLbl ("Model estimate") plus the map attribution
+     ("Model estimate © Open-Meteo") already name the source — a mode
+     prefix here only pushed the window range off the phone timebar. */
   var atLiveEdge=frameIdx>=frames.length-1;
   /* The window range makes the 6-hour block visible in the label
      (e.g. "06:00–12:00"): first → last frame of the current window,
