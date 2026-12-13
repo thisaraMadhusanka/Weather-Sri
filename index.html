@@ -5400,6 +5400,107 @@ function proxyWarnings(){
     });
   });
 }
+/* Source-gap fix (13 Dec 2026): the meteo.gov.lk JSON API sometimes lags
+   the Department's own CAP feed (was.meteo.gov.lk, the WMO-registered
+   CAP source, public domain) — on 13 Dec the Amber lightning warning was
+   in CAP from 11:53 but missing from the API at the 13:20 fetch, so the
+   banner missed it. The page therefore also merges the official CAP RSS
+   feeds (English + Sinhala, small files, no API key) as a second source.
+   It is an enhancement only: warnings.json renders first, CAP merges in
+   after, and any CAP failure leaves the banner exactly as it was. */
+function fetchTextW(url,ms){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var to=setTimeout(function(){if(ctl){try{ctl.abort();}catch(e){}}if(!done){done=true;reject(new Error('timeout'));}},ms);
+    var opts={cache:'no-store'};if(ctl)opts.signal=ctl.signal;
+    fetch(url,opts).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text();})
+      .then(function(d){if(!done){done=true;clearTimeout(to);resolve(d);}})
+      .catch(function(e){if(!done){done=true;clearTimeout(to);reject(e);}});
+  });
+}
+function proxyText(url){
+  var urls=[
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url),
+    'https://corsproxy.io/?url='+encodeURIComponent(url),
+    url
+  ];
+  return new Promise(function(resolve,reject){
+    var left=urls.length,settled=false;
+    function fail(){if(settled)return;if(--left===0){settled=true;reject(new Error('all CAP routes failed'));}}
+    urls.forEach(function(u){
+      fetchTextW(u,6000).then(function(t){
+        if(settled)return;
+        if(t&&t.indexOf('<item>')>-1){settled=true;resolve(t);}
+        else fail();
+      }).catch(fail);
+    });
+  });
+}
+function capLevel(title){
+  var h=String(title||'').toLowerCase();
+  if(/\bred\b/.test(h)||h.indexOf('රතු')>-1)return 'Red – Take Action';
+  if(/\bamber\b/.test(h)||h.indexOf('තැඹිලි')>-1)return 'Amber – Be Prepared';
+  return 'Yellow – Be Aware';
+}
+function parseCapRss(xml,lang,byId){
+  var doc=new DOMParser().parseFromString(xml,'text/xml');
+  var nodes=doc.getElementsByTagName('item');
+  for(var i=0;i<nodes.length;i++){
+    var it=nodes[i];
+    var g=function(tag){var el=it.getElementsByTagName(tag)[0];return el?el.textContent.trim():'';};
+    var guid=g('guid'),id=guid.split(':').pop()||g('link');
+    if(!id)continue;
+    var w=byId[id]||(byId[id]={status:'published',source:'cap',content:{}});
+    var desc=g('description');
+    var validTo=w.validTo||'';
+    var m=desc.match(/Valid until:\s*(.+?)\.?\s*$/);
+    if(m){
+      var ts=Date.parse(m[1].replace(',','')+' GMT+0530');
+      if(!isNaN(ts))validTo=new Date(ts).toISOString();
+    }
+    desc=desc.replace(/\s*Status:\s*Active\.?\s*Valid until:.*$/,'')
+             .replace(/\s*තත්ත්වය:.*$/,'').trim();
+    w.content[lang]={title:g('title'),details:desc,customAreaText:''};
+    if(lang==='English'||!w.level){
+      w.level=capLevel(g('title'));
+      w.type=g('category');
+      w.validFrom=new Date(g('pubDate')).toISOString();
+      if(validTo)w.validTo=validTo;
+      w.area='';w.areas=[];
+    }
+  }
+}
+function capWarnings(){
+  var byId={};
+  return Promise.all([
+    proxyText('https://was.meteo.gov.lk/cap/en/rss.xml').then(function(x){parseCapRss(x,'English',byId);}).catch(function(){}),
+    proxyText('https://was.meteo.gov.lk/cap/si/rss.xml').then(function(x){parseCapRss(x,'Sinhala',byId);}).catch(function(){})
+  ]).then(function(){
+    return Object.keys(byId).map(function(k){return byId[k];})
+      .filter(function(w){return w.level&&w.validTo;});
+  });
+}
+function warnKey(w){
+  var level=String(w.level||'').split(' ')[0].toLowerCase();
+  var t=(String(w.type||'')+' '+String(((w.content||{}).English||{}).title||'')).toLowerCase();
+  var kind=/thunder|lightning/.test(t)?'thunderstorm':(/marine|sea|boat/.test(t)?'marine':(/rain/.test(t)?'rain':(/flood/.test(t)?'flood':(/wind/.test(t)?'wind':t.replace(/[^a-z]+/g,'').slice(0,24)))));
+  var vt=String(w.validTo||'').slice(0,16);
+  var ts=Date.parse(w.validTo||'');
+  if(!isNaN(ts))vt=new Date(ts).toISOString().slice(0,16);
+  return level+'|'+kind+'|'+vt;
+}
+function mergeWarnings(base,cap){
+  var seen={},out=[];
+  (cap||[]).forEach(function(w){seen[warnKey(w)]=out.length;out.push(w);});
+  (base||[]).forEach(function(w){
+    var k=warnKey(w);
+    if(k in seen)out[seen[k]]=w;
+    else{seen[k]=out.length;out.push(w);}
+  });
+  return out;
+}
 function getWarnings(){
   /* Permanent fix (12 Dec 2026): a GitHub Action fetches the official
      feed server-side every 30 minutes into same-origin warnings.json,
@@ -5491,10 +5592,7 @@ function renderWarn(){
   }
   lastTitle=title.textContent;lastSrc=src.textContent;
 }
-function loadWarnings(){
-  if(wLoading)return;wLoading=true;
-  getWarnings().then(function(res){
-    wLoading=false;lastCheck=Date.now();
+function applyWarnings(res){
     var d=res&&res.warnings;
     if(!Array.isArray(d))throw new Error('bad shape');
     wFresh=res.fresh!==false;
@@ -5514,9 +5612,29 @@ function loadWarnings(){
     wChecked=wFresh?new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):(fmtDT(res.fetchedAt)||'');
     wMode=wItems.length?'live':'none';
     renderWarn();
+}
+function loadWarnings(){
+  if(wLoading)return;wLoading=true;
+  getWarnings().then(function(res){
+    wLoading=false;lastCheck=Date.now();
+    applyWarnings(res);
+    /* Second source: merge official CAP warnings the JSON API may have
+       missed. Enhancement only — failures leave the banner as rendered. */
+    capWarnings().then(function(cap){
+      if(!cap||!cap.length)return;
+      var merged=mergeWarnings(res.warnings,cap);
+      if(merged.length!==res.warnings.length)
+        applyWarnings({warnings:merged,fresh:true,fetchedAt:res.fetchedAt});
+    }).catch(function(){});
   }).catch(function(){
     wLoading=false;lastCheck=Date.now();
-    if(wMode==='boot'||wMode==='fail'){wMode='fail';renderWarn();}
+    /* Even if the main routes fail, CAP alone can carry the banner. */
+    capWarnings().then(function(cap){
+      if(cap&&cap.length)applyWarnings({warnings:cap,fresh:true});
+      else if(wMode==='boot'||wMode==='fail'){wMode='fail';renderWarn();}
+    }).catch(function(){
+      if(wMode==='boot'||wMode==='fail'){wMode='fail';renderWarn();}
+    });
   });
 }
 window._warnLang=function(){renderWarn();};
