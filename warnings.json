@@ -1,4 +1,68 @@
 {
- "fetchedAt": "2026-12-16T03:50:33Z",
- "warnings": []
+ "fetchedAt": "2026-12-16T14:59:31Z",
+ "warnings": [
+  {
+   "_id": "6b22279707f2d34d93b46908",
+   "metApiId": "4ce5632d-59d4-428a-8ace-f48281b5076f",
+   "__v": 0,
+   "area": "Colombo, Galle, Gampaha, Kalutara, Kegalle, Matara, Ratnapura",
+   "areas": [
+    "Colombo",
+    "Galle",
+    "Gampaha",
+    "Kalutara",
+    "Kegalle",
+    "Matara",
+    "Ratnapura"
+   ],
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "content": {
+    "English": {
+     "title": "Amber Warning (Be Prepared)",
+     "details": "<p style=\"text-align: justify;\"><strong>For the land areas:</strong> There is an increased likelihood of severe lightning associated with thundershowers in several places in the following areas during the evening or night.</p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>For the sea areas: </strong>Strong gusty winds of 60–70 kmph and very rough sea conditions can be expected temporarily during thundershowers in the sea areas.</p> Residents are advised to: <ul><li><p>Stop paddy and plantation work, outdoor sports and construction when storms approach.</p></li><li><p>Move into a substantial building or an enclosed hard-topped vehicle; do not shelter under trees, open huts, tents or bus halts.</p></li><li><p>Avoid open fields, hilltops, beaches, tanks, rivers and other water bodies.</p></li><li><p>Avoid bathing, using wired phones and handling electrical appliances during thunder.</p></li><li><p>Avoid travelling on tree-lined roads and through flooded roads.</p></li><li><p>Follow flood warnings and landslide warnings.</p></li><li><p>Protect livestock, crops and property, and be ready to move to a safe shelter if advised.</p></li><li><p>Fishermen and small-boat operators should not go to sea and should return to shore early.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "තැඹිලි අනතුරු ඇඟවීම (සූදානම් වන්න)",
+     "details": "<p style=\"text-align: justify;\"><strong>ගොඩබිම් ප්‍රදේශ සඳහා:</strong> පහත සඳහන් ප්‍රදේශවල සවස් කාලයේ දී හෝ රාත්‍රී කාලයේ දී තැනින් තැන ගිගුරුම් සහිත වැසි සමඟ ප්‍රබල අකුණු ඇතිවීමේ වැඩි හැකියාවක් පවතී.</p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>මුහුදු ප්‍රදේශ සඳහා:</strong> ගිගුරුම් සහිත වැසි ඇති වන විට මුහුදු ප්‍රදේශ වල තාවකාලිකව පැයට කිලෝමීටර් 60-70 ක පමණ තද සුළං සහ ඉතා රළු මුහුදු තත්ත්වයක් ඇති විය හැක.</p> ජනතාවට උපදෙස් දෙනු ලබන්නේ: <ul><li><p>ගිගුරුම් සහිත වැසි ළඟා වන විට ගොවිතැන් කටයුතු සහ වතු වැඩ, එළිමහන් ක්‍රීඩා සහ ඉදිකිරීම් නවත්වන්න.</p></li><li><p>ශක්තිමත් ගොඩනැගිල්ලක් හෝ සම්පූර්ණයෙන් වසා ඇති, ශක්තිමත් වහලයක් සහිත වාහනයක් තුළට යන්න; ගස්, විවෘත පැල්, කූඩාරම් හෝ බස් නැවතුම්පොළවල් යට රැකවරණය නොගන්න.</p></li><li><p>විවෘත කෙත්වතු, කඳු මුදුන්, වෙරළ, වැව්, ගංගා සහ අනෙකුත් ජල ප්‍රභව භාවිතයෙන් වළකින්න.</p></li><li><p>ගිගුරුම් අතරතුර රැහැන් සහිත දුරකථන භාවිතා කිරීම සහ විදුලි උපකරණ භාවිතයෙන් වළකින්න.</p></li><li><p>ගස් සහිත මාර්ග සහ ජලයෙන් යටවූ මාර්ග හරහා ගමන් කිරීමෙන් වළකින්න.</p></li><li><p>ගංවතුර අනතුරු ඇඟවීම් සහ නායයෑම් අනතුරු ඇඟවීම් අනුගමනය කරන්න.</p></li><li><p>සතුන්, බෝග සහ දේපළ ආරක්ෂා කරගන්න, අවශ්‍ය වුවහොත් ආරක්ෂිත රැකවරණ ස්ථානයකට යාමට සූදානම්ව සිටින්න.</p></li><li><p>ධීවරයින් සහ කුඩා බෝට්ටු ක්‍රියාකරුවන් මුහුදට නොයා යුතු අතර මුහුදේ සිටි නම් වෙරළට පැමිණිය යුතුය.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "ஆம்பர் எச்சரிக்கை (தயாராக இருங்கள்)",
+     "details": "<p style=\"text-align: justify;\"><strong>நிலப்பகுதிகளுக்கு: </strong>பின்வரும் பகுதிகளில், மாலை அல்லது இரவு நேரங்களில் இடியுடன் கூடிய மழையின் போது கடுமையான மின்னல் தாக்கும் வாய்ப்பு அதிகமாக உள்ளது.</p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>கடற்பகுதிகளுக்கு:</strong> கடற்பகுதிகளில் இடியுடன் கூடிய மழையின் போது, ​​தற்காலிகமாக மணிக்கு 60–70 கி.மீ வேகத்தில் பலத்த காற்று வீசக்கூடும்; மேலும் கடல் மிகவும் கொந்தளிப்பாகக் காணப்படலாம்.</p> பொதுமக்களுக்கான அறிவுறுத்தல்கள்: <ul><li><p>இடியுடன் கூடிய மழை நெருங்கும்போது நெல், சேனை மற்றும் தோட்ட வேலைகள், வெளிப்புற விளையாட்டு மற்றும் கட்டுமானத்தை நிறுத்தவும்.</p></li><li><p>உறுதியான கட்டடத்துக்குள் அல்லது முழுமையாக மூடப்பட்ட, கடினக் கூரை கொண்ட வாகனத்துக்குள் செல்லவும்; மரங்கள், திறந்த குடில்கள், கூடாரங்கள் அல்லது பேருந்து நிறுத்தங்களின் கீழ் ஒதுங்க வேண்டாம்.</p></li><li><p>திறந்த வயல்கள், மலை உச்சிகள், கடற்கரைகள், குளங்கள், ஆறுகள் மற்றும் பிற நீர்நிலைகளைத் தவிர்க்கவும்.</p></li><li><p>இடி இடிக்கும்போது குளிப்பது, கம்பி இணைப்புத் தொலைபேசிகளைப் பயன்படுத்துவது மற்றும் மின் உபகரணங்களைக் கையாள்வதைத் தவிர்க்கவும்.</p></li><li><p>மரங்கள் நிறைந்த வீதிகள் மற்றும் வெள்ளம் சூழ்ந்த வீதிகளில் பயணிப்பதைத் தவிர்க்கவும்.</p></li><li><p>நீர்ப்பாசனத் திணைக்களத்தின் வெள்ள எச்சரிக்கைகளையும் NBRO இன் மண்சரிவு எச்சரிக்கைகளையும் பின்பற்றவும்.</p></li><li><p>கால்நடைகள், பயிர்கள் மற்றும் சொத்துகளைப் பாதுகாக்கவும்; அறிவுறுத்தப்பட்டால் பாதுகாப்பான தங்குமிடத்துக்குச் செல்லத் தயாராக இருக்கவும். </p></li><li><p>மீனவர்களும் சிறிய படகு இயக்குநர்களும் கடலுக்குச் செல்லக் கூடாது; முன்கூட்டியே கரைக்குத் திரும்ப வேண்டும்.</p></li></ul><p></p>",
+     "customAreaText": ""
+    }
+   },
+   "createdAt": "2026-12-16T05:54:31.677Z",
+   "images": [],
+   "level": "Amber – Be Prepared",
+   "mapImage": {
+    "fileName": "",
+    "mime": ""
+   },
+   "maps": [],
+   "source": "met_api",
+   "status": "published",
+   "type": "Thunderstorm",
+   "unpublishAt": null,
+   "updatedAt": "2026-12-16T14:58:31.816Z",
+   "validFrom": "2026-12-16T06:00:00.000Z",
+   "validTo": "2026-12-16T18:29:00.000Z",
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  }
+ ]
 }
