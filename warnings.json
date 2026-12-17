@@ -1,4 +1,63 @@
 {
- "fetchedAt": "2026-12-17T02:56:46Z",
- "warnings": []
+ "fetchedAt": "2026-12-17T09:15:46Z",
+ "warnings": [
+  {
+   "_id": "6b235a2d04f1ff72648aa40d",
+   "level": "Yellow – Be Aware",
+   "type": "Marine",
+   "area": "As shown in the map",
+   "areas": [
+    "As shown in the map"
+   ],
+   "validFrom": "2026-12-16T19:39:00.000Z",
+   "validTo": "2026-12-19T18:29:00.000Z",
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "status": "published",
+   "unpublishAt": null,
+   "metApiId": null,
+   "source": "admin",
+   "content": {
+    "English": {
+     "title": "SPECIAL WEATHER BULLETIN  For Multi-day boats in the Southern deep sea of the island",
+     "details": "There is likelihood of formation of a low level atmospheric disturbance over the southern Andaman sea on the 14th of December 2026. This system is likely to develop in to a low pressure area the southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal around the 19th of December.",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "විශේෂ කාලගුණ නිවේදනය - දිවයිනට දකුණු දෙසින්වන ගැඹුරු මුහුදු ප්‍රදේශයේ යාත්‍රාකරන බහුදින ධීවර යාත්‍රා සඳහා.",
+     "details": "දෙසැම්බර් මස 14 දින පමණ වනවිට දකුණු අන්දමන් මුහුදු ප්‍රදේශය ආශ්‍රිතව පහල වායුගෝලීය කැළඹිලි ස්වභාවයක් නිර්මාණය වීමේ හැකියාවක් ඇත. පසුව මෙම පද්ධතිය දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව දෙසැම්බර් මස 19 වන දින පමණ වන විට අඩුපීඩන කලාපයක් දක්වා වර්ධනය වීමේ හැකියාවක් පවතී.",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "",
+     "details": "",
+     "customAreaText": ""
+    }
+   },
+   "maps": [
+    {
+     "fileName": "bulletin-lsa26121101-en_page-0001.jpg",
+     "caption": ""
+    }
+   ],
+   "images": [],
+   "createdAt": "2026-12-17T03:42:37.244Z",
+   "updatedAt": "2026-12-17T03:42:37.244Z",
+   "__v": 0,
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  }
+ ]
 }
