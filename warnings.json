@@ -1,16 +1,16 @@
 {
- "fetchedAt": "2026-12-18T10:14:23Z",
+ "fetchedAt": "2026-12-18T16:25:04Z",
  "warnings": [
   {
-   "_id": "6b235a2d04f1ff72648aa40d",
-   "level": "Yellow – Be Aware",
+   "_id": "6b252e6004f1ff726490172b",
+   "level": "Amber – Be Prepared",
    "type": "Marine",
    "area": "As shown in the map",
    "areas": [
     "As shown in the map"
    ],
-   "validFrom": "2026-12-16T19:39:00.000Z",
-   "validTo": "2026-12-19T18:29:00.000Z",
+   "validFrom": "2026-12-18T12:00:00.000Z",
+   "validTo": "2026-12-19T12:00:00.000Z",
    "bulletinNumber": "",
    "bulletinPdf": {
     "fileName": "",
@@ -23,13 +23,13 @@
    "source": "admin",
    "content": {
     "English": {
-     "title": "SPECIAL WEATHER BULLETIN  For Multi-day boats in the Southern deep sea of the island",
-     "details": "There is likelihood of formation of a low level atmospheric disturbance over the southern Andaman sea on the 14th of December 2026. This system is likely to develop in to a low pressure area the southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal around the 19th of December.",
+     "title": "Advisory for the low pressure area in the Southeast Bay of Bengal.",
+     "details": "The low-level atmospheric disturbance located to the southeast of Sri Lanka has now developed into a low-pressure area. The system is currently centred approximately 600 km to the southeast of Hambantota. \nDue to the influence of this system, strong winds and rough seas can be expected over the southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal.\n\nThe naval and fishing communities, are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.\n\nNext bulletin will be issued at 5.30 p.m. on 19 December 2026.",
      "customAreaText": ""
     },
     "Sinhala": {
-     "title": "විශේෂ කාලගුණ නිවේදනය - දිවයිනට දකුණු දෙසින්වන ගැඹුරු මුහුදු ප්‍රදේශයේ යාත්‍රාකරන බහුදින ධීවර යාත්‍රා සඳහා.",
-     "details": "දෙසැම්බර් මස 14 දින පමණ වනවිට දකුණු අන්දමන් මුහුදු ප්‍රදේශය ආශ්‍රිතව පහල වායුගෝලීය කැළඹිලි ස්වභාවයක් නිර්මාණය වීමේ හැකියාවක් ඇත. පසුව මෙම පද්ධතිය දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව දෙසැම්බර් මස 19 වන දින පමණ වන විට අඩුපීඩන කලාපයක් දක්වා වර්ධනය වීමේ හැකියාවක් පවතී.",
+     "title": "ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
+     "details": "ශ්‍රී ලංකාවට ගිනිකොණ දෙසින් පහල වායුගෝලයේ පැවති කැළඹිලි ස්වභාවය, මේ වන විට අඩු පීඩන තත්ත්වයක් දක්වා වර්ධනය වී ඇත. මෙම පද්ධතිය හම්බන්තොට සිට කිලෝමීටර් 600ක් පමණ ගිණිකොන දෙසින් කේන්ද්‍රගත වී පවතී.\n\nමෙම පද්ධතියේ බලපෑම හේතුවෙන් දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශවල තද සුළං ඇතිවිය හැකි අතර මුහුදු ප්‍රදේශ රළු වීමේ හැකියාවක් පවතී.\n\nමේ සම්බන්ධයෙන් කාලගුණ විද්‍යා දෙපාර්තමේන්තුව විසින් නිකුත් කරනු ලබන ඉදිරි අනාවැකි සහ නිවේදන පිළිබඳව අවධානයෙන් පසුවන ලෙස ධීවර සහ නාවුක ප්‍රජාවගෙන්  ඉල්ලා සිටිනු ලැබේ.\n\nමීළඟ නිවේදනය 2026 දෙසැම්බර් 19 වන දින ප.ව. 05.30 ට නිකුත් කෙරේ.",
      "customAreaText": ""
     },
     "Tamil": {
@@ -40,13 +40,13 @@
    },
    "maps": [
     {
-     "fileName": "bulletin-lsa26121101-en_page-0001.jpg",
+     "fileName": "MAP01.png",
      "caption": ""
     }
    ],
    "images": [],
-   "createdAt": "2026-12-17T03:42:37.244Z",
-   "updatedAt": "2026-12-17T03:42:37.244Z",
+   "createdAt": "2026-12-18T13:00:16.981Z",
+   "updatedAt": "2026-12-18T13:00:16.981Z",
    "__v": 0,
    "hasMap": false,
    "hasBulletin": false,
