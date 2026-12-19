@@ -1,14 +1,77 @@
 {
- "fetchedAt": "2026-12-19T00:02:15Z",
+ "fetchedAt": "2026-12-19T05:32:44Z",
  "warnings": [
+  {
+   "_id": "6b26115107f2d34d93b4deaf",
+   "metApiId": "67460fee-0ba6-4d1f-8306-a2ed3e3e73f8",
+   "__v": 0,
+   "area": "Ampara, Badulla, Batticaloa, Hambantota, Kandy, Matale, Monaragala, Nuwaraeliya, Polonnaruwa",
+   "areas": [
+    "Ampara",
+    "Badulla",
+    "Batticaloa",
+    "Hambantota",
+    "Kandy",
+    "Matale",
+    "Monaragala",
+    "Nuwaraeliya",
+    "Polonnaruwa"
+   ],
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "content": {
+    "English": {
+     "title": "Yellow Warning (Be Aware)",
+     "details": "<p>The low-pressure area located to the southeast of Sri Lanka is currently centred approximately 500 km southeast of Hambantota.</p><p>Under the influence of this system, fairly heavy rainfall of about (75–100) mm is likely at some places in the Uva and Central Provinces and in the Batticaloa, Ampara, Polonnaruwa and Hambantota districts.</p> Residents are advised to: <ul><li><p>Monitor weather forecasts and official advisories regularly.</p></li><li><p>Follow updates through television, radio and social media.</p></li><li><p>Clean stormwater drains and canals before rainfall.</p></li><li><p>Check the functioning of sluice gates.</p></li><li><p>People living in low-lying, river basin and landslide-prone areas should remain vigilant.</p></li><li><p>Drivers should exercise caution, particularly in hilly areas.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "කහ අනතුරු ඇඟවීම (සැලකිලිමත් වන්න)",
+     "details": "<p>ශ්‍රී ලංකාවට ගිනිකොණ දෙසින් පවතින අඩු පීඩන කලාපය, මේ වන විට හම්බන්තොට සිට කිලෝමීටර් 500ක් පමණ ගිනිකොණ දෙසින් කේන්ද්‍රගතව පවතී.</p><p>මෙම පද්ධතියේ බලපෑම හේතුවෙන් ඌව සහ මධ්‍යම පළාත්වලත් මඩකලපුව, අම්පාර, පොළොන්නරුව සහ හම්බන්තොට දිස්ත්‍රික්කවලත් ඇතැම් ස්ථානවලට මි.මී. (75–100) ක පමණ තරමක් තද වැසි ඇති විය හැක.</p> ජනතාවට උපදෙස් දෙනු ලබන්නේ: <ul><li><p>කාලගුණ අනාවැකි සහ නිල උපදෙස් පිළිබද නිරන්තරයෙන් අවධානය යොමු කරන්න.</p></li><li><p>රූපවාහිනිය, ගුවන් විදුලිය සහ සමාජ මාධ්‍ය හරහා යාවත්කාලීන තොරතුරු අනුගමනය කරන්න.</p></li><li><p>වර්ෂාවට පෙර වැසි ජල කාණු සහ ඇළ මාර්ග පිරිසිදු කරන්න.</p></li><li><p>වාන් දොරටු ක්‍රියාකාරිත්වය පරීක්ෂා කරන්න.</p></li><li><p>පහත් බිම්, ගංගා ද්‍රෝණි සහ නායයෑමට ඉඩ ඇති ප්‍රදේශවල ජීවත්වන අය වවධන්යෙන් අවධානයෙන් සිටිය යුතුය.</p></li><li><p>රියදුරන් විශේෂයෙන් කඳුකර ප්‍රදේශවල පරෙස්සමින් රිය පැදවිය යුතුය.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "மஞ்சள் எச்சரிக்கை (எச்சரிக்கையுடன் இருங்கள்)",
+     "details": "<p>இலங்கைக்குத் தென்கிழக்காக நிலைகொண்டிருந்த தாழமுக்கப் பிரதேசம் தற்போது அம்பாந்தோட்டையிலிருந்து சுமார் 500 கிலோமீற்றர் தென்கிழக்காக மையம் கொண்டுள்ளது.</p><p>இந்தத் தொகுதியின் தாக்கம் காரணமாக ஊவா மற்றும் மத்திய மாகாணங்களிலும் மட்டக்களப்பு, அம்பாறை மற்றும் பொலன்னறுவை மாவட்டங்களிலும் சில இடங்களில் 75–100 மில்லிமீற்றர் அளவிலான ஓரளவு பலத்த மழை பெய்யக்கூடும்.</p> பொதுமக்களுக்கான அறிவுறுத்தல்கள்: <ul><li><p>வானிலை முன்னறிவிப்புகளையும் அதிகாரப்பூர்வ அறிவுறுத்தல்களையும் தொடர்ந்து கண்காணிக்கவும்.</p></li><li><p>தொலைக்காட்சி, வானொலி மற்றும் சமூக ஊடகங்கள் வழியாக புதுப்பிப்புகளைப் பின்தொடரவும்.</p></li><li><p>மழைக்கு முன் மழைநீர் வடிகால்கள் மற்றும் கால்வாய்களைச் சுத்தம் செய்யவும்.</p></li><li><p>மதகுகள் சரியாகச் செயல்படுகின்றனவா எனச் சரிபார்க்கவும்.</p></li><li><p>தாழ்நிலம், ஆற்றுப் படுகை மற்றும் மண்சரிவு ஏற்படக்கூடிய பகுதிகளில் வசிப்பவர்கள் விழிப்புடன் இருக்க வேண்டும்.</p></li><li><p>சாரதிகள், குறிப்பாக மலைப்பகுதிகளில், கவனத்துடன் வாகனம் ஓட்ட வேண்டும்.</p></li></ul><p></p>",
+     "customAreaText": ""
+    }
+   },
+   "createdAt": "2026-12-19T05:08:33.437Z",
+   "images": [],
+   "level": "Yellow – Be Aware",
+   "mapImage": {
+    "fileName": "",
+    "mime": ""
+   },
+   "maps": [],
+   "source": "met_api",
+   "status": "published",
+   "type": "Heavy Rain",
+   "unpublishAt": null,
+   "updatedAt": "2026-12-19T05:31:32.829Z",
+   "validFrom": "2026-12-19T05:00:00.000Z",
+   "validTo": "2026-12-20T05:00:00.000Z",
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  },
   {
    "_id": "6b252e6004f1ff726490172b",
    "level": "Amber – Be Prepared",
    "type": "Marine",
-   "area": "As shown in the map",
-   "areas": [
-    "As shown in the map"
-   ],
+   "area": "",
+   "areas": [],
    "validFrom": "2026-12-18T12:00:00.000Z",
    "validTo": "2026-12-19T12:00:00.000Z",
    "bulletinNumber": "",
@@ -25,12 +88,12 @@
     "English": {
      "title": "Advisory for the low pressure area in the Southeast Bay of Bengal.",
      "details": "The low-level atmospheric disturbance located to the southeast of Sri Lanka has now developed into a low-pressure area. The system is currently centred approximately 600 km to the southeast of Hambantota. \nDue to the influence of this system, strong winds and rough seas can be expected over the southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal.\n\nThe naval and fishing communities, are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.\n\nNext bulletin will be issued at 5.30 p.m. on 19 December 2026.",
-     "customAreaText": ""
+     "customAreaText": "Southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal"
     },
     "Sinhala": {
      "title": "ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
      "details": "ශ්‍රී ලංකාවට ගිනිකොණ දෙසින් පහල වායුගෝලයේ පැවති කැළඹිලි ස්වභාවය, මේ වන විට අඩු පීඩන තත්ත්වයක් දක්වා වර්ධනය වී ඇත. මෙම පද්ධතිය හම්බන්තොට සිට කිලෝමීටර් 600ක් පමණ ගිණිකොන දෙසින් කේන්ද්‍රගත වී පවතී.\n\nමෙම පද්ධතියේ බලපෑම හේතුවෙන් දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශවල තද සුළං ඇතිවිය හැකි අතර මුහුදු ප්‍රදේශ රළු වීමේ හැකියාවක් පවතී.\n\nමේ සම්බන්ධයෙන් කාලගුණ විද්‍යා දෙපාර්තමේන්තුව විසින් නිකුත් කරනු ලබන ඉදිරි අනාවැකි සහ නිවේදන පිළිබඳව අවධානයෙන් පසුවන ලෙස ධීවර සහ නාවුක ප්‍රජාවගෙන්  ඉල්ලා සිටිනු ලැබේ.\n\nමීළඟ නිවේදනය 2026 දෙසැම්බර් 19 වන දින ප.ව. 05.30 ට නිකුත් කෙරේ.",
-     "customAreaText": ""
+     "customAreaText": "දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශ"
     },
     "Tamil": {
      "title": "",
@@ -46,8 +109,12 @@
    ],
    "images": [],
    "createdAt": "2026-12-18T13:00:16.981Z",
-   "updatedAt": "2026-12-18T13:00:16.981Z",
+   "updatedAt": "2026-12-19T04:56:47.951Z",
    "__v": 0,
+   "mapImage": {
+    "mime": "",
+    "fileName": ""
+   },
    "hasMap": false,
    "hasBulletin": false,
    "bulletinLangs": {
