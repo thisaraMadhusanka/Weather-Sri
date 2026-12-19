@@ -1,6 +1,65 @@
 {
- "fetchedAt": "2026-12-19T11:20:03Z",
+ "fetchedAt": "2026-12-19T15:58:42Z",
  "warnings": [
+  {
+   "_id": "6b26888304f1ff7264943be3",
+   "level": "Amber – Be Prepared",
+   "type": "Marine",
+   "area": "As shown in the map, SWB - South-west Bay of Bengal",
+   "areas": [
+    "As shown in the map",
+    "SWB - South-west Bay of Bengal"
+   ],
+   "validFrom": "2026-12-19T12:00:00.000Z",
+   "validTo": "2026-12-20T12:00:00.000Z",
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "status": "published",
+   "unpublishAt": null,
+   "metApiId": null,
+   "source": "admin",
+   "content": {
+    "English": {
+     "title": "Advisory for the Low pressure area in the South-west Bay of Bengal.",
+     "details": "The low-pressure area located over the Southwest Bay of Bengal, to the southeast of Sri Lanka, was centered approximately 420 km from Hambantota as of noon today (19). The system is expected to move westwards, parallel to the southern coast of Sri Lanka, during the next few days. It is also likely to intensify into a Depression over the Southwest Bay of Bengal and the adjoining East Equatorial Indian Ocean around 21 December.",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "නිරිතදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
+     "details": "ශ්‍රී ලංකාවට ගිනිකොණ දෙසින් නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද(19) දින දහවල් වන විට හම්බන්තොට සිට කිලෝමීටර් 420ක් පමණ දුරින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි දින කිහිපයේදී ශ්‍රී ලංකාවේ දකුණු වෙරළ තීරයට සමාන්තරව, බටහිර දෙසට ගමන් කරනු ඇතැයි අපේක්ෂා කරන අතර, දෙසැම්බර් මස 21 වෙනිදා පමණ වන විට බොහෝ දුරට නිරිතදිග බෙංගාල බොක්ක සහ ඊට යාබද සමකයට ආසන්න නැගෙනහිර ඉන්දීය සාගර කලාපය තුළදී පීඩන අවපාතයක් දක්වා වර්ධනය වීමට ඉඩ ඇත.",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "",
+     "details": "",
+     "customAreaText": ""
+    }
+   },
+   "maps": [
+    {
+     "fileName": "Low pressure area.png",
+     "caption": ""
+    }
+   ],
+   "images": [],
+   "createdAt": "2026-12-19T13:37:07.970Z",
+   "updatedAt": "2026-12-19T13:37:07.970Z",
+   "__v": 0,
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  },
   {
    "_id": "6b26115107f2d34d93b4deaf",
    "metApiId": "67460fee-0ba6-4d1f-8306-a2ed3e3e73f8",
@@ -52,69 +111,9 @@
    "status": "published",
    "type": "Heavy Rain",
    "unpublishAt": null,
-   "updatedAt": "2026-12-19T11:15:32.877Z",
+   "updatedAt": "2026-12-19T15:53:34.101Z",
    "validFrom": "2026-12-19T05:00:00.000Z",
    "validTo": "2026-12-20T05:00:00.000Z",
-   "hasMap": false,
-   "hasBulletin": false,
-   "bulletinLangs": {
-    "Sinhala": {
-     "hasFile": false
-    },
-    "Tamil": {
-     "hasFile": false
-    }
-   }
-  },
-  {
-   "_id": "6b252e6004f1ff726490172b",
-   "level": "Amber – Be Prepared",
-   "type": "Marine",
-   "area": "",
-   "areas": [],
-   "validFrom": "2026-12-18T12:00:00.000Z",
-   "validTo": "2026-12-19T12:00:00.000Z",
-   "bulletinNumber": "",
-   "bulletinPdf": {
-    "fileName": "",
-    "mime": "",
-    "size": 0
-   },
-   "status": "published",
-   "unpublishAt": null,
-   "metApiId": null,
-   "source": "admin",
-   "content": {
-    "English": {
-     "title": "Advisory for the low pressure area in the Southeast Bay of Bengal.",
-     "details": "The low-level atmospheric disturbance located to the southeast of Sri Lanka has now developed into a low-pressure area. The system is currently centred approximately 600 km to the southeast of Hambantota. \nDue to the influence of this system, strong winds and rough seas can be expected over the southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal.\n\nThe naval and fishing communities, are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.\n\nNext bulletin will be issued at 5.30 p.m. on 19 December 2026.",
-     "customAreaText": "Southern deep sea of Sri Lanka and adjoining southeast Bay of Bengal"
-    },
-    "Sinhala": {
-     "title": "ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
-     "details": "ශ්‍රී ලංකාවට ගිනිකොණ දෙසින් පහල වායුගෝලයේ පැවති කැළඹිලි ස්වභාවය, මේ වන විට අඩු පීඩන තත්ත්වයක් දක්වා වර්ධනය වී ඇත. මෙම පද්ධතිය හම්බන්තොට සිට කිලෝමීටර් 600ක් පමණ ගිණිකොන දෙසින් කේන්ද්‍රගත වී පවතී.\n\nමෙම පද්ධතියේ බලපෑම හේතුවෙන් දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශවල තද සුළං ඇතිවිය හැකි අතර මුහුදු ප්‍රදේශ රළු වීමේ හැකියාවක් පවතී.\n\nමේ සම්බන්ධයෙන් කාලගුණ විද්‍යා දෙපාර්තමේන්තුව විසින් නිකුත් කරනු ලබන ඉදිරි අනාවැකි සහ නිවේදන පිළිබඳව අවධානයෙන් පසුවන ලෙස ධීවර සහ නාවුක ප්‍රජාවගෙන්  ඉල්ලා සිටිනු ලැබේ.\n\nමීළඟ නිවේදනය 2026 දෙසැම්බර් 19 වන දින ප.ව. 05.30 ට නිකුත් කෙරේ.",
-     "customAreaText": "දිවයිනට දකුණු සහ ඊට යාබද ගිනිකොනදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශ"
-    },
-    "Tamil": {
-     "title": "",
-     "details": "",
-     "customAreaText": ""
-    }
-   },
-   "maps": [
-    {
-     "fileName": "MAP01.png",
-     "caption": ""
-    }
-   ],
-   "images": [],
-   "createdAt": "2026-12-18T13:00:16.981Z",
-   "updatedAt": "2026-12-19T04:56:47.951Z",
-   "__v": 0,
-   "mapImage": {
-    "mime": "",
-    "fileName": ""
-   },
    "hasMap": false,
    "hasBulletin": false,
    "bulletinLangs": {
