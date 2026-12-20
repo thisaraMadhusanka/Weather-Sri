@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-19T22:42:22Z",
+ "fetchedAt": "2026-12-20T01:36:25Z",
  "warnings": [
   {
    "_id": "6b26888304f1ff7264943be3",
@@ -111,7 +111,7 @@
    "status": "published",
    "type": "Heavy Rain",
    "unpublishAt": null,
-   "updatedAt": "2026-12-19T22:38:32.983Z",
+   "updatedAt": "2026-12-20T01:33:33.032Z",
    "validFrom": "2026-12-19T05:00:00.000Z",
    "validTo": "2026-12-20T05:00:00.000Z",
    "hasMap": false,
