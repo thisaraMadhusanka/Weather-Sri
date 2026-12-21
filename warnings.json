@@ -1,16 +1,17 @@
 {
- "fetchedAt": "2026-12-21T00:52:07Z",
+ "fetchedAt": "2026-12-21T06:43:08Z",
  "warnings": [
   {
-   "_id": "6b27714c04f1ff726496e2c7",
+   "_id": "6b28c4936af82c09fd3dbc69",
    "level": "Red – Take Action",
    "type": "Marine",
-   "area": "As shown in the map",
+   "area": "As shown in the map, SWB - South-west Bay of Bengal",
    "areas": [
-    "As shown in the map"
+    "As shown in the map",
+    "SWB - South-west Bay of Bengal"
    ],
-   "validFrom": "2026-12-20T05:30:00.000Z",
-   "validTo": "2026-12-21T05:30:00.000Z",
+   "validFrom": "2026-12-21T05:30:00.000Z",
+   "validTo": "2026-12-22T05:30:00.000Z",
    "bulletinNumber": "",
    "bulletinPdf": {
     "fileName": "",
@@ -24,12 +25,12 @@
    "content": {
     "English": {
      "title": "Warning for the Low pressure area in the South-west Bay of Bengal.",
-     "details": "The low-pressure area located over the Southwest Bay of Bengal, was centered approximately 300 km southeast to Hambantota as of today 20th December at 05.30 a.m. The system is expected to move west-northwestwards, parallel to the southern coast of Sri Lanka, and intensify into a depression over southwest Bay of Bengal during next 24 hours.\n\nTherefore, Naval and fishing communities are warned not to venture to the deep-sea areas bounded by 02°S - 07°N and 81°E - 86°E, and the sea areas off the coast extending from Batticaloa to Galle, via Pottuvil, Hambantota and Matara, until further notice. Further, Naval and fishing communities operating in those sea areas are advised to move to safe areas and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.",
+     "details": "The low-pressure area located over the Southwest Bay of Bengal was centred approximately 575 km southeast of Hambantota as of this morning (21st December). The system is likely to move slowly and intensify into a depression over the Southwest Bay of Bengal within the next 24 hours.\n\nTherefore, Naval and fishing communities are warned not to venture to the deep-sea areas bounded by 02°S - 07°N and 81°E - 86°E, and the sea areas off the coast extending from Batticaloa to Matara, via Pottuvil and Hambantota, until further notice. Further, Naval and fishing communities operating in those sea areas are advised to move to safe areas and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.",
      "customAreaText": ""
     },
     "Sinhala": {
      "title": "නිරිතදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අනතුරු ඇඟවීමේ නිවේදනය",
-     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (20) දින උදෑසන වන විට හම්බන්තොට සිට කිලෝමීටර් 300ක් පමණ ගිනිකොණ දෙසින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි පැය 24 තුළ ශ්‍රී ලංකාවේ දකුණු වෙරළ තීරයට සමාන්තරව, බටහිරට බරව වයඹ දෙසට ගමන් කරමින්, නිරිතදිග බෙංගාල බොක්ක ආශ්‍රිතව පීඩන අවපාතයක් (depression) දක්වා වර්ධනය වනු ඇතැයි අපේක්ෂා කෙරේ.\n\n\nඑමනිසා, දකුණු අක්ෂාංශ 02ත් උතුරු අක්ෂාංශ 07ත් සහ නැගෙනහිර දේශාංශ 81ත් 86ත් අතර මුහුදු ප්‍රදේශවල සහ මඩකලපුව සිට පොතුවිල්, හම්බන්තොට සහ මාතර හරහා ගාල්ල දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවලත් නැවත දැනුම් දෙනතුරු ධීවර සහ නාවුක කටයුතුවලින් වැලකී සිටින ලෙස දැනුම් දෙනු ලැබේ. එම මුහුදු ප්‍රදේශවල ධීවර සහ නාවික කටයුතු වල යෙදෙන ප්‍රජාවන් ආරක්‍ෂිත ප්‍රදේශ කරා යාත්‍රා කරන ලෙසත්, මේ සම්බන්ධයෙන් කාලගුණ විද්‍යා දෙපාර්තමේන්තුව විසින් නිකුත් කරනු ලබන ඉදිරි අනාවැකි සහ නිවේදන පිළිබඳව අවධානයෙන් පසුවන ලෙසත් ධීවර සහ නාවුක ප්‍රජාවගෙන් ඉල්ලා සිටිනු ලැබේ.",
+     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (21) දින උදෑසන වන විට හම්බන්තොට සිට කිලෝමීටර් 575ක් පමණ ගිනිකොණ දෙසින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි පැය 24 තුළ, සෙමින් ගමන් කරමින් නිරිතදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පීඩන අවපාතයක් (depression) දක්වා වර්ධනය වනු ඇතැයි අපේක්ෂා කෙරේ.\n\nඑමනිසා, දකුණු අක්ෂාංශ 02ත් උතුරු අක්ෂාංශ 07ත් සහ නැගෙනහිර දේශාංශ 81ත් 86ත් අතර මුහුදු ප්‍රදේශවල සහ මඩකලපුව සිට පොතුවිල් සහ හම්බන්තොට හරහා මාතර දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවලත් නැවත දැනුම් දෙනතුරු ධීවර සහ නාවුක කටයුතුවලින් වැලකී සිටින ලෙස දැනුම් දෙනු ලැබේ. එම මුහුදු ප්‍රදේශවල ධීවර සහ නාවික කටයුතු වල යෙදෙන ප්‍රජාවන් ආරක්‍ෂිත ප්‍රදේශ කරා යාත්‍රා කරන ලෙසත්, මේ සම්බන්ධයෙන් කාලගුණ විද්‍යා දෙපාර්තමේන්තුව විසින් නිකුත් කරනු ලබන ඉදිරි අනාවැකි සහ නිවේදන පිළිබඳව අවධානයෙන් පසුවන ලෙසත් ධීවර සහ නාවුක ප්‍රජාවගෙන් ඉල්ලා සිටිනු ලැබේ.",
      "customAreaText": ""
     },
     "Tamil": {
@@ -40,83 +41,14 @@
    },
    "maps": [
     {
-     "fileName": "sea.png",
+     "fileName": "w1.png",
      "caption": ""
     }
    ],
-   "images": [
-    {
-     "fileName": "Screenshot 2026-12-20 113340.png",
-     "caption": ""
-    }
-   ],
-   "createdAt": "2026-12-20T06:10:20.222Z",
-   "updatedAt": "2026-12-20T06:10:20.222Z",
-   "__v": 0,
-   "hasMap": false,
-   "hasBulletin": false,
-   "bulletinLangs": {
-    "Sinhala": {
-     "hasFile": false
-    },
-    "Tamil": {
-     "hasFile": false
-    }
-   }
-  },
-  {
-   "_id": "6b27638507f2d34d93b5030e",
-   "metApiId": "0bdfa94c-0f48-409c-a4dd-c37efc60bf50",
-   "__v": 0,
-   "area": "Ampara, Badulla, Batticaloa, Galle, Hambantota, Matara, Monaragala, Polonnaruwa",
-   "areas": [
-    "Ampara",
-    "Badulla",
-    "Batticaloa",
-    "Galle",
-    "Hambantota",
-    "Matara",
-    "Monaragala",
-    "Polonnaruwa"
-   ],
-   "bulletinNumber": "",
-   "bulletinPdf": {
-    "fileName": "",
-    "mime": "",
-    "size": 0
-   },
-   "content": {
-    "English": {
-     "title": "Amber Warning (Be Prepared)",
-     "details": "<p><strong>The low-pressure area located over the Southwest Bay of Bengal, was centered approximately 300 km southeast to Hambantota as of today 20th December at 05.30 a.m. The system is expected to move west- northwestwards, parallel to the southern coast of Sri Lanka, and intensify into a depression over southwest Bay of Bengal during next 24 hours.</strong></p><p style=\"text-align: justify;\"><strong>Due to the influence of this system, cloudy skies are expected over most parts of the island. The prevailing showery conditions are expected to continue further in the Eastern, Central, Uva and Southern provinces and in Polonnaruwa district.</strong></p> Residents are advised to: <ul><li><p>Monitor weather forecasts and official advisories regularly.</p></li><li><p>Follow updates through television, radio and social media.</p></li><li><p>Clean stormwater drains and canals before rainfall.</p></li><li><p>Check the functioning of sluice gates.</p></li><li><p>People living in low-lying, river basin and landslide-prone areas should remain vigilant.</p></li><li><p>Drivers should exercise caution, particularly in hilly areas.</p></li></ul><p></p>",
-     "customAreaText": ""
-    },
-    "Sinhala": {
-     "title": "තැඹිලි අනතුරු ඇඟවීම (සූදානම් වන්න)",
-     "details": "<p style=\"text-align: justify;\"><strong>නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (20) දින උදෑසන වන විට හම්බන්තොට සිට කිලෝමීටර් 300ක් පමණ ගිනිකොණ දෙසින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි පැය 24 තුළ ශ්‍රී ලංකාවේ දකුණු වෙරළ තීරයට සමාන්තරව, බටහිරට බරව වයඹ දෙසට ගමන් කරමින්, නිරිතදිග බෙංගාල බොක්ක ආශ්‍රිතව පීඩන අවපාතයක් (depression) දක්වා වර්ධනය වනු ඇතැයි අපේක්ෂා කෙරේ.</strong></p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>මෙම පද්ධතියේ බලපෑම හේතුවෙන් දිවයිනේ බොහෝ ප්‍රදේශවල අහස වලාකුලින් බරව පවතින අතර දිවයිනේ නැගෙනහිර, මධ්‍යම, ඌව සහ දකුණු පළාත්වලත් පොළොන්නරුව දිස්ත්‍රික්කයේත් දැනට පවතින වැසි තත්ත්වය තවදුරටත් බලාපොරොත්තු වේ.</strong></p> ජනතාවට උපදෙස් දෙනු ලබන්නේ: <ul><li><p>කාලගුණ අනාවැකි සහ නිල උපදෙස් පිළිබද නිරන්තරයෙන් අවධානය යොමු කරන්න.</p></li><li><p>රූපවාහිනිය, ගුවන් විදුලිය සහ සමාජ මාධ්‍ය හරහා යාවත්කාලීන තොරතුරු අනුගමනය කරන්න.</p></li><li><p>වර්ෂාවට පෙර වැසි ජල කාණු සහ ඇළ මාර්ග පිරිසිදු කරන්න.</p></li><li><p>වාන් දොරටු ක්‍රියාකාරිත්වය පරීක්ෂා කරන්න.</p></li><li><p>පහත් බිම්, ගංගා ද්‍රෝණි සහ නායයෑමට ඉඩ ඇති ප්‍රදේශවල ජීවත්වන අය වවධන්යෙන් අවධානයෙන් සිටිය යුතුය.</p></li><li><p>රියදුරන් විශේෂයෙන් කඳුකර ප්‍රදේශවල පරෙස්සමින් රිය පැදවිය යුතුය.</p></li></ul><p></p>",
-     "customAreaText": ""
-    },
-    "Tamil": {
-     "title": "ஆம்பர் எச்சரிக்கை (தயாராக இருங்கள்)",
-     "details": "<p style=\"text-align: justify;\"><strong>தென்மேற்கு வங்காள விரிகுடா கடல் பகுதியில் நிலைகொண்டுள்ள தாழமுக்கப் பிரதேசம், இன்று (டிசம்பர் 20) அதிகாலை 05.30 மணியளவில் ஹம்பாந்தோட்டைக்கு தென்கிழக்கே சுமார் 300 கிலோமீற்றர் தொலைவில் மையம் கொண்டிருந்தது. இத்தொகுதி இலங்கையின் தெற்கு கரையோரப் பகுதிக்கு இணையாக மேற்கு-வடமேற்குத் திசையில் நகர்ந்து, அடுத்த 24 மணித்தியாலங்களில் தென்மேற்கு வங்காள விரிகுடா கடல் பகுதியில் காற்றழுத்தத் தாழ்வு மண்டலமாக வலுவடையக்கூடும்.</strong></p><p style=\"text-align: justify;\"></p><p><strong>இத் தொகுதியின்தாக்கம்காரணமாக, நாட்டின் பெரும்பாலான பிரதேசங்களில் மேகமூட்டமான வானம்காணப்படும் என எதிர்பார்க்கப்படுகின்றது.மேலும், கிழக்கு, மத்திய, ஊவாமற்றும்தென் மாகாணங்களிலும்பொலன்னறுவைமாவட்டத்திலும்தற்போதுநிலவும்மழையுடனானவானிலைநிலைமை மேலும்தொடரும் எனஎதிர்பார்க்கப்படுகின்றது</strong></p> பொதுமக்களுக்கான அறிவுறுத்தல்கள்: <ul><li><p>வானிலை முன்னறிவிப்புகளையும் அதிகாரப்பூர்வ அறிவுறுத்தல்களையும் தொடர்ந்து கண்காணிக்கவும்.</p></li><li><p>தொலைக்காட்சி, வானொலி மற்றும் சமூக ஊடகங்கள் வழியாக புதுப்பிப்புகளைப் பின்தொடரவும்.</p></li><li><p>மழைக்கு முன் மழைநீர் வடிகால்கள் மற்றும் கால்வாய்களைச் சுத்தம் செய்யவும்.</p></li><li><p>மதகுகள் சரியாகச் செயல்படுகின்றனவா எனச் சரிபார்க்கவும்.</p></li><li><p>தாழ்நிலம், ஆற்றுப் படுகை மற்றும் மண்சரிவு ஏற்படக்கூடிய பகுதிகளில் வசிப்பவர்கள் விழிப்புடன் இருக்க வேண்டும்.</p></li><li><p>சாரதிகள், குறிப்பாக மலைப்பகுதிகளில், கவனத்துடன் வாகனம் ஓட்ட வேண்டும்.</p></li></ul><p></p>",
-     "customAreaText": ""
-    }
-   },
-   "createdAt": "2026-12-20T05:11:33.197Z",
    "images": [],
-   "level": "Amber – Be Prepared",
-   "mapImage": {
-    "fileName": "",
-    "mime": ""
-   },
-   "maps": [],
-   "source": "met_api",
-   "status": "published",
-   "type": "Heavy Rain",
-   "unpublishAt": null,
-   "updatedAt": "2026-12-21T00:50:33.301Z",
-   "validFrom": "2026-12-20T05:10:00.000Z",
-   "validTo": "2026-12-21T05:00:00.000Z",
+   "createdAt": "2026-12-21T06:17:55.323Z",
+   "updatedAt": "2026-12-21T06:17:55.323Z",
+   "__v": 0,
    "hasMap": false,
    "hasBulletin": false,
    "bulletinLangs": {
