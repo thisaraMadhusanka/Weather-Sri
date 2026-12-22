@@ -1,17 +1,17 @@
 {
- "fetchedAt": "2026-12-22T04:01:38Z",
+ "fetchedAt": "2026-12-22T11:55:23Z",
  "warnings": [
   {
-   "_id": "6b28c4936af82c09fd3dbc69",
-   "level": "Red – Take Action",
+   "_id": "6b2a19556af82c09fd421f82",
+   "level": "Amber – Be Prepared",
    "type": "Marine",
    "area": "As shown in the map, SWB - South-west Bay of Bengal",
    "areas": [
     "As shown in the map",
     "SWB - South-west Bay of Bengal"
    ],
-   "validFrom": "2026-12-21T05:30:00.000Z",
-   "validTo": "2026-12-22T05:30:00.000Z",
+   "validFrom": "2026-12-22T05:30:00.000Z",
+   "validTo": "2026-12-23T05:30:00.000Z",
    "bulletinNumber": "",
    "bulletinPdf": {
     "fileName": "",
@@ -24,30 +24,30 @@
    "source": "admin",
    "content": {
     "English": {
-     "title": "Warning for the Low pressure area in the South-west Bay of Bengal.",
-     "details": "The low-pressure area located over the Southwest Bay of Bengal was centred approximately 575 km southeast of Hambantota as of this morning (21st December). The system is likely to move slowly and intensify into a depression over the Southwest Bay of Bengal within the next 24 hours.\n\nTherefore, Naval and fishing communities are warned not to venture to the deep-sea areas bounded by 02°S - 07°N and 81°E - 86°E, and the sea areas off the coast extending from Batticaloa to Matara, via Pottuvil and Hambantota, until further notice. Further, Naval and fishing communities operating in those sea areas are advised to move to safe areas and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.",
+     "title": "Advisory for the Low pressure area in the South-west Bay of Bengal",
+     "details": "The low-pressure area located over the Southwest Bay of Bengal was centred approximately 600 km southeast of Hambantota as of 05.30 am today (22 December). The system is moving slowly and is likely to intensify further. \n\nThe warning issued to avoid fishing and naval activities in the deep-sea areas bounded by 01°S - 05°N and 81°E - 86°E and in the sea areas off the coast extending from Batticaloa to Matara, via Pottuvil and Hambantota, has been withdrawn.\n\nWind speeds in the sea areas marked under the “Advisory” category in the map above, may increase to (55-60) kmph at times, and these sea areas will become rough at times. The naval and fishing communities, engaged in activities in these sea areas are advised to remain vigilant and and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.",
      "customAreaText": ""
     },
     "Sinhala": {
-     "title": "නිරිතදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අනතුරු ඇඟවීමේ නිවේදනය",
-     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (21) දින උදෑසන වන විට හම්බන්තොට සිට කිලෝමීටර් 575ක් පමණ ගිනිකොණ දෙසින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි පැය 24 තුළ, සෙමින් ගමන් කරමින් නිරිතදිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පීඩන අවපාතයක් (depression) දක්වා වර්ධනය වනු ඇතැයි අපේක්ෂා කෙරේ.\n\nඑමනිසා, දකුණු අක්ෂාංශ 02ත් උතුරු අක්ෂාංශ 07ත් සහ නැගෙනහිර දේශාංශ 81ත් 86ත් අතර මුහුදු ප්‍රදේශවල සහ මඩකලපුව සිට පොතුවිල් සහ හම්බන්තොට හරහා මාතර දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවලත් නැවත දැනුම් දෙනතුරු ධීවර සහ නාවුක කටයුතුවලින් වැලකී සිටින ලෙස දැනුම් දෙනු ලැබේ. එම මුහුදු ප්‍රදේශවල ධීවර සහ නාවික කටයුතු වල යෙදෙන ප්‍රජාවන් ආරක්‍ෂිත ප්‍රදේශ කරා යාත්‍රා කරන ලෙසත්, මේ සම්බන්ධයෙන් කාලගුණ විද්‍යා දෙපාර්තමේන්තුව විසින් නිකුත් කරනු ලබන ඉදිරි අනාවැකි සහ නිවේදන පිළිබඳව අවධානයෙන් පසුවන ලෙසත් ධීවර සහ නාවුක ප්‍රජාවගෙන් ඉල්ලා සිටිනු ලැබේ.",
+     "title": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
+     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (22) දින පෙ.ව. 05.30 වන විට හම්බන්තොට සිට කිලෝමීටර් 600ක් පමණ ගිනිකොණ දෙසින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය සෙමින් ගමන් කරමින් පවතින අතර තවදුරටත් වර්ධනය වීමේ හැකියාව පවතී.\n\nඑමනිසා, දකුණු අක්ෂාංශ 01ත් උතුරු අක්ෂාංශ 05ත් සහ නැගෙනහිර දේශාංශ 81ත් 86ත් අතර මුහුදු ප්‍රදේශවල සහ මඩකලපුව සිට පොතුවිල් සහ හම්බන්තොට හරහා මාතර දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවල ධීවර සහ නාවුක කටයුතු වළක්වාලමින් නිකුත් කරන ලද නිවේදනය ඉවත් කර ඇත.\n\nඉහත සිතියමේ \"Advisory \" කාණ්ඩයට අයත් මුහුදු ප්‍රදේශවල සුළඟේ වේගය විටින් විට පැයට කිලෝමීටර (55-60) දක්වා වැඩි විය හැකි අතර, එම මුහුදු ප්‍රදේශ විටින් විට රළු විය හැක. මෙම මුහුදු ප්‍රදේශවල කටයුතුකරන ධීවර සහ නාවුක ප්‍රජාව මේ පිළිබඳව අවධානයෙන් පසුවන ලෙසත් කාලගුණ විද්‍යා දෙපාර්තමේන්තුවේ ඉදිරි නිවේදන සහ අනාවැකි සම්බන්ධයෙන් විමසිලිමත් වන ලෙසත් ඉල්ලා සිටිනු ලැබේ.",
      "customAreaText": ""
     },
     "Tamil": {
-     "title": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளில் குறைந்த அழுத்தப் பிரதேசம் தொடர்பான எச்சரிக்கை",
-     "details": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளுக்கு மேலாக நிலை கொண்டுள்ள குறைந்த அழுத்தப் பிரதேசமானது இன்று, டிசம்பர் 21ஆம் திகதி காலை வேளையில் ஹம்பாந்தோட்டைக்குத் தென்கிழக்காக ஏறத்தாழ 575 கிலோ மீற்றர் தூரத்தில் மையம் கொண்டிருந்தது. இத் தொகுதி மெதுவாக நகரக் கூடிய சாத்தியம் காணப்படுவதுடன் அடுத்த 24 மணித்தியாலங்களில் தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளுக்கு மேலாக ஒரு தாழமுக்கமாக (depression) வலுவடையக் கூடிய சாத்தியம் காணப்படுகின்றது. \n\nஎனவே, கடலில் பயணம் செய்வோரும் மீனவ சமூகமும் தென் அகலாங்கு 02S - வட அகலாங்கு 07N இற்கும் கிழக்கு நெட்டாங்குகள் 81E – 86E இற்கும் இடையில் உள்ள ஆழம் கூடிய கடற்பரப்புகளிலும் மட்டக்களப்பிலிருந்து பொத்துவில்  மற்றும் ஹம்பாந்தோட்டை ஊடாக மாத்தறை வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளிலும் மறு அறிவித்தல் வரை நடவடிக்கைகளில் ஈடுபடுவதைத் தவிர்த்துக் கொள்ளுமாறு எச்சரிக்கப் படுகின்றார்கள். மேலும், இக் கடற்பரப்புகளில் கடலில் இருப்போர் உடனடியாக பாதுகாப்பான பிரதேசத்திற்கு நகருமாறு அறிவுறுத்தப் படுவதோடு, இவ்விடயம் தொடர்பாக  வளிமண்டலவியல் திணைக்களத்தால் வழங்கப்படும் எதிர்கால வானிலை முன்னறிவிப்புகள் மற்றும் ஆலோசனைகள் தொடர்பாக  அவதானமாக இருக்குமாறு வேண்டிக் கொள்ளப் படுகிறீர்கள்.",
+     "title": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளில் குறைந்த அழுத்தப் பிரதேசம் தொடர்பான ஆலோசனை",
+     "details": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளுக்கு மேலாக நிலை கொண்டுள்ள குறைந்த அழுத்தப் பிரதேசமானது இன்று, டிசம்பர் 22ஆம் திகதி காலை 05.30 மணியளவில் ஹம்பாந்தோட்டைக்குத் தென்கிழக்காக ஏறத்தாழ 600 கிலோ மீற்றர் தூரத்தில் மையம் கொண்டிருந்தது. இத் தொகுதி மெதுவாக நகரக் கூடிய சாத்தியம் காணப்படுவதுடன் மேலும் வலுவடையக் கூடிய சாத்தியம் காணப்படுகின்றது.\n\nதென் அகலாங்கு 010S - வட அகலாங்கு 050N இற்கும் கிழக்கு நெட்டாங்குகள் 810E – 860E இற்கும் இடையில் உள்ள ஆழம் கூடிய கடற்பரப்புகளிலும் மட்டக்களப்பிலிருந்து பொத்துவில்  மற்றும் ஹம்பாந்தோட்டை ஊடாக மாத்தறை வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளிலும் மீன்பிடி மற்றும் கடல்சார் நடவடிக்கைகளில் ஈடுபடுவதைத் தவிர்த்துக் கொள்ளுமாறு விடுக்கப் பட்ட எச்சரிக்கை விலக்கிக் கொள்ளப் பட்டுள்ளது.\n\nமேலுள்ள வரைபடத்தில் “ஆலோசனை” (“Advisory”) என்ற வகையில் காட்டப் பட்ட கடற்பரப்புகளில் காற்றின் வேகமானது அவ்வப்போது மணித்தியாலத்துக்கு 55-60 கிலோ மீற்றர் வரை அதிகரிக்கக் கூடிய சாத்தியம் காணப்படுவதுடன், இந்தக் கடற்பரப்புகள் அவ்வப்போது கொந்தளிப்பாகக் காணப்படும் என எதிர்பார்க்கப் படுகின்றது.  இக் கடற்பரப்புகளில் கடலில் பயணம் செய்வோரும் மீனவ சமூகமும் இவ்விடயம் தொடர்பாக  அவதானமாக இருக்குமாறு அறிவுறுத்தப்படுவதோடு, இவ்விடயம் தொடர்பாக  வளிமண்டலவியல் திணைக்களத்தால் வழங்கப்படும் எதிர்கால முன்னறிவிப்புகள் மற்றும் அறிக்கைகள் தொடர்பாக  அவதானமாக இருக்குமாறு வேண்டிக் கொள்ளப்படுகிறீர்கள்.",
      "customAreaText": ""
     }
    },
    "maps": [
     {
-     "fileName": "w1.png",
+     "fileName": "advisory image 22.png",
      "caption": ""
     }
    ],
    "images": [],
-   "createdAt": "2026-12-21T06:17:55.323Z",
-   "updatedAt": "2026-12-21T07:20:54.627Z",
+   "createdAt": "2026-12-22T06:31:49.065Z",
+   "updatedAt": "2026-12-22T08:43:39.467Z",
    "__v": 0,
    "mapImage": {
     "mime": "",
