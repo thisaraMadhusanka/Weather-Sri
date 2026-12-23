@@ -1,17 +1,16 @@
 {
- "fetchedAt": "2026-12-23T04:19:55Z",
+ "fetchedAt": "2026-12-23T11:43:06Z",
  "warnings": [
   {
-   "_id": "6b2a19556af82c09fd421f82",
+   "_id": "6b2b5a2e6af82c09fd463047",
    "level": "Amber – Be Prepared",
    "type": "Marine",
-   "area": "As shown in the map, SWB - South-west Bay of Bengal",
+   "area": "As shown in the map",
    "areas": [
-    "As shown in the map",
-    "SWB - South-west Bay of Bengal"
+    "As shown in the map"
    ],
-   "validFrom": "2026-12-22T05:30:00.000Z",
-   "validTo": "2026-12-23T05:30:00.000Z",
+   "validFrom": "2026-12-23T05:30:00.000Z",
+   "validTo": "2026-12-24T05:30:00.000Z",
    "bulletinNumber": "",
    "bulletinPdf": {
     "fileName": "",
@@ -24,30 +23,30 @@
    "source": "admin",
    "content": {
     "English": {
-     "title": "Advisory for the Low pressure area in the South-west Bay of Bengal",
-     "details": "The low-pressure area located over the Southwest Bay of Bengal was centred approximately 600 km southeast of Hambantota as of 05.30 am today (22 December). The system is moving slowly and is likely to intensify further. \n\nThe warning issued to avoid fishing and naval activities in the deep-sea areas bounded by 01°S - 05°N and 81°E - 86°E and in the sea areas off the coast extending from Batticaloa to Matara, via Pottuvil and Hambantota, has been withdrawn.\n\nWind speeds in the sea areas marked under the “Advisory” category in the map above, may increase to (55-60) kmph at times, and these sea areas will become rough at times. The naval and fishing communities, engaged in activities in these sea areas are advised to remain vigilant and and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.",
+     "title": "Advisory for the Low pressure area in the South-west Bay of Bengal.",
+     "details": "The low-pressure area over the Southwest Bay of Bengal was located over the same region in the morning, today (23 December). The system is likely to move slowly west-northwestwards during the next 2-3 days without further intensification and weaken gradually thereafter.\nWind speeds in the sea areas marked under the “Advisory” category in the map above, may         increase to (55-60) kmph at times, and these sea areas will become rough at times. The naval and fishing communities, engaged in activities in these sea areas are advised to remain vigilant and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard. \n\nNext bulletin will be issued at 11.00 a.m. on 24 December 2026.",
      "customAreaText": ""
     },
     "Sinhala": {
      "title": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
-     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (22) දින පෙ.ව. 05.30 වන විට හම්බන්තොට සිට කිලෝමීටර් 600ක් පමණ ගිනිකොණ දෙසින් ස්ථානගතව පැවතුනි. මෙම පද්ධතිය සෙමින් ගමන් කරමින් පවතින අතර තවදුරටත් වර්ධනය වීමේ හැකියාව පවතී.\n\nඑමනිසා, දකුණු අක්ෂාංශ 01ත් උතුරු අක්ෂාංශ 05ත් සහ නැගෙනහිර දේශාංශ 81ත් 86ත් අතර මුහුදු ප්‍රදේශවල සහ මඩකලපුව සිට පොතුවිල් සහ හම්බන්තොට හරහා මාතර දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවල ධීවර සහ නාවුක කටයුතු වළක්වාලමින් නිකුත් කරන ලද නිවේදනය ඉවත් කර ඇත.\n\nඉහත සිතියමේ \"Advisory \" කාණ්ඩයට අයත් මුහුදු ප්‍රදේශවල සුළඟේ වේගය විටින් විට පැයට කිලෝමීටර (55-60) දක්වා වැඩි විය හැකි අතර, එම මුහුදු ප්‍රදේශ විටින් විට රළු විය හැක. මෙම මුහුදු ප්‍රදේශවල කටයුතුකරන ධීවර සහ නාවුක ප්‍රජාව මේ පිළිබඳව අවධානයෙන් පසුවන ලෙසත් කාලගුණ විද්‍යා දෙපාර්තමේන්තුවේ ඉදිරි නිවේදන සහ අනාවැකි සම්බන්ධයෙන් විමසිලිමත් වන ලෙසත් ඉල්ලා සිටිනු ලැබේ.",
+     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (23) දින උදෑසන එම ප්‍රදේශය ආශ්‍රිතවම ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි දින 2-3ක කාලය තුල වර්ධනය වීමකින් තොරව සෙමින් බටහිරට බරව වයඹ දෙසට ගමන් කර පසුව ක්‍රමයෙන් දුර්වල වීමේ හැකියාවක් පවතී.\nඉහත සිතියමේ \"Advisory \" කාණ්ඩයට අයත් මුහුදු ප්‍රදේශවල සුළඟේ වේගය විටින් විට පැයට කිලෝමීටර (50-60) දක්වා වැඩි විය හැකි අතර, එම මුහුදු ප්‍රදේශ විටින් විට රළු විය හැක. මෙම මුහුදු ප්‍රදේශවල ධීවර සහ නාවුක කටයුතුවල යෙදෙන ප්‍රජාව මේ පිළිබඳව අවධානයෙන් පසුවන ලෙසත් කාලගුණ විද්‍යා දෙපාර්තමේන්තුවේ ඉදිරි නිවේදන සහ අනාවැකි සම්බන්ධයෙන් විමසිලිමත් වන ලෙසත් ඉල්ලා සිටිනු ලැබේ.\n\nමීළඟ නිවේදනය 2026 දෙසැම්බර් 24 වන දින පෙ.ව.  11.00 ට නිකුත් කෙරේ.",
      "customAreaText": ""
     },
     "Tamil": {
      "title": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளில் குறைந்த அழுத்தப் பிரதேசம் தொடர்பான ஆலோசனை",
-     "details": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளுக்கு மேலாக நிலை கொண்டுள்ள குறைந்த அழுத்தப் பிரதேசமானது இன்று, டிசம்பர் 22ஆம் திகதி காலை 05.30 மணியளவில் ஹம்பாந்தோட்டைக்குத் தென்கிழக்காக ஏறத்தாழ 600 கிலோ மீற்றர் தூரத்தில் மையம் கொண்டிருந்தது. இத் தொகுதி மெதுவாக நகரக் கூடிய சாத்தியம் காணப்படுவதுடன் மேலும் வலுவடையக் கூடிய சாத்தியம் காணப்படுகின்றது.\n\nதென் அகலாங்கு 010S - வட அகலாங்கு 050N இற்கும் கிழக்கு நெட்டாங்குகள் 810E – 860E இற்கும் இடையில் உள்ள ஆழம் கூடிய கடற்பரப்புகளிலும் மட்டக்களப்பிலிருந்து பொத்துவில்  மற்றும் ஹம்பாந்தோட்டை ஊடாக மாத்தறை வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளிலும் மீன்பிடி மற்றும் கடல்சார் நடவடிக்கைகளில் ஈடுபடுவதைத் தவிர்த்துக் கொள்ளுமாறு விடுக்கப் பட்ட எச்சரிக்கை விலக்கிக் கொள்ளப் பட்டுள்ளது.\n\nமேலுள்ள வரைபடத்தில் “ஆலோசனை” (“Advisory”) என்ற வகையில் காட்டப் பட்ட கடற்பரப்புகளில் காற்றின் வேகமானது அவ்வப்போது மணித்தியாலத்துக்கு 55-60 கிலோ மீற்றர் வரை அதிகரிக்கக் கூடிய சாத்தியம் காணப்படுவதுடன், இந்தக் கடற்பரப்புகள் அவ்வப்போது கொந்தளிப்பாகக் காணப்படும் என எதிர்பார்க்கப் படுகின்றது.  இக் கடற்பரப்புகளில் கடலில் பயணம் செய்வோரும் மீனவ சமூகமும் இவ்விடயம் தொடர்பாக  அவதானமாக இருக்குமாறு அறிவுறுத்தப்படுவதோடு, இவ்விடயம் தொடர்பாக  வளிமண்டலவியல் திணைக்களத்தால் வழங்கப்படும் எதிர்கால முன்னறிவிப்புகள் மற்றும் அறிக்கைகள் தொடர்பாக  அவதானமாக இருக்குமாறு வேண்டிக் கொள்ளப்படுகிறீர்கள்.",
+     "details": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளுக்கு மேலாக நிலை கொண்டுள்ள குறைந்த அழுத்தப் பிரதேசமானது இன்று, டிசம்பர் 23ஆம் திகதி காலை அதே பிரதேசங்களுக்கு மேலாக தொடர்ந்து நிலை கொண்டுள்ளது. அது அடுத்த 2-3 நாட்களில் மேற்கு - வடமேற்குத் திசையில் மெதுவாக மேலதிக வலுவடைதல் இன்றி நகரக் கூடிய சாத்தியம் காணப்படுவதுடன் அதன் பின் படிப்படியாக வலுவிழக்கக் கூடிய சாத்தியம் காணப்படுகின்றது.\nமேலுள்ள வரைபடத்தில் “ஆலோசனை” (“Advisory”) என்ற வகையில் காட்டப் பட்ட கடற்பரப்புகளில் காற்றின் வேகமானது அவ்வப்போது மணித்தியாலத்துக்கு 55-60 கிலோ மீற்றர் வரை அதிகரிக்கக் கூடிய சாத்தியம் காணப்படுவதுடன், இந்தக் கடற்பரப்புகள் அவ்வப்போது கொந்தளிப்பாகக் காணப்படும் என எதிர்பார்க்கப் படுகின்றது.  இக் கடற்பரப்புகளில் கடலில் பயணம் செய்வோரும் மீனவ சமூகமும் இவ்விடயம் தொடர்பாக  அவதானமாக இருக்குமாறு அறிவுறுத்தப்படுவதோடு, இவ்விடயம் தொடர்பாக  வளிமண்டலவியல் திணைக்களத்தால் வழங்கப்படும் எதிர்கால முன்னறிவிப்புகள் மற்றும் அறிக்கைகள் தொடர்பாக  அவதானமாக இருக்குமாறு வேண்டிக் கொள்ளப்படுகிறீர்கள்.\nஅடுத்த அறிக்கை 24 டிசம்பர் 2026 முற்பகல்  11.00 மணிக்கு வெளியிடப்படும்.",
      "customAreaText": ""
     }
    },
    "maps": [
     {
-     "fileName": "advisory image 22.png",
+     "fileName": "AAAAA.png",
      "caption": ""
     }
    ],
    "images": [],
-   "createdAt": "2026-12-22T06:31:49.065Z",
-   "updatedAt": "2026-12-22T08:43:39.467Z",
+   "createdAt": "2026-12-23T05:20:46.770Z",
+   "updatedAt": "2026-12-23T06:13:13.015Z",
    "__v": 0,
    "mapImage": {
     "mime": "",
