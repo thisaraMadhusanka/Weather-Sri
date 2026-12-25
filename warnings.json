@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-25T10:55:02Z",
+ "fetchedAt": "2026-12-25T17:27:41Z",
  "warnings": [
   {
    "_id": "6b2e0f5607f2d34d93b5ae6b",
@@ -46,7 +46,7 @@
    "status": "published",
    "type": "Heavy Rain",
    "unpublishAt": null,
-   "updatedAt": "2026-12-25T10:50:14.418Z",
+   "updatedAt": "2026-12-25T17:25:15.102Z",
    "validFrom": "2026-12-25T06:30:00.000Z",
    "validTo": "2026-12-26T06:30:00.000Z",
    "hasMap": false,
@@ -109,7 +109,7 @@
    "status": "published",
    "type": "Thunderstorm",
    "unpublishAt": null,
-   "updatedAt": "2026-12-25T10:50:14.425Z",
+   "updatedAt": "2026-12-25T17:25:15.110Z",
    "validFrom": "2026-12-25T06:00:00.000Z",
    "validTo": "2026-12-25T18:00:00.000Z",
    "hasMap": false,
