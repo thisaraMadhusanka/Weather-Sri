@@ -1,17 +1,139 @@
 {
- "fetchedAt": "2026-12-25T03:16:38Z",
+ "fetchedAt": "2026-12-25T10:55:02Z",
  "warnings": [
   {
-   "_id": "6b2cbb156af82c09fd4abbfb",
-   "level": "Amber – Be Prepared",
-   "type": "Marine",
-   "area": "SWB - South-west Bay of Bengal, As shown in the map",
+   "_id": "6b2e0f5607f2d34d93b5ae6b",
+   "metApiId": "74d89af4-422b-42fe-b265-2ac2340224d4",
+   "__v": 0,
+   "area": "Ampara, Badulla, Batticaloa",
    "areas": [
-    "SWB - South-west Bay of Bengal",
-    "As shown in the map"
+    "Ampara",
+    "Badulla",
+    "Batticaloa"
    ],
-   "validFrom": "2026-12-24T05:30:00.000Z",
-   "validTo": "2026-12-25T05:30:00.000Z",
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "content": {
+    "English": {
+     "title": "Yellow Warning (Be Aware)",
+     "details": "<p>Due to active Northeast monsoon conditions, heavy rainfall of about 100 mm may occur in some places within the following areas.</p> Residents are advised to: <ul><li><p>Monitor weather forecasts and official advisories regularly.</p></li><li><p>Follow updates through television, radio and social media.</p></li><li><p>Clean stormwater drains and canals before rainfall.</p></li><li><p>Check the functioning of sluice gates.</p></li><li><p>People living in low-lying, river basin and landslide-prone areas should remain vigilant.</p></li><li><p>Drivers should exercise caution, particularly in hilly areas.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "කහ අනතුරු ඇඟවීම (සැලකිලිමත් වන්න)",
+     "details": "<p><strong>සක්‍රීය ඊසාන දිග මෝසම් තත්ත්වය හේතුවෙන්, </strong>පහත සඳහන් <strong>ප්‍රදේශවල </strong>ඇතැම් ස්ථානවලට <strong>මි.මී. 100 ක පමණ තද වැසි</strong> ඇති විය හැක.</p> ජනතාවට උපදෙස් දෙනු ලබන්නේ: <ul><li><p>කාලගුණ අනාවැකි සහ නිල උපදෙස් පිළිබද නිරන්තරයෙන් අවධානය යොමු කරන්න.</p></li><li><p>රූපවාහිනිය, ගුවන් විදුලිය සහ සමාජ මාධ්‍ය හරහා යාවත්කාලීන තොරතුරු අනුගමනය කරන්න.</p></li><li><p>වර්ෂාවට පෙර වැසි ජල කාණු සහ ඇළ මාර්ග පිරිසිදු කරන්න.</p></li><li><p>වාන් දොරටු ක්‍රියාකාරිත්වය පරීක්ෂා කරන්න.</p></li><li><p>පහත් බිම්, ගංගා ද්‍රෝණි සහ නායයෑමට ඉඩ ඇති ප්‍රදේශවල ජීවත්වන අය වවධන්යෙන් අවධානයෙන් සිටිය යුතුය.</p></li><li><p>රියදුරන් විශේෂයෙන් කඳුකර ප්‍රදේශවල පරෙස්සමින් රිය පැදවිය යුතුය.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "மஞ்சள் எச்சரிக்கை (எச்சரிக்கையுடன் இருங்கள்)",
+     "details": "<p style=\"text-align: justify;\"><strong>இயங்குநிலை வடகிழக்குப் பருவப் பெயர்ச்சி நிலைமை காரணமாக கிழக்கு, பின்வரும் பகுதிகளில் சில இடங்களில் சுமார் 100 மி.மீ வரையிலான பலத்த மழை பெய்யக்கூடும்.</strong></p> பொதுமக்களுக்கான அறிவுறுத்தல்கள்: <ul><li><p>வானிலை முன்னறிவிப்புகளையும் அதிகாரப்பூர்வ அறிவுறுத்தல்களையும் தொடர்ந்து கண்காணிக்கவும்.</p></li><li><p>தொலைக்காட்சி, வானொலி மற்றும் சமூக ஊடகங்கள் வழியாக புதுப்பிப்புகளைப் பின்தொடரவும்.</p></li><li><p>மழைக்கு முன் மழைநீர் வடிகால்கள் மற்றும் கால்வாய்களைச் சுத்தம் செய்யவும்.</p></li><li><p>மதகுகள் சரியாகச் செயல்படுகின்றனவா எனச் சரிபார்க்கவும்.</p></li><li><p>தாழ்நிலம், ஆற்றுப் படுகை மற்றும் மண்சரிவு ஏற்படக்கூடிய பகுதிகளில் வசிப்பவர்கள் விழிப்புடன் இருக்க வேண்டும்.</p></li><li><p>சாரதிகள், குறிப்பாக மலைப்பகுதிகளில், கவனத்துடன் வாகனம் ஓட்ட வேண்டும்.</p></li></ul><p></p>",
+     "customAreaText": ""
+    }
+   },
+   "createdAt": "2026-12-25T06:38:14.386Z",
+   "images": [],
+   "level": "Yellow – Be Aware",
+   "mapImage": {
+    "fileName": "",
+    "mime": ""
+   },
+   "maps": [],
+   "source": "met_api",
+   "status": "published",
+   "type": "Heavy Rain",
+   "unpublishAt": null,
+   "updatedAt": "2026-12-25T10:50:14.418Z",
+   "validFrom": "2026-12-25T06:30:00.000Z",
+   "validTo": "2026-12-26T06:30:00.000Z",
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  },
+  {
+   "_id": "6b2e02ea07f2d34d93b5acb7",
+   "metApiId": "ecd3ee95-9a44-4b73-91a0-9f8954c47eff",
+   "__v": 0,
+   "area": "Colombo, Galle, Gampaha, Kalutara, Kegalle, Matara, Ratnapura",
+   "areas": [
+    "Colombo",
+    "Galle",
+    "Gampaha",
+    "Kalutara",
+    "Kegalle",
+    "Matara",
+    "Ratnapura"
+   ],
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "",
+    "mime": "",
+    "size": 0
+   },
+   "content": {
+    "English": {
+     "title": "Amber Warning (Be Prepared)",
+     "details": "<p style=\"text-align: justify;\"><strong>For the land areas:</strong> There is an increased likelihood of severe lightning associated with thundershowers in several places in the following areas during the evening or night. Fairly heavy falls of above 50 mm are likely at some places in those areas.</p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>For the sea areas: </strong>Strong gusty winds of 60–70 kmph and very rough sea conditions can be expected temporarily during thundershowers in the sea areas.</p> Residents are advised to: <ul><li><p>Stop paddy and plantation work, outdoor sports and construction when storms approach.</p></li><li><p>Move into a substantial building or an enclosed hard-topped vehicle; do not shelter under trees, open huts, tents or bus halts.</p></li><li><p>Avoid open fields, hilltops, beaches, tanks, rivers and other water bodies.</p></li><li><p>Avoid bathing, using wired phones and handling electrical appliances during thunder.</p></li><li><p>Avoid travelling on tree-lined roads and through flooded roads.</p></li><li><p>Follow flood warnings and landslide warnings.</p></li><li><p>Protect livestock, crops and property, and be ready to move to a safe shelter if advised.</p></li><li><p>Fishermen and small-boat operators should not go to sea and should return to shore early.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "තැඹිලි අනතුරු ඇඟවීම (සූදානම් වන්න)",
+     "details": "<p style=\"text-align: justify;\"><strong>ගොඩබිම් ප්‍රදේශ සඳහා:</strong> පහත සඳහන් ප්‍රදේශවල සවස් කාලයේ දී හෝ රාත්‍රී කාලයේ දී තැනින් තැන ගිගුරුම් සහිත වැසි සමඟ ප්‍රබල අකුණු ඇතිවීමේ වැඩි හැකියාවක් පවතී. ඇතැම් ස්ථානවලට <strong>මි.මී. 50 ට වැඩි තරමක තද වැසි</strong> ඇති විය හැක.</p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>මුහුදු ප්‍රදේශ සඳහා:</strong> ගිගුරුම් සහිත වැසි ඇති වන විට මුහුදු ප්‍රදේශ වල තාවකාලිකව පැයට කිලෝමීටර් 60-70 ක පමණ තද සුළං සහ ඉතා රළු මුහුදු තත්ත්වයක් ඇති විය හැක.</p> ජනතාවට උපදෙස් දෙනු ලබන්නේ: <ul><li><p>ගිගුරුම් සහිත වැසි ළඟා වන විට ගොවිතැන් කටයුතු සහ වතු වැඩ, එළිමහන් ක්‍රීඩා සහ ඉදිකිරීම් නවත්වන්න.</p></li><li><p>ශක්තිමත් ගොඩනැගිල්ලක් හෝ සම්පූර්ණයෙන් වසා ඇති, ශක්තිමත් වහලයක් සහිත වාහනයක් තුළට යන්න; ගස්, විවෘත පැල්, කූඩාරම් හෝ බස් නැවතුම්පොළවල් යට රැකවරණය නොගන්න.</p></li><li><p>විවෘත කෙත්වතු, කඳු මුදුන්, වෙරළ, වැව්, ගංගා සහ අනෙකුත් ජල ප්‍රභව භාවිතයෙන් වළකින්න.</p></li><li><p>ගිගුරුම් අතරතුර රැහැන් සහිත දුරකථන භාවිතා කිරීම සහ විදුලි උපකරණ භාවිතයෙන් වළකින්න.</p></li><li><p>ගස් සහිත මාර්ග සහ ජලයෙන් යටවූ මාර්ග හරහා ගමන් කිරීමෙන් වළකින්න.</p></li><li><p>ගංවතුර අනතුරු ඇඟවීම් සහ නායයෑම් අනතුරු ඇඟවීම් අනුගමනය කරන්න.</p></li><li><p>සතුන්, බෝග සහ දේපළ ආරක්ෂා කරගන්න, අවශ්‍ය වුවහොත් ආරක්ෂිත රැකවරණ ස්ථානයකට යාමට සූදානම්ව සිටින්න.</p></li><li><p>ධීවරයින් සහ කුඩා බෝට්ටු ක්‍රියාකරුවන් මුහුදට නොයා යුතු අතර මුහුදේ සිටි නම් වෙරළට පැමිණිය යුතුය.</p></li></ul><p></p>",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "ஆம்பர் எச்சரிக்கை (தயாராக இருங்கள்)",
+     "details": "<p style=\"text-align: justify;\"><strong>நிலப்பகுதிகளுக்கு: </strong>பின்வரும் பகுதிகளில், மாலை அல்லது இரவு நேரங்களில் இடியுடன் கூடிய மழையின் போது கடுமையான மின்னல் தாக்கும் வாய்ப்பு அதிகமாக உள்ளது. இந்தப் பிரதேசங்களில் சில இடங்களில் 50 மி.மீ க்கும் அதிகமான ஓரளவு பலத்த மழைவீழ்ச்சி எதிர்பார்க்கப் படுகின்றது.</p><p style=\"text-align: justify;\"></p><p style=\"text-align: justify;\"><strong>கடற்பகுதிகளுக்கு:</strong> கடற்பகுதிகளில் இடியுடன் கூடிய மழையின் போது, ​​தற்காலிகமாக மணிக்கு 60–70 கி.மீ வேகத்தில் பலத்த காற்று வீசக்கூடும்; மேலும் கடல் மிகவும் கொந்தளிப்பாகக் காணப்படலாம்.</p> பொதுமக்களுக்கான அறிவுறுத்தல்கள்: <ul><li><p>இடியுடன் கூடிய மழை நெருங்கும்போது நெல், சேனை மற்றும் தோட்ட வேலைகள், வெளிப்புற விளையாட்டு மற்றும் கட்டுமானத்தை நிறுத்தவும்.</p></li><li><p>உறுதியான கட்டடத்துக்குள் அல்லது முழுமையாக மூடப்பட்ட, கடினக் கூரை கொண்ட வாகனத்துக்குள் செல்லவும்; மரங்கள், திறந்த குடில்கள், கூடாரங்கள் அல்லது பேருந்து நிறுத்தங்களின் கீழ் ஒதுங்க வேண்டாம்.</p></li><li><p>திறந்த வயல்கள், மலை உச்சிகள், கடற்கரைகள், குளங்கள், ஆறுகள் மற்றும் பிற நீர்நிலைகளைத் தவிர்க்கவும்.</p></li><li><p>இடி இடிக்கும்போது குளிப்பது, கம்பி இணைப்புத் தொலைபேசிகளைப் பயன்படுத்துவது மற்றும் மின் உபகரணங்களைக் கையாள்வதைத் தவிர்க்கவும்.</p></li><li><p>மரங்கள் நிறைந்த வீதிகள் மற்றும் வெள்ளம் சூழ்ந்த வீதிகளில் பயணிப்பதைத் தவிர்க்கவும்.</p></li><li><p>நீர்ப்பாசனத் திணைக்களத்தின் வெள்ள எச்சரிக்கைகளையும் NBRO இன் மண்சரிவு எச்சரிக்கைகளையும் பின்பற்றவும்.</p></li><li><p>கால்நடைகள், பயிர்கள் மற்றும் சொத்துகளைப் பாதுகாக்கவும்; அறிவுறுத்தப்பட்டால் பாதுகாப்பான தங்குமிடத்துக்குச் செல்லத் தயாராக இருக்கவும். </p></li><li><p>மீனவர்களும் சிறிய படகு இயக்குநர்களும் கடலுக்குச் செல்லக் கூடாது; முன்கூட்டியே கரைக்குத் திரும்ப வேண்டும்.</p></li></ul><p></p>",
+     "customAreaText": ""
+    }
+   },
+   "createdAt": "2026-12-25T05:45:14.355Z",
+   "images": [],
+   "level": "Amber – Be Prepared",
+   "mapImage": {
+    "fileName": "",
+    "mime": ""
+   },
+   "maps": [],
+   "source": "met_api",
+   "status": "published",
+   "type": "Thunderstorm",
+   "unpublishAt": null,
+   "updatedAt": "2026-12-25T10:50:14.425Z",
+   "validFrom": "2026-12-25T06:00:00.000Z",
+   "validTo": "2026-12-25T18:00:00.000Z",
+   "hasMap": false,
+   "hasBulletin": false,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  },
+  {
+   "_id": "6b2e02ab6af82c09fd4f0a84",
+   "level": "Yellow – Be Aware",
+   "type": "Marine",
+   "area": "As shown in the map, SWB - South-west Bay of Bengal",
+   "areas": [
+    "As shown in the map",
+    "SWB - South-west Bay of Bengal"
+   ],
+   "validFrom": "2026-12-25T05:30:00.000Z",
+   "validTo": "2026-12-26T05:30:00.000Z",
    "bulletinNumber": "",
    "bulletinPdf": {
     "fileName": "",
@@ -24,39 +146,31 @@
    "source": "admin",
    "content": {
     "English": {
-     "title": "Advisory for the Low pressure area in the South-west Bay of Bengal.",
-     "details": "The low-pressure area over the Southwest Bay of Bengal was located over the same region in the morning, today (24 December). The system is likely to move slowly west-northwestwards during the next few days without further intensification and weaken gradually thereafter.\n\nWind speeds in the sea areas marked under the “Advisory” category in the map above, may increase to (50-60) kmph at times, and these sea areas will become rough at times. The naval and fishing communities, engaged in activities in these sea areas are advised to remain vigilant and are requested to be attentive to the future forecasts and bulletins issued by the Department of Meteorology in this regard.\n\nNext bulletin will be issued at 11.00 a.m. on 25 December 2026.",
+     "title": "ADVISORY FOR STRONG WINDS AND ROUGH SEAS",
+     "details": "For Multi-day boats in the Southwest Bay of Bengal Sea areas\nThe low-pressure area over the southwestern Bay of Bengal weakened into a low-level atmospheric disturbance over the same region by the morning of today (25th), and is continuing to weaken gradually.",
      "customAreaText": ""
     },
     "Sinhala": {
-     "title": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශය ආශ්‍රිතව පවතින අඩු පීඩන කලාපය පිලිබඳ අවවාදාත්මක නිවේදනය",
-     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පවතින අඩු පීඩන කලාපය, අද (24) දින උදෑසන එම ප්‍රදේශය ආශ්‍රිතවම ස්ථානගතව පැවතුනි. මෙම පද්ධතිය ඉදිරි දින කිහිපය තුල වර්ධනය වීමකින් තොරව සෙමින් බටහිරට බරව වයඹ දෙසට ගමන් කර පසුව ක්‍රමයෙන් දුර්වල වීමේ හැකියාවක් පවතී.\n\nඉහත සිතියමේ \" Advisory \" කාණ්ඩයට අයත් මුහුදු ප්‍රදේශවල සුළඟේ වේගය විටින් විට පැයට කිලෝමීටර ( 50-60) දක්වා වැඩි විය හැකි අතර , එම මුහුදු ප්‍රදේශ විටින් විට රළු විය හැක. මෙම මුහුදු ප්‍රදේශවල ධීවර සහ නාවුක කටයුතුවල යෙදෙන ප්‍රජාව මේ පිළිබඳව අවධානයෙන් පසුවන ලෙසත් කාලගුණ විද්‍යා දෙපාර්තමේන්තුවේ ඉදිරි නිවේදන සහ අනාවැකි සම්බන්ධයෙන් විමසිලිමත් වන ලෙසත් ඉල්ලා සිටිනු ලැබේ.\n\nමීළඟ නිවේදනය 2026 දෙසැම්බර් 25 වන දින පෙ.ව. 11.00 ට නිකුත් කෙරේ.",
+     "title": "තද සුළං සහ මුහුද රළුවීම පිළිබඳ අවවාදාත්මක නිවේදනය",
+     "details": "නිරිත දිග බෙංගාල බොක්ක මුහුදු  ප්‍රදේශයේ යාත්‍රාකරන බහුදින ධීවර යාත්‍රා සඳහා\nනිරිත දිග බෙංගාල බොක්ක මුහුදු ප්‍රදේශයේ පැවති අඩු පීඩන කලාපය, අද (25) දින උදෑසනවන විට එම මුහුදු කලාපය  ආශ්‍රිතව පහල වායුගෝලීය කැළඹිලි ස්වභාවයක් දක්වා දුර්වලවී තිබේ. එය තවදුරටත් ක්‍රමයෙන් දුර්වල වෙමින් පවතී.",
      "customAreaText": ""
     },
     "Tamil": {
-     "title": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளில் குறைந்த அழுத்தப் பிரதேசம் தொடர்பான ஆலோசனை",
-     "details": "தென்மேற்கு வங்காள விரிகுடா கடற்பரப்புகளுக்கு மேலாக நிலை கொண்டுள்ள குறைந்த அழுத்தப் பிரதேசமானது இன்று, டிசம்பர் 24ஆம் திகதி காலை அதே பிரதேசங்களுக்கு மேலாக தொடர்ந்து நிலை கொண்டுள்ளது. அது அடுத்த 2-3 நாட்களில் மேற்கு - வடமேற்குத் திசையில் மெதுவாக, மேலதிக வலுவடைதல் இன்றி நகரக் கூடிய சாத்தியம் காணப்படுவதுடன் அதன் பின் படிப்படியாக வலுவிழக்கக் கூடிய சாத்தியம் காணப்படுகின்றது.\n\nமேலுள்ள வரைபடத்தில் “ஆலோசனை” (“Advisory”) என்ற வகையில் காட்டப் பட்ட கடற்பரப்புகளில் காற்றின் வேகமானது அவ்வப்போது மணித்தியாலத்துக்கு 50-60 கிலோ மீற்றர் வரை அதிகரிக்கக் கூடிய சாத்தியம் காணப்படுவதுடன், இந்தக் கடற்பரப்புகள் அவ்வப்போது கொந்தளிப்பாகக் காணப்படும் என எதிர்பார்க்கப் படுகின்றது.  இக் கடற்பரப்புகளில் கடலில் பயணம் செய்வோரும் மீனவ சமூகமும் இவ்விடயம் தொடர்பாக  அவதானமாக இருக்குமாறு அறிவுறுத்தப்படுவதோடு, இவ்விடயம் தொடர்பாக  வளிமண்டலவியல் திணைக்களத்தால் வழங்கப்படும் எதிர்கால முன்னறிவிப்புகள் மற்றும் அறிக்கைகள் தொடர்பாக  அவதானமாக இருக்குமாறு வேண்டிக் கொள்ளப்படுகிறீர்கள்.\n\nஅடுத்த அறிக்கை 25 டிசம்பர் 2026 முற்பகல்  11.00 மணிக்கு வெளியிடப்படும்.",
+     "title": "",
+     "details": "",
      "customAreaText": ""
     }
    },
    "maps": [
     {
-     "fileName": "sea.png",
-     "caption": ""
-    },
-    {
-     "fileName": "Screenshot 2026-12-24 115355.png",
+     "fileName": "rough seas.png",
      "caption": ""
     }
    ],
    "images": [],
-   "createdAt": "2026-12-24T06:26:29.023Z",
-   "updatedAt": "2026-12-24T06:35:13.302Z",
+   "createdAt": "2026-12-25T05:44:11.691Z",
+   "updatedAt": "2026-12-25T05:44:11.691Z",
    "__v": 0,
-   "mapImage": {
-    "mime": "",
-    "fileName": ""
-   },
    "hasMap": false,
    "hasBulletin": false,
    "bulletinLangs": {
