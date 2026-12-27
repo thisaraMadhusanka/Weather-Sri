@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-27T09:43:38Z",
+ "fetchedAt": "2026-12-27T16:45:19Z",
  "warnings": [
   {
    "_id": "6b30b86f07f2d34d93b5f666",
@@ -50,7 +50,7 @@
    "status": "published",
    "type": "Thunderstorm",
    "unpublishAt": null,
-   "updatedAt": "2026-12-27T09:41:15.122Z",
+   "updatedAt": "2026-12-27T16:41:16.355Z",
    "validFrom": "2026-12-27T08:30:00.000Z",
    "validTo": "2026-12-27T18:00:00.000Z",
    "hasMap": false,
