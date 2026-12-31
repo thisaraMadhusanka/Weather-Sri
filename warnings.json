@@ -1,4 +1,65 @@
 {
- "fetchedAt": "2026-12-31T00:48:05Z",
- "warnings": []
+ "fetchedAt": "2026-12-31T07:36:29Z",
+ "warnings": [
+  {
+   "_id": "6b35d889aebc90c52f012252",
+   "level": "No Tsunami Threat for Sri Lanka",
+   "type": "Tsunami",
+   "area": "",
+   "areas": [],
+   "validFrom": "2026-12-31T02:56:00.000Z",
+   "validTo": null,
+   "bulletinNumber": "",
+   "bulletinPdf": {
+    "fileName": "02_TB_ No threat_31_12_2026_8_26_15_AM.pdf",
+    "mime": "application/pdf",
+    "size": 1167033
+   },
+   "status": "published",
+   "unpublishAt": null,
+   "metApiId": null,
+   "source": "admin",
+   "content": {
+    "English": {
+     "title": "NO TSUNAMI THREAT BULLETIN",
+     "details": "There is no tsunami threat to Sri Lanka at present with the effect of above Earthquake. Therefore, the coastal areas of Sri Lanka are declared safe.\n\nPublic is further informed that this message is announced in consultation with relevant national and international agencies.",
+     "customAreaText": ""
+    },
+    "Sinhala": {
+     "title": "සුනාමි අවධානමක් නොමැති බවට නිවේදනය",
+     "details": "ඉහත භු චලනයෙන්  ශ්‍රී ලංකාවට සුනාමි අවදානමක් නොමැති බවට දන්වා සිටිනු ලැබේ.  මේ අනුව මුහුදු බඩ ප්‍රදේශවල  සාමාන්‍ය ජන ජීවිතය ආරක්‍ෂා සහිත බව මෙයින් ප්‍රකාශ කරනු ලැබේ.\n\nතවද මෙම නිවේදනය අදාළ ජාතික සහ අන්තර් ජාතික ආයතන සමග එකඟත්වයෙන් නිකුත් කරන ලද බැව් තව දුරටත් දන්වා සිටිමු.",
+     "customAreaText": ""
+    },
+    "Tamil": {
+     "title": "சுனாமி ஆபத்து இல்லையென்பதற்கான அறிக்கை",
+     "details": "ஏற்பட்டுள்ள இந்த பூகம்பத்தினால் இலங்கைக்கு தற்போது எந்த சுனாமி ஆபத்தும் இல்லை. எனவே இலங்கையின் கரையோரப் பகுதிகள் பாதுகாப்பானவையாக அறிவிக்கப்படுகின்றது. \n\nஇந்த அறிவிப்பு அதிகாரம் பெற்ற உள்ளூர் மற்றும் சர்வதேச நிறுவனங்களுடன் கலந்தாலோசித்து வெளியிடப்படும் அறிவிப்பாகும் என்பதை பொதுமக்களுக்கு அறியத் தருகிறோம்.",
+     "customAreaText": ""
+    }
+   },
+   "maps": [
+    {
+     "fileName": "02_TB_ No threat_31_12_2026_8_26_15_AM_page-0001.jpg",
+     "caption": ""
+    },
+    {
+     "fileName": "02_TB_ No threat_31_12_2026_8_26_15_AM_page-0002.jpg",
+     "caption": ""
+    }
+   ],
+   "images": [],
+   "createdAt": "2026-12-31T04:22:33.461Z",
+   "updatedAt": "2026-12-31T04:22:33.461Z",
+   "__v": 0,
+   "hasMap": false,
+   "hasBulletin": true,
+   "bulletinLangs": {
+    "Sinhala": {
+     "hasFile": false
+    },
+    "Tamil": {
+     "hasFile": false
+    }
+   }
+  }
+ ]
 }
